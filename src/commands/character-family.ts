@@ -17,7 +17,9 @@ register(
     const p = db.person(name),
       parents = db.parents(p),
       children = db.children(p);
-    const older = parents.flatMap(db.siblings);
+    const older = parents
+      .flatMap(db.siblings)
+      .filter((v) => !parents.includes(v));
     const sets: Record<string, Person[]> = {
       parents,
       children,
@@ -26,7 +28,9 @@ register(
       grandparents: parents.flatMap(db.parents),
       grandchildren: children.flatMap(db.children),
       "uncles-aunts": older,
-      cousins: older.flatMap(db.children),
+      cousins: older
+        .flatMap(db.children)
+        .filter((v) => !db.siblings(p).includes(v)),
     };
     const data = Object.entries(sets)
       .filter(([k]) => o.type === "all" || o.type === k)

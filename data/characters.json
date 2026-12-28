@@ -7,7 +7,8 @@
     "partners": ["visenya", "conquerorR"],
     "titles": ["King"],
     "aliases": ["Aegon the Conqueror"],
-    "page": "Aegon I Targaryen"
+    "page": "Aegon I Targaryen",
+    "parents": ["aerion", "valaena"]
   },
   {
     "id": "visenya",
@@ -15,7 +16,8 @@
     "gender": "female",
     "house": "Targaryen",
     "titles": ["Queen"],
-    "page": "Visenya Targaryen"
+    "page": "Visenya Targaryen",
+    "parents": ["aerion", "valaena"]
   },
   {
     "id": "conquerorR",
@@ -23,7 +25,8 @@
     "gender": "female",
     "house": "Targaryen",
     "titles": ["Queen"],
-    "page": "Rhaenys Targaryen (Conqueror)"
+    "page": "Rhaenys Targaryen (Conqueror)",
+    "parents": ["aerion", "valaena"]
   },
   {
     "id": "aenys",
@@ -82,7 +85,8 @@
     "name": "Jocelyn Baratheon",
     "gender": "female",
     "house": "Baratheon",
-    "page": "Jocelyn Baratheon"
+    "page": "Jocelyn Baratheon",
+    "parents": ["rogar", "alyssaV"]
   },
   {
     "id": "baelon",
@@ -283,7 +287,8 @@
       "S03E06",
       "S03E07",
       "S03E08"
-    ]
+    ],
+    "parents": ["corwyn"]
   },
   {
     "id": "vaemond",
@@ -293,7 +298,8 @@
     "titles": ["Ser"],
     "page": "Vaemond Velaryon",
     "actors": ["Wil Johnson"],
-    "episodes": ["S01E03", "S01E05", "S01E07", "S01E08"]
+    "episodes": ["S01E03", "S01E05", "S01E07", "S01E08"],
+    "parents": ["corwyn"]
   },
   {
     "id": "laenor",
@@ -825,7 +831,7 @@
     "house": "Targaryen",
     "parents": ["aegon", "helaena"],
     "titles": ["Prince"],
-    "page": "Jaehaerys Targaryen",
+    "page": "Jaehaerys Targaryen (son of Aegon)",
     "episodes": ["S01E09", "S02E01"]
   },
   {
@@ -954,7 +960,8 @@
     "actors": ["Tom Taylor"],
     "location": "Winterfell",
     "biography": "Lord of Winterfell and Warden of the North, he receives Jacaerys at the Wall.",
-    "episodes": ["S02E01"]
+    "episodes": ["S02E01"],
+    "parents": ["rickon"]
   },
   {
     "id": "borros",
@@ -968,7 +975,8 @@
     "birth": 89,
     "age": 43,
     "ageSeason": 2,
-    "episodes": ["S01E01", "S01E10"]
+    "episodes": ["S01E01", "S01E10"],
+    "parents": ["boremund"]
   },
   {
     "id": "jeyne",
@@ -998,7 +1006,8 @@
     "titles": ["Lord of Casterly Rock"],
     "page": "Jason Lannister",
     "actors": ["Jefferson Hall"],
-    "episodes": ["S01E03", "S01E05", "S02E06", "S02E08"]
+    "episodes": ["S01E03", "S01E05", "S02E06", "S02E08"],
+    "parents": ["ceira"]
   },
   {
     "id": "tyland",
@@ -1027,13 +1036,14 @@
       "S03E05",
       "S03E06",
       "S03E07"
-    ]
+    ],
+    "parents": ["ceira"]
   },
   {
     "id": "addam",
     "name": "Addam of Hull",
     "gender": "male",
-    "parents": ["corlys"],
+    "parents": ["corlys", "marilda"],
     "faction": "black",
     "aliases": ["Addam Velaryon"],
     "page": "Addam of Hull",
@@ -1055,7 +1065,7 @@
     "id": "alyn",
     "name": "Alyn of Hull",
     "gender": "male",
-    "parents": ["corlys"],
+    "parents": ["corlys", "marilda"],
     "faction": "black",
     "aliases": ["Alyn Velaryon"],
     "page": "Alyn of Hull",
@@ -1097,7 +1107,8 @@
       "S03E04",
       "S03E06",
       "S03E08"
-    ]
+    ],
+    "parents": ["saera"]
   },
   {
     "id": "ulf",
@@ -1252,7 +1263,8 @@
       "S03E06",
       "S03E07",
       "S03E08"
-    ]
+    ],
+    "parents": ["tullySon"]
   },
   {
     "id": "grover",
@@ -1282,8 +1294,108 @@
     "id": "aerea",
     "name": "Aerea Targaryen",
     "gender": "female",
-    "parents": ["elderRhaena"],
+    "parents": ["uncrowned", "elderRhaena"],
     "house": "Targaryen",
     "page": "Aerea Targaryen"
+  },
+  {
+    "id": "aerion",
+    "name": "Aerion Targaryen",
+    "gender": "male",
+    "page": "Aerion Targaryen",
+    "house": "Targaryen",
+    "partners": ["valaena"]
+  },
+  {
+    "id": "valaena",
+    "name": "Valaena Velaryon",
+    "gender": "female",
+    "page": "Valaena Velaryon",
+    "house": "Velaryon"
+  },
+  {
+    "id": "uncrowned",
+    "name": "Aegon Targaryen (the Uncrowned)",
+    "gender": "male",
+    "page": "Aegon Targaryen (the Uncrowned)",
+    "house": "Targaryen",
+    "parents": ["aenys", "alyssaV"],
+    "partners": ["elderRhaena"],
+    "aliases": ["Aegon the Uncrowned"]
+  },
+  {
+    "id": "rhaellaTwin",
+    "name": "Rhaella Targaryen (daughter of Aegon)",
+    "gender": "female",
+    "page": "Rhaella Targaryen (daughter of Aegon)",
+    "house": "Targaryen",
+    "parents": ["uncrowned", "elderRhaena"]
+  },
+  {
+    "id": "visenyaYoung",
+    "name": "Visenya Targaryen (daughter of Rhaenyra)",
+    "gender": "female",
+    "page": "Visenya Targaryen (daughter of Rhaenyra)",
+    "house": "Targaryen",
+    "parents": ["daemon", "rhaenyra"]
+  },
+  {
+    "id": "rogar",
+    "name": "Rogar Baratheon",
+    "gender": "male",
+    "page": "Rogar Baratheon",
+    "house": "Baratheon",
+    "partners": ["alyssaV"]
+  },
+  {
+    "id": "boremund",
+    "name": "Boremund Baratheon",
+    "gender": "male",
+    "page": "Boremund Baratheon",
+    "house": "Baratheon",
+    "parents": ["rogar", "alyssaV"]
+  },
+  {
+    "id": "corwyn",
+    "name": "Corwyn Velaryon",
+    "gender": "male",
+    "page": "Corwyn Velaryon",
+    "house": "Velaryon"
+  },
+  {
+    "id": "marilda",
+    "name": "Marilda of Hull",
+    "gender": "female",
+    "page": "Marilda of Hull"
+  },
+  {
+    "id": "saera",
+    "name": "Saera Targaryen",
+    "gender": "female",
+    "page": "Saera Targaryen",
+    "house": "Targaryen",
+    "parents": ["jae", "alysanne"]
+  },
+  {
+    "id": "rickon",
+    "name": "Rickon Stark",
+    "gender": "male",
+    "page": "Rickon Stark (father of Cregan)",
+    "house": "Stark"
+  },
+  {
+    "id": "ceira",
+    "name": "Ceira Lannister",
+    "gender": "female",
+    "page": "Ceira Lannister",
+    "house": "Lannister"
+  },
+  {
+    "id": "tullySon",
+    "name": "Unnamed son of Grover Tully",
+    "gender": "male",
+    "page": "Grover Tully's son",
+    "house": "Tully",
+    "parents": ["grover"]
   }
 ]

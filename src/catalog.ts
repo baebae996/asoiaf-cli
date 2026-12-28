@@ -83,7 +83,7 @@ export class Catalog {
     this.siblingPairs = structuredClone(siblings);
     if (canon === "book") {
       // Only retain shared kinship where the adaptation agrees with the books.
-      const showOnly = ["hobert", "lynesse", "alyrie", "davos"];
+      const showOnly = ["hobert", "lynesse", "alyrie", "davos", "ceira"];
       this.people = this.people.filter((p) => !showOnly.includes(p.id));
       this.siblingPairs = this.siblingPairs.filter(
         (pair) => !pair.some((id) => showOnly.includes(id) || id === "vaemond"),
@@ -98,16 +98,58 @@ export class Catalog {
         delete p.age;
         delete p.ageSeason;
         delete p.birth;
-        if (["alyn", "addam"].includes(p.id)) p.parents = [];
+        if (["alyn", "addam"].includes(p.id)) {
+          // Marilda's attribution to Laenor is disputed in Fire & Blood.
+          p.parents = ["marilda"];
+          p.house = "Velaryon";
+        }
+        if (p.id === "hugh") p.parents = [];
+        if (p.id === "vaemond") p.parents = ["vaemondFather"];
+        if (p.id === "ormund") p.parents = ["ormundFather"];
+        if (p.id === "oscar") p.parents = ["elmo"];
       }
-      this.people.push({
-        id: "maelor",
-        name: "Maelor Targaryen",
-        page: "Maelor Targaryen",
-        gender: "male",
-        house: "Targaryen",
-        parents: ["aegon", "helaena"],
-      });
+      this.siblingPairs.push(["otto", "ormundFather"]);
+      this.people.push(
+        {
+          id: "ormundFather",
+          name: "Unnamed elder brother of Otto Hightower",
+          page: "Ormund Hightower",
+          house: "Hightower",
+          gender: "male",
+        },
+        {
+          id: "vaemondFather",
+          name: "Unnamed brother of Corlys Velaryon",
+          page: "Vaemond Velaryon",
+          house: "Velaryon",
+          gender: "male",
+          parents: ["corwyn"],
+        },
+        {
+          id: "elmo",
+          name: "Elmo Tully",
+          page: "Elmo Tully",
+          house: "Tully",
+          gender: "male",
+          parents: ["tullySon"],
+        },
+        {
+          id: "kermit",
+          name: "Kermit Tully",
+          page: "Kermit Tully",
+          house: "Tully",
+          gender: "male",
+          parents: ["elmo"],
+        },
+        {
+          id: "maelor",
+          name: "Maelor Targaryen",
+          page: "Maelor Targaryen",
+          gender: "male",
+          house: "Targaryen",
+          parents: ["aegon", "helaena"],
+        },
+      );
     }
     for (const p of this.people) {
       if (["jace", "luke", "joff"].includes(p.id) && lineage === "biological")
@@ -146,6 +188,8 @@ export class Catalog {
   members = (h: House) => this.people.filter((p) => p.house === h.name);
   heads = (h: House) =>
     this.names(
-      this.canon === "book" && h.name === "Tully" ? ["grover"] : h.heads,
+      this.canon === "book" && h.name === "Tully"
+        ? ["grover", "elmo", "kermit"]
+        : h.heads,
     );
 }

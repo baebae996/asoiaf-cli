@@ -244,3 +244,55 @@ test("table output and filters", () => {
   assert.match(run("Daemon", "--source"), /gameofthrones.fandom.com/);
   assert.notEqual(invoke("dragon", "compare", "Vhagar", "Vhagar").status, 0);
 });
+
+test("canon-specific branches retain the correct generation", () => {
+  for (const [a, b, show, book] of [
+    ["Vaemond", "Corlys", "brother", "nephew"],
+    ["Oscar Tully", "Grover", "grandson", "great-grandson"],
+    ["Ormund", "Otto", "nephew", "nephew"],
+  ]) {
+    const rows = json("relation", a, b, "--canon", "both", "--type", "blood");
+    assert.deepEqual(
+      rows.map((r) => r.data[0].relationship),
+      [show, book],
+    );
+  }
+  assert.match(
+    run("house", "succession", "Velaryon", "--canon", "book"),
+    /Nephew/,
+  );
+});
+test("children of sibling spouses do not list their parents as aunts or uncles", () => {
+  const relatives = json("c", "family", "Jaehaera").data;
+  assert.ok(
+    !relatives.some(
+      (x) => x.relation === "uncles-aunts" && /Helaena|Aegon II/.test(x.name),
+    ),
+  );
+  assert.ok(
+    !relatives.some(
+      (x) => x.relation === "cousins" && /Jaehaerys/.test(x.name),
+    ),
+  );
+});
+test("historical and show families are connected without inventing disputed fathers", () => {
+  assert.match(run("c", "family", "Rhaenyra", "--type", "children"), /Visenya/);
+  assert.match(
+    run("c", "family", "Aegon I Targaryen", "--type", "siblings"),
+    /Visenya/,
+  );
+  assert.match(run("c", "family", "Aerea", "--type", "parents"), /Uncrowned/);
+  assert.match(run("c", "family", "Hugh", "--type", "parents"), /Saera/);
+  assert.doesNotMatch(
+    run("c", "family", "Hugh", "--type", "parents", "--canon", "book"),
+    /Saera/,
+  );
+  assert.match(
+    run("c", "family", "Addam", "--canon", "book", "--type", "siblings"),
+    /Alyn/,
+  );
+  assert.doesNotMatch(
+    run("c", "family", "Addam", "--canon", "book", "--type", "parents"),
+    /Corlys|Laenor/,
+  );
+});

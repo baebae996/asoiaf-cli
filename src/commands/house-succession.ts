@@ -30,16 +30,17 @@ register(
   "Explain documented heirs and competing claims",
   (db, [name], o) => {
     const h = house(name);
-    const list = (claims[h.name] ?? []).filter(
-      ([id]) =>
-        db.people.some((p) => p.id === id) &&
-        !(db.canon === "book" && ["vaemond", "ormund"].includes(id)),
+    const list = (claims[h.name] ?? []).filter(([id]) =>
+      db.people.some((p) => p.id === id),
     );
     return {
       data: list.slice(0, o.limit).map(([id, relation, basis, status]) => ({
         claimant: db.byId(id).name,
-        relation,
-        basis,
+        relation: db.canon === "book" && id === "vaemond" ? "Nephew" : relation,
+        basis:
+          db.canon === "book" && id === "ormund"
+            ? "Successor of Otto's elder brother"
+            : basis,
         status,
       })),
       pages: ["House " + h.name],
