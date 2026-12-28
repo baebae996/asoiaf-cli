@@ -92,6 +92,8 @@ export class Catalog {
         p.parents = p.parents?.filter((id) => !showOnly.includes(id));
         p.partners = p.partners?.filter((id) => !showOnly.includes(id));
         delete p.actors;
+        delete p.location;
+        delete p.biography;
         delete p.episodes;
         delete p.age;
         delete p.ageSeason;

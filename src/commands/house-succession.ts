@@ -36,14 +36,12 @@ register(
         !(db.canon === "book" && ["vaemond", "ormund"].includes(id)),
     );
     return {
-      data: list
-        .slice(0, o.limit)
-        .map(([id, relation, basis, status]) => ({
-          claimant: db.byId(id).name,
-          relation,
-          basis,
-          status,
-        })),
+      data: list.slice(0, o.limit).map(([id, relation, basis, status]) => ({
+        claimant: db.byId(id).name,
+        relation,
+        basis,
+        status,
+      })),
       pages: ["House " + h.name],
       notes: [
         "Recorded claims at the relevant succession. Competing claims have no agreed order.",

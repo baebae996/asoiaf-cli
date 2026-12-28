@@ -16,7 +16,9 @@ register(
         ) &&
         (!o.rider || db.mounts(p).length) &&
         (!o.title ||
-          p.titles?.some((t) => normalize(t).includes(normalize(o.title)))) &&
+          p.titles?.some((t) =>
+            normalize(t).includes(normalize(o.title ?? "")),
+          )) &&
         (!o.episode || p.episodes?.includes(o.episode.toUpperCase())) &&
         (!o.appeared || p.episodes?.length),
     );

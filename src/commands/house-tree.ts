@@ -1,4 +1,4 @@
-import { register, treeOptions } from "../cli.js";
+import { register, positive } from "../cli.js";
 import { house } from "../catalog.js";
 import type { Person } from "../data.js";
 import type { Edge } from "../render.js";
@@ -40,11 +40,11 @@ register(
     if (root && !members.includes(root))
       throw Error("Root must be a member of House " + h.name);
     const label = root ? title(root) : "House " + h.name;
-    if (root) visit(root, o.depth);
+    if (root) visit(root, o.depth ?? 2);
     else
       for (const p of roots) {
         edges.push({ from: label, to: title(p), label: "line" });
-        visit(p, o.depth);
+        visit(p, o.depth ?? 12);
       }
     if (o.includeBranches)
       for (const branch of h.branches ?? []) {
@@ -58,7 +58,11 @@ register(
     };
   },
   (c) => {
-    treeOptions(c);
+    c.option(
+      "--depth <generations>",
+      "Number of generations below the root",
+      positive,
+    );
     c.option("--root <name>")
       .option("--include-spouses")
       .option("--include-branches")

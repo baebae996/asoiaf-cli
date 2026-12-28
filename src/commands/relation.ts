@@ -184,8 +184,8 @@ export function relation(kind?: string): Handler {
     const p = db.people.find((x) => x.name === a),
       q = db.people.find((x) => x.name === b);
     const paths: Link[][] = [];
-    if (p && q && ["all", "blood"].includes(o.type))
-      paths.push(...kinship(p, q, links, o.all));
+    if (p && q && ["all", "blood"].includes(o.type ?? "all"))
+      paths.push(...kinship(p, q, links, !!o.all));
     for (const edge of links.filter(
       (e) =>
         e.from === a &&

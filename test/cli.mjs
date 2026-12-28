@@ -1,0 +1,246 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+const cli = fileURLToPath(new URL("../dist/cli.js", import.meta.url));
+function invoke(...args) {
+  return spawnSync(process.execPath, [cli, ...args], {
+    encoding: "utf8",
+    timeout: 5000,
+  });
+}
+function run(...args) {
+  const p = invoke(...args);
+  assert.equal(p.status, 0, p.stderr);
+  return p.stdout.trim();
+}
+function json(...args) {
+  return JSON.parse(run(...args, "--format", "json"));
+}
+const cases = [
+  [
+    [
+      "character",
+      "list",
+      "--faction",
+      "black",
+      "--gender",
+      "female",
+      "--rider",
+    ],
+    ["Rhaenyra", "Baela"],
+  ],
+  [["character", "aliases", "Daemon"], ["Rogue Prince"]],
+  [["character", "dragon", "Daeron"], ["Tessarion"]],
+  [
+    ["character", "titles", "Daemon", "--history"],
+    ["Commander", "Prince"],
+  ],
+  [
+    [
+      "character",
+      "timeline",
+      "Viserys I Targaryen",
+      "--from",
+      "100",
+      "--to",
+      "110",
+    ],
+    ["Great Council"],
+  ],
+  [
+    ["character", "family", "Viserys I Targaryen", "--type", "children"],
+    ["Rhaenyra", "Daeron"],
+  ],
+  [
+    [
+      "character",
+      "ancestors",
+      "Rhaenyra",
+      "--line",
+      "maternal",
+      "--depth",
+      "3",
+    ],
+    ["Aemma", "Daella"],
+  ],
+  [
+    ["character", "descendants", "Jaehaerys I Targaryen", "--depth", "2"],
+    ["Daemon", "Viserys I"],
+  ],
+  [
+    [
+      "character",
+      "tree",
+      "Viserys I Targaryen",
+      "--direction",
+      "down",
+      "--depth",
+      "1",
+    ],
+    ["Aemma", "Alicent", "Daeron"],
+  ],
+  [
+    ["house", "info", "Hightower"],
+    ["Oldtown", "Tyrell"],
+  ],
+  [
+    ["house", "list", "--region", "Reach"],
+    ["Hightower", "Tyrell"],
+  ],
+  [
+    ["house", "members", "Targaryen", "--rider"],
+    ["Caraxes", "Syrax"],
+  ],
+  [
+    ["house", "heads", "Hightower", "--history"],
+    ["Ormund", "Hobert"],
+  ],
+  [["house", "branches", "Stark"], ["Karstark"]],
+  [
+    ["house", "vassals", "Tyrell", "--recursive"],
+    ["Hightower", "Beesbury"],
+  ],
+  [
+    ["house", "liege", "Hightower", "--recursive"],
+    ["Tyrell", "Iron Throne"],
+  ],
+  [["house", "lands", "Hightower", "--type", "city"], ["Oldtown"]],
+  [
+    ["house", "dragons", "Velaryon"],
+    ["Seasmoke", "Laena"],
+  ],
+  [
+    ["dragon", "info", "Vhagar", "--detail", "detailed", "--source"],
+    ["90 m", "Largest living"],
+  ],
+  [["dragon", "list", "--rider", "Daemon"], ["Caraxes"]],
+  [
+    ["dragon", "riders", "Vhagar", "--history"],
+    ["Visenya", "Laena", "Aemond"],
+  ],
+  [
+    ["dragon", "compare", "Vhagar", "Caraxes", "Meleys"],
+    ["Largest living", "Caraxes", "Red and notably swift"],
+  ],
+  [
+    ["house", "succession", "Velaryon", "--limit", "1"],
+    ["Lucerys", "Driftmark"],
+  ],
+  [
+    ["house", "history", "Targaryen", "--from", "101", "--to", "110"],
+    ["Great Council"],
+  ],
+  [
+    [
+      "house",
+      "tree",
+      "Targaryen",
+      "--root",
+      "Jaehaerys I Targaryen",
+      "--depth",
+      "3",
+      "--riders",
+    ],
+    ["Caraxes", "Daemon"],
+  ],
+  [
+    ["relation", "Ormund Hightower", "Daeron Targaryen", "--type", "blood"],
+    ["first cousin once removed", "Otto Hightower"],
+  ],
+  [
+    ["character", "relation", "Daemon", "Rhaenyra", "--all"],
+    ["uncle", "spouse"],
+  ],
+  [
+    ["house", "relation", "Hightower", "Tyrell", "--type", "feudal"],
+    ["sworn to"],
+  ],
+];
+for (const [args, expected] of cases)
+  test(args.join(" "), () => {
+    const stdout = run(...args);
+    for (const text of expected) assert.ok(stdout.includes(text), stdout);
+  });
+test("aliases, fuzzy lookup and ambiguous names", () => {
+  assert.deepEqual(
+    json("Ormund Hightouwer"),
+    json("c", "info", "Ormund Hightower"),
+  );
+  assert.deepEqual(json("Vhagar"), json("d", "Vhagar"));
+  assert.deepEqual(json("House Hightower"), json("h", "Hightower"));
+  const ambiguous = invoke("Viserys");
+  assert.notEqual(ambiguous.status, 0);
+  assert.match(ambiguous.stderr, /Viserys II/);
+  assert.notEqual(invoke("Aegon", "--series", "got").status, 0);
+});
+test("lineages, source canon and missing data stay distinct", () => {
+  const rows = json(
+    "character",
+    "family",
+    "Jace",
+    "--type",
+    "parents",
+    "--lineage",
+    "both",
+    "--canon",
+    "both",
+  );
+  assert.equal(rows.length, 4);
+  assert.equal(rows[0].data[0].name, "Laenor Velaryon");
+  assert.equal(rows[1].data[0].name, "Harwin Strong");
+  assert.ok(rows[3].data.every((x) => x.relation !== "father"));
+  assert.doesNotMatch(
+    run("Vhagar", "--canon", "book", "--detail", "detailed"),
+    /VFX/,
+  );
+  assert.doesNotMatch(run("Daemon", "--canon", "book"), /Matt Smith/);
+  assert.doesNotMatch(run("Ormund", "--format", "json"), /death|died|killed/i);
+});
+test("do not infer blood through a spouse", () => {
+  assert.deepEqual(
+    json("relation", "Otto", "Viserys I Targaryen", "--type", "blood").data,
+    [],
+  );
+  const result = json("relation", "Daemon", "Rhaenyra", "--all");
+  assert.ok(
+    result.data.some(
+      (r) => r.relationship === "uncle" && r.reverse === "niece",
+    ),
+  );
+  assert.equal(
+    new Set(result.edges.map((e) => JSON.stringify(e))).size,
+    result.edges.length,
+  );
+});
+test("tree exports and depth bounds", () => {
+  const args = [
+    "character",
+    "tree",
+    "Rhaenyra",
+    "--direction",
+    "up",
+    "--depth",
+    "1",
+    "--no-siblings",
+    "--no-spouses",
+  ];
+  assert.equal(json(...args).edges.length, 2);
+  assert.match(run(...args, "--format", "mermaid"), /^flowchart TD/);
+  assert.match(run(...args, "--format", "svg"), /^<svg.*<\/svg>$/s);
+  assert.notEqual(invoke(...args, "--depth", "-1").status, 0);
+  assert.notEqual(
+    invoke("house", "info", "Stark", "--format", "svg").status,
+    0,
+  );
+});
+test("table output and filters", () => {
+  assert.match(run("dragon", "list", "--format", "markdown"), /\| name \|/);
+  assert.equal(
+    json("character", "list", "--episode", "S01E01", "--limit", "1").data
+      .length,
+    1,
+  );
+  assert.match(run("Daemon", "--source"), /gameofthrones.fandom.com/);
+  assert.notEqual(invoke("dragon", "compare", "Vhagar", "Vhagar").status, 0);
+});

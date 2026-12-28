@@ -1,10 +1,38 @@
 #!/usr/bin/env node
 import { Command, Option, InvalidArgumentError } from "commander";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
-import { Catalog, bookSource, wiki } from "./catalog.js";
+import { Catalog, bookSource, wiki, houses, dragons, find } from "./catalog.js";
 import { render, type Result } from "./render.js";
 
-export type Flags = Record<string, any>;
+export interface Flags {
+  detail: "simple" | "detailed";
+  depth: number;
+  from?: number;
+  to?: number;
+  limit?: number;
+  house?: string;
+  gender?: string;
+  faction?: string;
+  region?: string;
+  rider?: string | boolean;
+  title?: string;
+  episode?: string;
+  appeared?: boolean;
+  sort?: string;
+  type?: string;
+  history?: boolean;
+  line?: string;
+  direction?: string;
+  siblings?: boolean;
+  spouses?: boolean;
+  generation?: number;
+  recursive?: boolean;
+  riders?: boolean;
+  root?: string;
+  includeSpouses?: boolean;
+  includeBranches?: boolean;
+  all?: boolean;
+}
 export type Handler = (db: Catalog, args: string[], opts: Flags) => Result;
 export type Configure = (command: Command) => void;
 export function positive(value: string) {
@@ -37,6 +65,10 @@ export function treeOptions(c: Command) {
 const app = new Command("asoiaf")
   .description("Explore House of the Dragon")
   .version("0.1.0")
+  .addHelpText(
+    "after",
+    "\nShortcuts: asoiaf Daemon | hotd Vhagar | asoiaf house Hightower\nData: curated HOTD records. Missing entries do not imply absence.",
+  )
   .showHelpAfterError();
 choice(app, "series", ["hotd"], "hotd");
 choice(app, "canon", ["show", "book", "both"], "show");
@@ -70,9 +102,18 @@ export function register(
     .description(description);
   configure?.(cmd);
   cmd.action((...params) => {
-    const o = cmd.optsWithGlobals();
+    const o = cmd.optsWithGlobals<
+      Flags & {
+        format: string;
+        canon: "book" | "show" | "both";
+        lineage: string;
+        source?: boolean;
+        output?: string;
+      }
+    >();
     const args = params.slice(0, -2).flat() as string[];
-    if (o.from > o.to) throw Error("--from cannot exceed --to");
+    if (o.from && o.to && o.from > o.to)
+      throw Error("--from cannot exceed --to");
     if (o.depth > 32) throw Error("Maximum depth is 32");
     const results: Result[] = [];
     const split =
@@ -83,14 +124,17 @@ export function register(
         "descendants",
         "family",
         "info",
-      ].includes(cmd.name()) && prefix !== "dragon";
+      ].includes(cmd.name()) &&
+      prefix !== "dragon" &&
+      !(prefix === "house" && cmd.name() !== "tree");
     for (const canon of o.canon === "both" ? ["show", "book"] : [o.canon]) {
       for (const line of o.lineage === "both" && split
         ? ["legal", "biological"]
         : [o.lineage === "both" ? "legal" : o.lineage]) {
-        const db = new Catalog(canon, line);
+        const db = new Catalog(canon === "book" ? "book" : "show", line);
         const r = handler(db, args, o);
-        if (Array.isArray(r.data) && o.limit) r.data = r.data.slice(0, o.limit);
+        if (!r.root && Array.isArray(r.data) && o.limit)
+          r.data = r.data.slice(0, o.limit);
         r.canon = canon;
         if (split) r.lineage = line;
         if (o.source)
@@ -149,8 +193,22 @@ async function main() {
   }
   if (i >= 0) {
     const group = lookup(app, argv[i]);
-    if (!group && lookup(app, "info")) argv.splice(i, 0, "info");
-    else if (group && groups.includes(group)) {
+    if (!group && argv[i] !== "help") {
+      const canon =
+        argv.includes("book") || argv.includes("--canon=book")
+          ? "book"
+          : "show";
+      const db = new Catalog(canon, "legal");
+      const items = [
+        ...db.people,
+        ...dragons,
+        ...houses.map((h) => ({ ...h, aliases: ["House " + h.name] })),
+      ];
+      const match = find(items, argv[i]);
+      const kind =
+        "id" in match ? "character" : "seat" in match ? "house" : "dragon";
+      argv.splice(i, 1, kind, "info", match.name);
+    } else if (group && groups.includes(group)) {
       const j = positional(i + 1);
       if (j >= 0 && !lookup(group, argv[j]) && lookup(group, "info"))
         argv.splice(j, 0, "info");

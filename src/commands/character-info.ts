@@ -18,10 +18,12 @@ register(
       children: db.children(p).map((x) => x.name),
       dragons: db.mounts(p).map((x) => x.name),
       actors: p.actors,
+      location: p.location ?? unknown,
       firstAppearance: p.episodes?.[0],
       ...(detail
         ? {
             birthAC: p.birth,
+            biography: db.canon === "show" ? p.biography : undefined,
             siblings: db.siblings(p).map((x) => x.name),
             episodes: p.episodes,
             region: db.membershipRegion(p),

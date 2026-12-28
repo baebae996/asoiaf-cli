@@ -1,5 +1,7 @@
 export type Canon = "show" | "book";
 export interface Person {
+  location?: string;
+  biography?: string;
   id: string;
   name: string;
   gender: string;

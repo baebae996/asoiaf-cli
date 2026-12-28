@@ -4,7 +4,7 @@ register(
   "dragon list",
   "Find dragons by faction or rider",
   (db, _, o) => {
-    const rider = o.rider ? db.person(o.rider) : null;
+    const rider = typeof o.rider === "string" ? db.person(o.rider) : null;
     const data = dragons
       .filter(
         (d) =>

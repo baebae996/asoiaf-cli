@@ -1,35 +1,48 @@
 # asoiaf-cli
 
-A command-line companion and Agent Skill for exploring the world of *A Song of Ice and Fire* (ASOIAF).
+An offline, English-language companion to *House of the Dragon* in the world of *A Song of Ice and Fire*. The `asoiaf` and `hotd` commands use the same data. A separate *Game of Thrones* dataset is outside the current scope.
 
-**Status: in design.** The first release will focus on *House of the Dragon* (HOTD), including the historical figures and dragons needed to follow its family trees. *Game of Thrones* (GOT) is a possible future dataset.
+## Run from source
 
-## Planned queries
-
-- Trace a family tree or find how two characters are related.
-- Look up a house, its seat, and the families sworn to it.
-- Compare dragons by size and distinctive features, or look up their riders.
-
-## Command preview
-
-These examples illustrate the proposed interface. The CLI and Agent Skill are still in development.
+Use Node.js 24.15 or newer. Run these commands in the repository directory. The install builds the TypeScript CLI and its local SQLite database.
 
 ```sh
-asoiaf relation "Ormund Hightower" "Daeron Targaryen"
-asoiaf house tree Targaryen --series hotd
+npm ci
+node dist/cli.js "Ormund Hightower"
+npm test
+```
+
+Optionally run `npm link` to make both commands available on your PATH.
+
+```sh
+asoiaf "Ormund Hightouwer"
+asoiaf relation "Ormund Hightower" "Daeron Targaryen" --type blood
+hotd character family "Rhaenyra Targaryen" --lineage both
+hotd house tree Hightower --format svg -o hightower.svg
 hotd dragon compare Vhagar Caraxes
 ```
 
-The first release will use `hotd` as its default dataset. The shortcut `hotd` will select the same dataset as `asoiaf --series hotd`.
+## Commands
 
-| Option | Purpose | Default |
-| --- | --- | --- |
-| `--series` | Select the series dataset. Only `hotd` is planned for the first release. | `hotd` |
-| `--canon` | Use the television adaptation, the books, or compare both. | `show` |
-| `--detail` | Choose a short answer or a detailed account. | `simple` |
+Use `hotd <group> <command> --help` for arguments and filters. Quote names containing spaces. Short names and approximate English spellings are supported.
 
-Simple character profiles omit death details. Family trees and rider histories can still reveal plot developments.
+| Group | Commands |
+| --- | --- |
+| `character` (`c`) | list, info, family, tree, relation, ancestors, descendants, titles, dragon, timeline, aliases |
+| `house` (`h`) | list, info, members, tree, heads, succession, branches, vassals, liege, relation, lands, dragons, history |
+| `dragon` (`d`) | list, info, riders, compare |
+| `relation <a> <b>` | Trace connections across the catalog. Use `--type blood` to exclude shorter non-family connections. |
 
-## License
+The defaults are `--series hotd --canon show --lineage legal --detail simple`. Select `--canon book` or `--canon both` for recorded book differences. Use `--lineage biological` or `--lineage both` for alternative parentage. Simple profiles omit death details. Trees, timelines, rider histories and detailed profiles can reveal plot developments.
 
-[MIT](LICENSE)
+Use `--source` for references, `--limit` to cap results and `-o <file>` to save output. Text, table, Markdown and JSON suit records. Use tree, Mermaid or SVG for supported relationship diagrams.
+
+## Coverage and credits
+
+The bundled snapshot has 68 characters, 22 houses and 17 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
+
+Character credits and episode data draw on the [Game of Thrones Wiki](https://gameofthrones.fandom.com/wiki/Game_of_Thrones_Wiki) and its contributors (CC BY-SA, see individual pages for terms). Other references include George R. R. Martin’s *Fire & Blood* and [Pixomondo’s discussion of dragon visual effects](https://www.artofvfx.com/house-of-the-dragon-sven-martin-vfx-supervisor-pixomondo/).
+
+Queries do not contact external services. Edit `data/characters.json` and `src/data.ts` to maintain the snapshot, then run `npm test` to rebuild and verify it.
+
+The [MIT license](LICENSE) covers the code. Third-party content retains its original terms.
