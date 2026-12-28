@@ -31,7 +31,7 @@ Use `hotd <group> <command> --help` for arguments and filters. Quote names conta
 | `character` (`c`) | list, info, family, tree, relation, ancestors, descendants, titles, dragon, timeline, aliases |
 | `house` (`h`) | list, info, members, tree, heads, succession, branches, vassals, liege, relation, lands, dragons, history |
 | `dragon` (`d`) | list, info, riders, compare |
-| `relation <a> <b>` | Trace connections across the catalog. Use `--type blood` to exclude shorter non-family connections. |
+| `relation <a> <b>` | Trace connections across the catalog. Use `--type blood` to trace biological ancestry. An explicit `--lineage` overrides this default. |
 
 The defaults are `--series hotd --canon show --lineage legal --detail simple`. Select `--canon book` or `--canon both` for recorded book differences. Use `--lineage biological` or `--lineage both` for alternative parentage. Simple profiles omit death details. Trees, timelines, rider histories and detailed profiles can reveal plot developments.
 
@@ -39,10 +39,10 @@ Use `--source` for references, `--limit` to cap results and `-o <file>` to save 
 
 ## Coverage and credits
 
-The bundled snapshot has 68 characters, 22 houses and 17 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
+The show catalog has 82 characters, 22 houses and 19 dragons. The book catalog has 83 characters, 22 houses and 20 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
 
 Character credits and episode data draw on the [Game of Thrones Wiki](https://gameofthrones.fandom.com/wiki/Game_of_Thrones_Wiki) and its contributors (CC BY-SA, see individual pages for terms). Other references include George R. R. Martin’s *Fire & Blood* and [Pixomondo’s discussion of dragon visual effects](https://www.artofvfx.com/house-of-the-dragon-sven-martin-vfx-supervisor-pixomondo/).
 
-Queries do not contact external services. Edit `data/characters.json` and `src/data.ts` to maintain the snapshot, then run `npm test` to rebuild and verify it.
+Queries do not contact external services. See [data checks and sources](DATA.md) for adaptation differences. Edit `data/characters.json`, `src/data.ts` and the book overrides in `src/catalog.ts` to maintain the snapshot, then run `npm test` to rebuild and verify it.
 
 The [MIT license](LICENSE) covers the code. Third-party content retains its original terms.

@@ -295,6 +295,10 @@ export const relationOptions: Configure = (c) => {
     "all",
   );
   c.option("--all", "Include alternate paths");
+  c.addHelpText(
+    "after",
+    "--type blood uses biological ancestry unless --lineage is specified.",
+  );
 };
 register(
   "relation <a> <b>",

@@ -367,3 +367,45 @@ test("family trees retain same-house marriages, both parents and collateral line
     /line: Otto Hightower\n.*Alyrie/,
   );
 });
+
+test("an unavailable person never fuzzy-matches another relative", () => {
+  for (const args of [
+    ["Hobert Hightower", "book"],
+    ["Maelor", "show"],
+    ["Nettles", "show"],
+  ]) {
+    const r = invoke("c", "info", args[0], "--canon", args[1]);
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /No matching entry/);
+  }
+  for (const args of [
+    ["Nettles"],
+    ["d", "riders", "Morning"],
+    ["c", "dragon", "Nettles"],
+  ]) {
+    const rows = json(...args, "--canon", "both");
+    assert.deepEqual(rows[0].data, []);
+    assert.match(rows[0].notes[0], /No matching entry/);
+    assert.match(
+      JSON.stringify(rows[1].data),
+      args.includes("Morning") ? /Rhaena/ : /Sheepstealer/,
+    );
+  }
+  assert.notEqual(
+    invoke("c", "info", "NobodyHere", "--canon", "both").status,
+    0,
+  );
+});
+test("blood queries default to biological parents and respect explicit lineage", () => {
+  const args = ["relation", "Laenor", "Jace", "--type", "blood"];
+  assert.notEqual(json(...args).data[0]?.relationship, "father");
+  assert.equal(
+    json(...args, "--lineage", "legal").data[0].relationship,
+    "father",
+  );
+  assert.equal(
+    json("c", "relation", "Harwin", "Jace", "--type", "blood").data[0]
+      .relationship,
+    "father",
+  );
+});

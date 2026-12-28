@@ -33,6 +33,27 @@ export const normalize = (s: string) =>
 export function matches(a: string | undefined, b: string | undefined) {
   return !b || normalize(a ?? "") === normalize(b);
 }
+export class UnavailableInCanon extends Error {}
+// Resolve known names before fuzzy matching. A missing person in one
+// adaptation must never turn into a similarly spelled relative.
+let knownNames: Set<string> | undefined;
+function knownName(q: string) {
+  if (!knownNames) {
+    const show = new Catalog("show", "legal"),
+      book = new Catalog("book", "legal");
+    knownNames = new Set(
+      [
+        ...show.people,
+        ...book.people,
+        ...show.dragons,
+        ...book.dragons,
+      ].flatMap((x) => [x.name, ...(x.aliases ?? [])].map(normalize)),
+    );
+  }
+  return (
+    knownNames.has(q) || [...knownNames].some((n) => n.startsWith(q + " "))
+  );
+}
 export function find<T extends { name: string; aliases?: string[] }>(
   items: T[],
   input: string,
@@ -46,6 +67,10 @@ export function find<T extends { name: string; aliases?: string[] }>(
   let hits = entries.filter((e) => e.names.includes(q));
   if (!hits.length)
     hits = entries.filter((e) => e.names.some((n) => n.startsWith(q + " ")));
+  if (!hits.length && knownName(q))
+    throw new UnavailableInCanon(
+      "No matching entry in this catalog for " + input,
+    );
   if (!hits.length) {
     const fuzzy = new Fuse(entries, {
       keys: ["names"],
@@ -110,8 +135,13 @@ export class Catalog {
         if (p.id === "ormund") p.parents = ["ormundFather"];
         if (p.id === "oscar") p.parents = ["elmo"];
       }
-      this.dragon("Sheepstealer").riders = ["nettles"];
-      this.dragon("Balerion").riders = ["aegon1", "maegor", "aerea", "viserys"];
+      this.dragons.find((d) => d.name === "Sheepstealer")!.riders = ["nettles"];
+      this.dragons.find((d) => d.name === "Balerion")!.riders = [
+        "aegon1",
+        "maegor",
+        "aerea",
+        "viserys",
+      ];
       this.dragons.push({
         name: "Morning",
         riders: ["rhaena"],

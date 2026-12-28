@@ -1,0 +1,28 @@
+# Relationship data checks
+
+The catalog is a curated snapshot. The show is the default. Historical relatives may use shared background from *Fire & Blood* when the adaptation gives no conflicting account. An unnamed intermediate relative preserves a known generation without inventing a name. An empty list means no matching record is available.
+
+## Adaptation differences
+
+| Check | Show | Book | Reference |
+| --- | --- | --- | --- |
+| Ormund and Otto | Hobert is Ormund's father and Otto's brother | Otto's elder brother is unnamed | [Ormund](https://awoiaf.westeros.org/index.php/Ormund_Hightower) |
+| Vaemond and Corlys | Brothers | Nephew and uncle | [Vaemond](https://awoiaf.westeros.org/index.php/Vaemond_Velaryon) |
+| Oscar and Grover | Grandson | Great-grandson through Elmo | [Elmo](https://awoiaf.westeros.org/index.php/Elmo) |
+| Addam and Alyn | Sons of Marilda and Corlys | Marilda is recorded. Paternity is disputed. | [Marilda](https://awoiaf.westeros.org/index.php/Marilda_of_Hull) |
+| Rhaenyra's three Velaryon sons | Laenor in legal queries, Harwin in biological queries | Laenor in legal queries, disputed biological father omitted | [Family tree](https://www.gamesradar.com/targaryen-family-tree-house-of-the-dragon/) |
+| Sheepstealer | Rhaena | Nettles. Rhaena rides Morning. | [HBO Max Asia clip](https://www.youtube.com/watch?v=ijvzDMgX_Lo), [showrunner interview](https://www.gamesradar.com/entertainment/fantasy-shows/house-of-the-dragon-season-3-showrunner-explains-why-rhaena-replaces-nettles-in-the-george-r-r-martin-adaptation/) |
+| Balerion | Includes Daenys from production material | Includes Aerea from the historical account | [Balerion](https://awoiaf.westeros.org/index.php/Balerion) |
+
+Additional checks include [Jocelyn's maternal half-siblings](https://awoiaf.westeros.org/index.php/Jocelyn_Baratheon), [Quicksilver's two riders](https://awoiaf.westeros.org/index.php/Quicksilver) and [Stormcloud](https://awoiaf.westeros.org/index.php/Stormcloud). Dragon lookups include documented bonds. A bond does not establish that a flight appeared on screen. The last recorded rider is a historical lookup, with no assertion of current status.
+
+## Rechecking a change
+
+Run `npm test` after editing. The tests check reference integrity, ancestry cycles, sibling symmetry, rider order, reverse mount lookups, selected family trees and canon-specific answers. They can catch inconsistent records but cannot establish historical accuracy on their own. When changing a relationship, check the source and update the relevant assertion independently.
+
+```sh
+hotd relation Vaemond Corlys --type blood --canon both
+hotd character family Jace --type parents --lineage both --canon both
+hotd house tree Hightower --include-spouses
+hotd dragon riders Sheepstealer --canon both
+```

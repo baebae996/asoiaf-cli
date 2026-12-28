@@ -1,7 +1,14 @@
 #!/usr/bin/env node
 import { Command, Option, InvalidArgumentError } from "commander";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
-import { Catalog, bookSource, wiki, houses, find } from "./catalog.js";
+import {
+  Catalog,
+  UnavailableInCanon,
+  bookSource,
+  wiki,
+  houses,
+  find,
+} from "./catalog.js";
 import { render, type Result } from "./render.js";
 
 export interface Flags {
@@ -115,7 +122,15 @@ export function register(
     if (o.from && o.to && o.from > o.to)
       throw Error("--from cannot exceed --to");
     if (o.depth > 32) throw Error("Maximum depth is 32");
+    if (
+      cmd.name() === "relation" &&
+      o.type === "blood" &&
+      app.getOptionValueSource("lineage") === "default"
+    )
+      o.lineage = "biological";
     const results: Result[] = [];
+    let missing: UnavailableInCanon | undefined;
+    let matched = false;
     const split =
       [
         "tree",
@@ -132,7 +147,22 @@ export function register(
         ? ["legal", "biological"]
         : [o.lineage === "both" ? "legal" : o.lineage]) {
         const db = new Catalog(canon === "book" ? "book" : "show", line);
-        const r = handler(db, args, o);
+        let r: Result;
+        try {
+          r = handler(db, args, o);
+          matched = true;
+        } catch (error) {
+          if (o.canon !== "both" || !(error instanceof UnavailableInCanon))
+            throw error;
+          missing = error;
+          results.push({
+            canon,
+            lineage: split ? line : undefined,
+            data: [],
+            notes: [error.message],
+          });
+          continue;
+        }
         if (!r.root && Array.isArray(r.data) && o.limit)
           r.data = r.data.slice(0, o.limit);
         r.canon = canon;
@@ -152,6 +182,7 @@ export function register(
         results.push(r);
       }
     }
+    if (!matched && missing) throw missing;
     const out = render(results, o.format);
     if (o.output) writeFileSync(o.output, out + "\n");
     else console.log(out);
@@ -204,6 +235,20 @@ async function main() {
         ...db.dragons,
         ...houses.map((h) => ({ ...h, aliases: ["House " + h.name] })),
       ];
+      if (
+        argv.some(
+          (v, i) =>
+            v === "--canon=both" || (v === "--canon" && argv[i + 1] === "both"),
+        )
+      ) {
+        const book = new Catalog("book", "legal");
+        const names = new Set(items.map((x) => x.name));
+        items.push(
+          ...[...book.people, ...book.dragons].filter(
+            (x) => !names.has(x.name),
+          ),
+        );
+      }
       const match = find(items, argv[i]);
       const kind =
         "id" in match ? "character" : "seat" in match ? "house" : "dragon";
