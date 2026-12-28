@@ -317,7 +317,7 @@ export const dragons = [
   ),
   dragon(
     "Balerion",
-    ["aegon1", "maegor", "aerea", "viserys"],
+    ["daenys", "aegon1", "maegor", "viserys"],
     "Enormous black dragon",
     "Larger than Vhagar at his peak",
     "historical",
@@ -389,7 +389,26 @@ export const dragons = [
   ),
   dragon("Arrax", ["luke"], "Pale, youthful appearance", "Small", "black"),
   dragon("Tyraxes", ["joff"], "Young dragon", "Small", "black"),
-  dragon("Sheepstealer", [], "Wild dragon associated with sheep", "Unknown"),
+  dragon(
+    "Stormcloud",
+    ["aegon3"],
+    "Young dragon bonded to Aegon the Younger",
+    "Small",
+    "black",
+  ),
+  dragon(
+    "Quicksilver",
+    ["aenys", "uncrowned"],
+    "Shared by father and son in succession",
+    "Unknown",
+    "historical",
+  ),
+  dragon(
+    "Sheepstealer",
+    ["rhaena"],
+    "Wild dragon associated with sheep",
+    "Unknown",
+  ),
   dragon(
     "Meraxes",
     ["conquerorR"],

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { Command, Option, InvalidArgumentError } from "commander";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
-import { Catalog, bookSource, wiki, houses, dragons, find } from "./catalog.js";
+import { Catalog, bookSource, wiki, houses, find } from "./catalog.js";
 import { render, type Result } from "./render.js";
 
 export interface Flags {
@@ -201,7 +201,7 @@ async function main() {
       const db = new Catalog(canon, "legal");
       const items = [
         ...db.people,
-        ...dragons,
+        ...db.dragons,
         ...houses.map((h) => ({ ...h, aliases: ["House " + h.name] })),
       ];
       const match = find(items, argv[i]);

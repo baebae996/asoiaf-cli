@@ -1,14 +1,7 @@
 import { choice, register, type Handler, type Configure } from "../cli.js";
 import { type Person } from "../data.js";
 import { type Edge } from "../render.js";
-import {
-  type Catalog,
-  house,
-  houses,
-  dragons,
-  normalize,
-  find,
-} from "../catalog.js";
+import { type Catalog, house, houses, normalize, find } from "../catalog.js";
 
 type Link = { from: string; to: string; type: string; label: string };
 function linksFor(db: Catalog) {
@@ -159,7 +152,7 @@ function resolve(db: Catalog, input: string, kind?: string) {
   if (kind === "character") return db.person(input).name;
   const options = [
     ...db.people,
-    ...dragons,
+    ...db.dragons,
     ...houses,
     ...houses.flatMap((h) =>
       [h.seat, ...Object.values(h.lands ?? {}).flat()].map((name) => ({

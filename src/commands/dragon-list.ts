@@ -1,11 +1,11 @@
 import { register } from "../cli.js";
-import { dragons, matches } from "../catalog.js";
+import { matches } from "../catalog.js";
 register(
   "dragon list",
   "Find dragons by faction or rider",
   (db, _, o) => {
     const rider = typeof o.rider === "string" ? db.person(o.rider) : null;
-    const data = dragons
+    const data = db.dragons
       .filter(
         (d) =>
           matches(d.faction, o.faction) &&

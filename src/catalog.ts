@@ -21,7 +21,7 @@ function rows<T>(kind: string): T[] {
 }
 const people = rows<Person>("character");
 export const houses = rows<House>("house");
-export const dragons = rows<Dragon>("dragon");
+const dragons = rows<Dragon>("dragon");
 db.close();
 export const unknown = "Unknown";
 export const normalize = (s: string) =>
@@ -66,13 +66,15 @@ export function find<T extends { name: string; aliases?: string[] }>(
   return hits[0].item;
 }
 export const house = (n: string) => find(houses, n.replace(/^house +/i, ""));
-export const dragon = (n: string) => find(dragons, n);
+
 export const wiki = (title: string) =>
   "https://gameofthrones.fandom.com/wiki/" +
   encodeURIComponent(title.replaceAll(" ", "_"));
 export const bookSource =
   "George R. R. Martin, Fire & Blood (2018), Heirs of the Dragon and The Dying of the Dragons";
 export class Catalog {
+  dragons = structuredClone(dragons);
+  dragon = (name: string) => find(this.dragons, name);
   people: Person[];
   siblingPairs: string[][];
   constructor(
@@ -108,6 +110,23 @@ export class Catalog {
         if (p.id === "ormund") p.parents = ["ormundFather"];
         if (p.id === "oscar") p.parents = ["elmo"];
       }
+      this.dragon("Sheepstealer").riders = ["nettles"];
+      this.dragon("Balerion").riders = ["aegon1", "maegor", "aerea", "viserys"];
+      this.dragons.push({
+        name: "Morning",
+        riders: ["rhaena"],
+        trait: "Pink scales and black horns",
+        size: "Small",
+        faction: "black",
+        aliases: [],
+      });
+      this.people.push({
+        id: "nettles",
+        name: "Nettles",
+        page: "Nettles",
+        gender: "female",
+        aliases: ["Netty"],
+      });
       this.siblingPairs.push(["otto", "ormundFather"]);
       this.people.push(
         {
@@ -182,7 +201,7 @@ export class Catalog {
             (pair) => pair.includes(p.id) && pair.includes(c.id),
           )),
     );
-  mounts = (p: Person) => dragons.filter((d) => d.riders.includes(p.id));
+  mounts = (p: Person) => this.dragons.filter((d) => d.riders.includes(p.id));
   membershipRegion = (p: Person) =>
     houses.find((h) => h.name === p.house)?.region ?? unknown;
   members = (h: House) => this.people.filter((p) => p.house === h.name);

@@ -1,10 +1,9 @@
 import { register } from "../cli.js";
-import { dragon } from "../catalog.js";
 register(
   "dragon compare <first> <others...>",
   "Compare two or more dragons side by side",
   (db, args, o) => {
-    const list = [...new Set(args.map(dragon))];
+    const list = [...new Set(args.map(db.dragon))];
     if (list.length < 2) throw Error("Specify at least two different dragons");
     return {
       data: list.map((d) => ({

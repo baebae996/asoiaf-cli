@@ -1,10 +1,9 @@
 import { register } from "../cli.js";
-import { dragon } from "../catalog.js";
 register(
   "dragon info <dragon>",
   "Show distinguishing traits and relative size",
   (db, [name], o) => {
-    const d = dragon(name),
+    const d = db.dragon(name),
       detail = o.detail === "detailed",
       model = db.canon === "show" && d.name === "Vhagar";
     return {

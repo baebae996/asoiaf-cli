@@ -389,7 +389,8 @@
       "S03E04",
       "S03E06",
       "S03E07"
-    ]
+    ],
+    "aliases": ["Rhaena"]
   },
   {
     "id": "rhaenyra",
@@ -1397,5 +1398,13 @@
     "page": "Grover Tully's son",
     "house": "Tully",
     "parents": ["grover"]
+  },
+  {
+    "id": "daenys",
+    "name": "Daenys Targaryen",
+    "house": "Targaryen",
+    "gender": "female",
+    "aliases": ["Daenys the Dreamer"],
+    "page": "Daenys Targaryen"
   }
 ]

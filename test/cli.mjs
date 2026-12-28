@@ -296,3 +296,29 @@ test("historical and show families are connected without inventing disputed fath
     /Corlys|Laenor/,
   );
 });
+
+test("rider changes reach both directions, filters, comparisons and house trees", () => {
+  const riders = json("d", "riders", "Sheepstealer", "--canon", "both");
+  assert.deepEqual(
+    riders.map((x) => x.data.riders),
+    [["Rhaena Targaryen"], ["Nettles"]],
+  );
+  assert.match(run("c", "dragon", "Rhaena"), /Sheepstealer/);
+  assert.match(
+    run("d", "list", "--rider", "Rhaena", "--canon", "book"),
+    /Morning/,
+  );
+  assert.match(
+    run("d", "compare", "Sheepstealer", "Syrax", "--canon", "book"),
+    /Nettles/,
+  );
+  assert.match(
+    run("h", "tree", "Targaryen", "--root", "Daemon", "--riders"),
+    /Rhaena Targaryen \[Sheepstealer\]/,
+  );
+  assert.match(run("h", "dragons", "Targaryen", "--canon", "book"), /Morning/);
+  assert.match(
+    run("relation", "Nettles", "Sheepstealer", "--canon", "book"),
+    /rides/,
+  );
+});
