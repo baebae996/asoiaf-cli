@@ -164,7 +164,15 @@ function tree(r: Result) {
           e.label +
           ": " +
           e.to +
-          visit(e.to, indent + (last ? "    " : "│   "))
+          // A spouse or sibling may also have a separate descent line.
+          (["spouse", "sibling"].includes(e.label) &&
+          r.edges!.some(
+            (other) =>
+              other.to === e.to &&
+              (other.label === "line" || other.label.startsWith("child")),
+          )
+            ? ""
+            : visit(e.to, indent + (last ? "    " : "│   ")))
         );
       })
       .join("");

@@ -12,19 +12,24 @@ register(
       edges.push({ from: a.name, to: b.name, label });
     }
     function expand(a: Person, up: boolean, depth: number) {
-      if (!depth) return;
-      const relatives = up ? db.parents(a) : db.children(a);
-      for (const b of relatives) {
-        const partner =
-          !up && o.spouses ? db.parents(b).find((x) => x !== a) : undefined;
-        link(
-          a,
-          b,
-          up ? "parent" : partner ? "child with " + partner.name : "child",
-        );
-        if (seen.has(b)) continue;
-        seen.add(b);
-        expand(b, up, depth - 1);
+      const queue = [{ person: a, remaining: depth }];
+      for (const { person, remaining } of queue) {
+        if (!remaining) continue;
+        const relatives = up ? db.parents(person) : db.children(person);
+        for (const b of relatives) {
+          const partner =
+            !up && o.spouses
+              ? db.parents(b).find((x) => x !== person)
+              : undefined;
+          link(
+            person,
+            b,
+            up ? "parent" : partner ? "child with " + partner.name : "child",
+          );
+          if (seen.has(b)) continue;
+          seen.add(b);
+          queue.push({ person: b, remaining: remaining - 1 });
+        }
       }
     }
     if (o.siblings) for (const s of db.siblings(p)) link(p, s, "sibling");

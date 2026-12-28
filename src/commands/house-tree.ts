@@ -19,33 +19,51 @@ register(
         (o.riders && mounts.length ? " [" + mounts.join(", ") + "]" : "")
       );
     };
-    const seen = new Set<Person>();
-    function visit(p: Person, depth: number) {
-      if (seen.has(p)) return;
-      seen.add(p);
-      for (const s of db.spouses(p)) {
-        if (o.includeSpouses && s.house !== h.name) {
-          if (!seen.has(s))
-            edges.push({ from: title(p), to: title(s), label: "spouse" });
-        }
-      }
-      if (!depth) return;
-      for (const child of db.children(p)) {
-        if (child.house !== h.name && !o.includeBranches) continue;
-        edges.push({ from: title(p), to: title(child), label: "child" });
-        visit(child, depth - 1);
-      }
-    }
     const root = o.root ? db.person(o.root) : undefined;
     if (root && !members.includes(root))
       throw Error("Root must be a member of House " + h.name);
     const label = root ? title(root) : "House " + h.name;
-    if (root) visit(root, o.depth ?? 2);
-    else
-      for (const p of roots) {
+    // Visit the nearest occurrence first. A shared descendant may be reachable
+    // through both a long branch and a short one in the same pedigree.
+    const queue = (root ? [root] : roots).map((p) => ({
+      p,
+      depth: o.depth ?? (root ? 2 : Infinity),
+    }));
+    if (!root)
+      for (const p of roots)
         edges.push({ from: label, to: title(p), label: "line" });
-        visit(p, o.depth ?? 12);
+    const seen = new Set<Person>();
+    const sources = new Set<Person>();
+    for (const { p, depth } of queue) {
+      if (seen.has(p)) continue;
+      seen.add(p);
+      sources.add(p);
+      if (o.includeSpouses)
+        for (const s of db.spouses(p)) {
+          if (!seen.has(s))
+            edges.push({ from: title(p), to: title(s), label: "spouse" });
+          sources.add(s);
+        }
+      // Preserve sibling ties even when the parents' names aren't recorded.
+      if (!root && roots.includes(p))
+        for (const s of db.siblings(p)) {
+          if (roots.includes(s) && !seen.has(s))
+            edges.push({ from: title(p), to: title(s), label: "sibling" });
+        }
+      if (!depth) continue;
+      for (const child of db.children(p)) {
+        if (child.house !== h.name && !o.includeBranches) continue;
+        const other =
+          o.includeSpouses && db.parents(child).find((q) => q !== p);
+        if (other) sources.add(other);
+        edges.push({
+          from: title(p),
+          to: title(child),
+          label: other ? "child with " + other.name : "child",
+        });
+        queue.push({ p: child, depth: depth - 1 });
       }
+    }
     if (o.includeBranches)
       for (const branch of h.branches ?? []) {
         edges.push({ from: label, to: "House " + branch, label: "branch" });
@@ -54,7 +72,7 @@ register(
       data: edges,
       edges,
       root: label,
-      pages: ["House " + h.name, ...[...seen].map((p) => p.page)],
+      pages: ["House " + h.name, ...[...sources].map((p) => p.page)],
     };
   },
   (c) => {

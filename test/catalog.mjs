@@ -45,3 +45,42 @@ for (const canon of ["show", "book"]) {
       for (const id of d.riders) assert.deepEqual(db.mounts(db.byId(id)), [d]);
   });
 }
+
+for (const canon of ["show", "book"])
+  for (const lineage of ["legal", "biological"]) {
+    test(
+      canon +
+        " / " +
+        lineage +
+        " pedigrees have valid reciprocal links and no ancestry cycles",
+      () => {
+        const db = new Catalog(canon, lineage);
+        assert.equal(
+          new Set(db.people.map((p) => p.id)).size,
+          db.people.length,
+        );
+        assert.equal(
+          new Set(db.people.map((p) => p.name)).size,
+          db.people.length,
+        );
+        const complete = new Set();
+        function visit(p, path) {
+          assert.ok(!path.has(p), p.name);
+          if (complete.has(p)) return;
+          const parents = db.parents(p);
+          assert.ok(parents.length <= 2);
+          assert.equal(new Set(parents).size, parents.length);
+          for (const q of parents) {
+            assert.ok(db.children(q).includes(p));
+            visit(q, new Set([...path, p]));
+          }
+          for (const id of p.partners ?? [])
+            assert.ok(db.spouses(db.byId(id)).includes(p));
+          for (const q of db.siblings(p)) assert.ok(db.siblings(q).includes(p));
+          complete.add(p);
+        }
+        for (const pair of db.siblingPairs) for (const id of pair) db.byId(id);
+        for (const p of db.people) visit(p, new Set());
+      },
+    );
+  }

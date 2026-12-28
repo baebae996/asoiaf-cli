@@ -322,3 +322,48 @@ test("rider changes reach both directions, filters, comparisons and house trees"
     /rides/,
   );
 });
+
+test("family trees retain same-house marriages, both parents and collateral lines", () => {
+  const args = [
+    "h",
+    "tree",
+    "Targaryen",
+    "--root",
+    "Viserys I Targaryen",
+    "--depth",
+    "2",
+    "--include-spouses",
+  ];
+  const edges = json(...args).edges;
+  assert.equal(
+    edges.filter((e) => e.label === "spouse" && /Aegon II|Helaena/.test(e.to))
+      .length,
+    1,
+  );
+  assert.ok(
+    edges.some(
+      (e) =>
+        e.to === "Rhaenyra Targaryen" && e.label === "child with Aemma Arryn",
+    ),
+  );
+  assert.ok(
+    edges.some(
+      (e) =>
+        e.to === "Daeron Targaryen" &&
+        e.label === "child with Alicent Hightower",
+    ),
+  );
+  assert.equal(edges.filter((e) => e.to === "Jaehaera Targaryen").length, 2);
+  assert.match(
+    run("h", "tree", "Hightower", "--include-spouses"),
+    /sibling: Otto Hightower/,
+  );
+  assert.match(
+    run("h", "tree", "Hightower", "--include-spouses"),
+    /spouse: Lynesse Hightower/,
+  );
+  assert.match(
+    run("h", "tree", "Hightower", "--include-spouses"),
+    /line: Otto Hightower\n.*Alyrie/,
+  );
+});
