@@ -1,0 +1,1683 @@
+[
+  {
+    "id": "aegon1",
+    "name": "Aegon I Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "partners": [
+      "visenya",
+      "conquerorR"
+    ],
+    "titles": [
+      "King"
+    ],
+    "aliases": [
+      "Aegon the Conqueror"
+    ],
+    "page": "Aegon I Targaryen"
+  },
+  {
+    "id": "visenya",
+    "name": "Visenya Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "titles": [
+      "Queen"
+    ],
+    "page": "Visenya Targaryen"
+  },
+  {
+    "id": "conquerorR",
+    "name": "Rhaenys Targaryen (Conqueror)",
+    "gender": "female",
+    "house": "Targaryen",
+    "titles": [
+      "Queen"
+    ],
+    "page": "Rhaenys Targaryen (Conqueror)"
+  },
+  {
+    "id": "aenys",
+    "name": "Aenys I Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "aegon1",
+      "conquerorR"
+    ],
+    "partners": [
+      "alyssaV"
+    ],
+    "titles": [
+      "King"
+    ],
+    "page": "Aenys I Targaryen"
+  },
+  {
+    "id": "alyssaV",
+    "name": "Alyssa Velaryon",
+    "gender": "female",
+    "house": "Velaryon",
+    "titles": [
+      "Queen"
+    ],
+    "page": "Alyssa Velaryon"
+  },
+  {
+    "id": "jae",
+    "name": "Jaehaerys I Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "aenys",
+      "alyssaV"
+    ],
+    "partners": [
+      "alysanne"
+    ],
+    "titles": [
+      "King"
+    ],
+    "aliases": [
+      "The Old King",
+      "The Conciliator"
+    ],
+    "page": "Jaehaerys I Targaryen",
+    "actors": [
+      "Michael Carter"
+    ],
+    "episodes": [
+      "S01E01"
+    ],
+    "birth": 34
+  },
+  {
+    "id": "alysanne",
+    "name": "Alysanne Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "parents": [
+      "aenys",
+      "alyssaV"
+    ],
+    "titles": [
+      "Queen"
+    ],
+    "aliases": [
+      "Good Queen Alysanne"
+    ],
+    "page": "Alysanne Targaryen"
+  },
+  {
+    "id": "aemon",
+    "name": "Aemon Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "jae",
+      "alysanne"
+    ],
+    "partners": [
+      "jocelyn"
+    ],
+    "titles": [
+      "Prince"
+    ],
+    "page": "Aemon Targaryen (son of Jaehaerys I)"
+  },
+  {
+    "id": "jocelyn",
+    "name": "Jocelyn Baratheon",
+    "gender": "female",
+    "house": "Baratheon",
+    "page": "Jocelyn Baratheon"
+  },
+  {
+    "id": "baelon",
+    "name": "Baelon Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "jae",
+      "alysanne"
+    ],
+    "partners": [
+      "alyssa"
+    ],
+    "titles": [
+      "Prince"
+    ],
+    "aliases": [
+      "Baelon the Brave"
+    ],
+    "page": "Baelon Targaryen (son of Jaehaerys I)"
+  },
+  {
+    "id": "alyssa",
+    "name": "Alyssa Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "parents": [
+      "jae",
+      "alysanne"
+    ],
+    "titles": [
+      "Princess"
+    ],
+    "page": "Alyssa Targaryen",
+    "actors": [
+      "Emeline Lambert"
+    ],
+    "episodes": [
+      "S01E01",
+      "S02E05"
+    ]
+  },
+  {
+    "id": "daella",
+    "name": "Daella Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "parents": [
+      "jae",
+      "alysanne"
+    ],
+    "partners": [
+      "rodrik"
+    ],
+    "titles": [
+      "Princess"
+    ],
+    "page": "Daella Targaryen"
+  },
+  {
+    "id": "rodrik",
+    "name": "Rodrik Arryn",
+    "gender": "male",
+    "house": "Arryn",
+    "titles": [
+      "Lord of the Eyrie"
+    ],
+    "page": "Rodrik Arryn"
+  },
+  {
+    "id": "aemma",
+    "name": "Aemma Arryn",
+    "gender": "female",
+    "house": "Arryn",
+    "parents": [
+      "rodrik",
+      "daella"
+    ],
+    "titles": [
+      "Queen"
+    ],
+    "page": "Aemma Arryn",
+    "actors": [
+      "Siân Brooke"
+    ],
+    "episodes": [
+      "S01E01"
+    ]
+  },
+  {
+    "id": "viserys",
+    "name": "Viserys I Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "baelon",
+      "alyssa"
+    ],
+    "partners": [
+      "aemma",
+      "alicent"
+    ],
+    "titles": [
+      "Prince",
+      "King"
+    ],
+    "aliases": [
+      "Viserys the Peaceful"
+    ],
+    "page": "Viserys I Targaryen",
+    "actors": [
+      "Paddy Considine"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E03",
+      "S01E04",
+      "S01E05",
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S02E01",
+      "S02E06",
+      "S02E07"
+    ]
+  },
+  {
+    "id": "daemon",
+    "name": "Daemon Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "baelon",
+      "alyssa"
+    ],
+    "partners": [
+      "rhea",
+      "laena",
+      "rhaenyra"
+    ],
+    "faction": "black",
+    "titles": [
+      "Prince",
+      "Commander of the City Watch",
+      "King of the Narrow Sea",
+      "Prince Consort"
+    ],
+    "aliases": [
+      "The Rogue Prince",
+      "Lord Flea Bottom"
+    ],
+    "page": "Daemon Targaryen",
+    "actors": [
+      "Matt Smith"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E03",
+      "S01E04",
+      "S01E05",
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E10",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ],
+    "birth": 81,
+    "age": 51,
+    "ageSeason": 2
+  },
+  {
+    "id": "rhea",
+    "name": "Rhea Royce",
+    "gender": "female",
+    "house": "Royce",
+    "titles": [
+      "Lady of Runestone"
+    ],
+    "page": "Rhea Royce"
+  },
+  {
+    "id": "rhaenys",
+    "name": "Rhaenys Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "parents": [
+      "aemon",
+      "jocelyn"
+    ],
+    "partners": [
+      "corlys"
+    ],
+    "faction": "black",
+    "titles": [
+      "Princess"
+    ],
+    "aliases": [
+      "The Queen Who Never Was"
+    ],
+    "page": "Rhaenys Targaryen (daughter of Aemon)",
+    "actors": [
+      "Eve Best"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E05",
+      "S01E07",
+      "S01E08",
+      "S01E09",
+      "S01E10",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04"
+    ]
+  },
+  {
+    "id": "corlys",
+    "name": "Corlys Velaryon",
+    "gender": "male",
+    "house": "Velaryon",
+    "faction": "black",
+    "titles": [
+      "Lord of the Tides",
+      "Master of Ships",
+      "Hand of the Queen"
+    ],
+    "aliases": [
+      "The Sea Snake"
+    ],
+    "page": "Corlys Velaryon",
+    "actors": [
+      "Steve Toussaint"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E03",
+      "S01E05",
+      "S01E07",
+      "S01E10",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E04",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ]
+  },
+  {
+    "id": "vaemond",
+    "name": "Vaemond Velaryon",
+    "gender": "male",
+    "house": "Velaryon",
+    "titles": [
+      "Ser"
+    ],
+    "page": "Vaemond Velaryon"
+  },
+  {
+    "id": "laenor",
+    "name": "Laenor Velaryon",
+    "gender": "male",
+    "house": "Velaryon",
+    "parents": [
+      "corlys",
+      "rhaenys"
+    ],
+    "partners": [
+      "rhaenyra"
+    ],
+    "titles": [
+      "Ser"
+    ],
+    "page": "Laenor Velaryon",
+    "actors": [
+      "John Macmillan",
+      "Theo Nate",
+      "Matthew Carver"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E03",
+      "S01E05",
+      "S01E06",
+      "S01E07"
+    ],
+    "birth": 98
+  },
+  {
+    "id": "laena",
+    "name": "Laena Velaryon",
+    "gender": "female",
+    "house": "Velaryon",
+    "parents": [
+      "corlys",
+      "rhaenys"
+    ],
+    "titles": [
+      "Lady"
+    ],
+    "page": "Laena Velaryon",
+    "actors": [
+      "Nanna Blondell",
+      "Savannah Steyn",
+      "Nova Foueillis-Mosé"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E05",
+      "S01E06",
+      "S02E04",
+      "S02E05"
+    ],
+    "birth": 100
+  },
+  {
+    "id": "baela",
+    "name": "Baela Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "parents": [
+      "daemon",
+      "laena"
+    ],
+    "faction": "black",
+    "titles": [
+      "Lady"
+    ],
+    "page": "Baela Targaryen",
+    "actors": [
+      "Bethany Antonia",
+      "Shani Smethurst"
+    ],
+    "episodes": [
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E10",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ],
+    "birth": 116,
+    "age": 16,
+    "ageSeason": 2
+  },
+  {
+    "id": "rhaena",
+    "name": "Rhaena Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "parents": [
+      "daemon",
+      "laena"
+    ],
+    "faction": "black",
+    "titles": [
+      "Lady"
+    ],
+    "page": "Rhaena Targaryen",
+    "actors": [
+      "Phoebe Campbell",
+      "Eva Ossei-Gerning"
+    ],
+    "episodes": [
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E10",
+      "S02E01",
+      "S02E03",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E04",
+      "S03E06",
+      "S03E07"
+    ],
+    "birth": 118,
+    "age": 14,
+    "ageSeason": 2
+  },
+  {
+    "id": "rhaenyra",
+    "name": "Rhaenyra Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "parents": [
+      "viserys",
+      "aemma"
+    ],
+    "faction": "black",
+    "titles": [
+      "Princess of Dragonstone",
+      "Queen"
+    ],
+    "aliases": [
+      "The Realm's Delight"
+    ],
+    "page": "Rhaenyra Targaryen",
+    "actors": [
+      "Emma D'Arcy",
+      "Milly Alcock"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E03",
+      "S01E04",
+      "S01E05",
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E10",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ],
+    "birth": 97,
+    "age": 35,
+    "ageSeason": 2
+  },
+  {
+    "id": "infant",
+    "name": "Baelon Targaryen (son of Viserys)",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "viserys",
+      "aemma"
+    ],
+    "titles": [
+      "Prince"
+    ],
+    "page": "Baelon Targaryen (son of Viserys)"
+  },
+  {
+    "id": "jace",
+    "name": "Jacaerys Velaryon",
+    "gender": "male",
+    "house": "Velaryon",
+    "parents": [
+      "laenor",
+      "rhaenyra"
+    ],
+    "faction": "black",
+    "titles": [
+      "Prince"
+    ],
+    "aliases": [
+      "Jace"
+    ],
+    "page": "Jacaerys Velaryon",
+    "actors": [
+      "Harry Collett",
+      "Leo Hart"
+    ],
+    "episodes": [
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E10",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E03"
+    ],
+    "birth": 116
+  },
+  {
+    "id": "luke",
+    "name": "Lucerys Velaryon",
+    "gender": "male",
+    "house": "Velaryon",
+    "parents": [
+      "laenor",
+      "rhaenyra"
+    ],
+    "faction": "black",
+    "titles": [
+      "Prince"
+    ],
+    "aliases": [
+      "Luke"
+    ],
+    "page": "Lucerys Velaryon",
+    "actors": [
+      "Elliot Grihault",
+      "Harvey Sadler"
+    ],
+    "episodes": [
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E10"
+    ],
+    "birth": 118
+  },
+  {
+    "id": "joff",
+    "name": "Joffrey Velaryon",
+    "gender": "male",
+    "house": "Velaryon",
+    "parents": [
+      "laenor",
+      "rhaenyra"
+    ],
+    "faction": "black",
+    "titles": [
+      "Prince"
+    ],
+    "page": "Joffrey Velaryon",
+    "actors": [
+      "Oscar Eskinazi"
+    ],
+    "episodes": [
+      "S01E06",
+      "S01E08",
+      "S01E10",
+      "S02E01",
+      "S02E03",
+      "S02E06",
+      "S03E05",
+      "S03E06",
+      "S03E08"
+    ],
+    "birth": 126,
+    "age": 6,
+    "ageSeason": 2
+  },
+  {
+    "id": "aegon3",
+    "name": "Aegon III Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "daemon",
+      "rhaenyra"
+    ],
+    "faction": "black",
+    "titles": [
+      "Prince"
+    ],
+    "aliases": [
+      "Aegon the Younger"
+    ],
+    "page": "Aegon Targaryen (son of Rhaenyra)",
+    "actors": [
+      "Jake and Rory Heard"
+    ],
+    "episodes": [
+      "S01E08",
+      "S02E02",
+      "S02E03",
+      "S02E06",
+      "S02E07"
+    ],
+    "birth": 128,
+    "age": 4,
+    "ageSeason": 2
+  },
+  {
+    "id": "viserys2",
+    "name": "Viserys II Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "daemon",
+      "rhaenyra"
+    ],
+    "faction": "black",
+    "titles": [
+      "Prince"
+    ],
+    "page": "Viserys Targaryen (son of Rhaenyra)",
+    "episodes": [
+      "S01E08",
+      "S02E02",
+      "S02E03",
+      "S02E06"
+    ],
+    "birth": 130,
+    "age": 2,
+    "ageSeason": 2
+  },
+  {
+    "id": "hobert",
+    "name": "Hobert Hightower",
+    "gender": "male",
+    "house": "Hightower",
+    "partners": [
+      "lynesse"
+    ],
+    "titles": [
+      "Lord of Oldtown"
+    ],
+    "page": "Hobert Hightower",
+    "actors": [
+      "Steffan Rhodri"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E03",
+      "S01E05",
+      "S01E07"
+    ]
+  },
+  {
+    "id": "lynesse",
+    "name": "Lynesse Hightower",
+    "gender": "female",
+    "house": "Hightower",
+    "page": "Lynesse Hightower"
+  },
+  {
+    "id": "ormund",
+    "name": "Ormund Hightower",
+    "gender": "male",
+    "house": "Hightower",
+    "parents": [
+      "hobert",
+      "lynesse"
+    ],
+    "faction": "green",
+    "titles": [
+      "Lord of Oldtown"
+    ],
+    "page": "Ormund Hightower",
+    "actors": [
+      "James Norton"
+    ],
+    "episodes": [
+      "S03E01",
+      "S03E03",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ]
+  },
+  {
+    "id": "otto",
+    "name": "Otto Hightower",
+    "gender": "male",
+    "house": "Hightower",
+    "partners": [
+      "alyrie"
+    ],
+    "faction": "green",
+    "titles": [
+      "Ser",
+      "Hand of the King"
+    ],
+    "page": "Otto Hightower",
+    "actors": [
+      "Rhys Ifans"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E03",
+      "S01E04",
+      "S01E05",
+      "S01E07",
+      "S01E08",
+      "S01E09",
+      "S01E10",
+      "S02E01",
+      "S02E02",
+      "S02E08",
+      "S03E02"
+    ]
+  },
+  {
+    "id": "alyrie",
+    "name": "Alyrie Florent",
+    "gender": "female",
+    "house": "Florent",
+    "page": "Alyrie Florent"
+  },
+  {
+    "id": "gwayne",
+    "name": "Gwayne Hightower",
+    "gender": "male",
+    "house": "Hightower",
+    "parents": [
+      "otto",
+      "alyrie"
+    ],
+    "faction": "green",
+    "titles": [
+      "Ser"
+    ],
+    "page": "Gwayne Hightower",
+    "actors": [
+      "Will Willoughby",
+      "Freddie Fox"
+    ],
+    "episodes": [
+      "S01E01",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ]
+  },
+  {
+    "id": "alicent",
+    "name": "Alicent Hightower",
+    "gender": "female",
+    "house": "Hightower",
+    "parents": [
+      "otto",
+      "alyrie"
+    ],
+    "faction": "green",
+    "titles": [
+      "Queen",
+      "Queen Dowager"
+    ],
+    "page": "Alicent Hightower",
+    "actors": [
+      "Olivia Cooke",
+      "Emily Carey"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E03",
+      "S01E04",
+      "S01E05",
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E09",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ],
+    "birth": 98,
+    "age": 34,
+    "ageSeason": 2
+  },
+  {
+    "id": "aegon",
+    "name": "Aegon II Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "viserys",
+      "alicent"
+    ],
+    "partners": [
+      "helaena"
+    ],
+    "faction": "green",
+    "titles": [
+      "Prince",
+      "King"
+    ],
+    "aliases": [
+      "Aegon the Elder"
+    ],
+    "page": "Aegon II Targaryen",
+    "actors": [
+      "Tom Glynn-Carney",
+      "Ty Tennant"
+    ],
+    "episodes": [
+      "S01E03",
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E09",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ],
+    "birth": 113,
+    "age": 19,
+    "ageSeason": 2
+  },
+  {
+    "id": "helaena",
+    "name": "Helaena Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "parents": [
+      "viserys",
+      "alicent"
+    ],
+    "faction": "green",
+    "titles": [
+      "Princess",
+      "Queen"
+    ],
+    "page": "Helaena Targaryen",
+    "actors": [
+      "Phia Saban",
+      "Evie Allen",
+      "Ziggy Barker"
+    ],
+    "episodes": [
+      "S01E04",
+      "S01E05",
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E09",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E05",
+      "S02E06",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ],
+    "birth": 115
+  },
+  {
+    "id": "aemond",
+    "name": "Aemond Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "viserys",
+      "alicent"
+    ],
+    "faction": "green",
+    "titles": [
+      "Prince",
+      "Prince Regent"
+    ],
+    "aliases": [
+      "Aemond One-Eye"
+    ],
+    "page": "Aemond Targaryen",
+    "actors": [
+      "Ewan Mitchell",
+      "Leo Ashton"
+    ],
+    "episodes": [
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E09",
+      "S01E10",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ],
+    "age": 16,
+    "ageSeason": 2
+  },
+  {
+    "id": "daeron",
+    "name": "Daeron Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "viserys",
+      "alicent"
+    ],
+    "faction": "green",
+    "titles": [
+      "Prince"
+    ],
+    "aliases": [
+      "Daeron the Daring"
+    ],
+    "page": "Daeron Targaryen",
+    "actors": [
+      "Benjamin Evan Ainsworth"
+    ],
+    "episodes": [
+      "S01E07",
+      "S02E08",
+      "S03E01",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ],
+    "birth": 116,
+    "age": 16,
+    "ageSeason": 2
+  },
+  {
+    "id": "twinsJ",
+    "name": "Jaehaerys Targaryen",
+    "gender": "male",
+    "house": "Targaryen",
+    "parents": [
+      "aegon",
+      "helaena"
+    ],
+    "titles": [
+      "Prince"
+    ],
+    "page": "Jaehaerys Targaryen"
+  },
+  {
+    "id": "jaehaera",
+    "name": "Jaehaera Targaryen",
+    "gender": "female",
+    "house": "Targaryen",
+    "parents": [
+      "aegon",
+      "helaena"
+    ],
+    "titles": [
+      "Princess"
+    ],
+    "page": "Jaehaera Targaryen",
+    "actors": [
+      "Lulu Barker",
+      "Ziggy Barker"
+    ],
+    "episodes": [
+      "S01E09",
+      "S02E01",
+      "S02E03",
+      "S03E02",
+      "S03E04",
+      "S03E05",
+      "S03E07"
+    ],
+    "birth": 128,
+    "age": 4,
+    "ageSeason": 2
+  },
+  {
+    "id": "lyonel",
+    "name": "Lyonel Strong",
+    "gender": "male",
+    "house": "Strong",
+    "titles": [
+      "Lord of Harrenhal",
+      "Master of Laws",
+      "Hand of the King"
+    ],
+    "page": "Lyonel Strong",
+    "actors": [
+      "Gavin Spokes"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E03",
+      "S01E04",
+      "S01E05",
+      "S01E06"
+    ]
+  },
+  {
+    "id": "harwin",
+    "name": "Harwin Strong",
+    "gender": "male",
+    "house": "Strong",
+    "parents": [
+      "lyonel"
+    ],
+    "titles": [
+      "Ser",
+      "Commander of the City Watch"
+    ],
+    "aliases": [
+      "Breakbones"
+    ],
+    "page": "Harwin Strong",
+    "actors": [
+      "Ryan Corr"
+    ],
+    "episodes": [
+      "S01E03",
+      "S01E04",
+      "S01E05",
+      "S01E06"
+    ]
+  },
+  {
+    "id": "larys",
+    "name": "Larys Strong",
+    "gender": "male",
+    "house": "Strong",
+    "parents": [
+      "lyonel"
+    ],
+    "faction": "green",
+    "titles": [
+      "Lord of Harrenhal"
+    ],
+    "aliases": [
+      "The Clubfoot"
+    ],
+    "page": "Larys Strong",
+    "actors": [
+      "Matthew Needham"
+    ],
+    "episodes": [
+      "S01E03",
+      "S01E05",
+      "S01E06",
+      "S01E07",
+      "S01E09",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07"
+    ]
+  },
+  {
+    "id": "criston",
+    "name": "Criston Cole",
+    "gender": "male",
+    "house": "Cole",
+    "faction": "green",
+    "titles": [
+      "Kingsguard",
+      "Lord Commander of the Kingsguard",
+      "Hand of the King"
+    ],
+    "aliases": [
+      "The Kingmaker"
+    ],
+    "page": "Criston Cole",
+    "actors": [
+      "Fabien Frankel"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E03",
+      "S01E04",
+      "S01E05",
+      "S01E06",
+      "S01E07",
+      "S01E08",
+      "S01E09",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E04",
+      "S03E05",
+      "S03E06"
+    ]
+  },
+  {
+    "id": "cregan",
+    "name": "Cregan Stark",
+    "gender": "male",
+    "house": "Stark",
+    "faction": "black",
+    "titles": [
+      "Lord of Winterfell",
+      "Warden of the North"
+    ],
+    "page": "Cregan Stark",
+    "actors": [
+      "Tom Taylor"
+    ],
+    "episodes": [
+      "S02E01",
+      "S02E08"
+    ]
+  },
+  {
+    "id": "borros",
+    "name": "Borros Baratheon",
+    "gender": "male",
+    "house": "Baratheon",
+    "faction": "green",
+    "titles": [
+      "Lord of Storm's End"
+    ],
+    "page": "Borros Baratheon",
+    "actors": [
+      "Roger Evans"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E10"
+    ],
+    "birth": 89,
+    "age": 43,
+    "ageSeason": 2
+  },
+  {
+    "id": "jeyne",
+    "name": "Jeyne Arryn",
+    "gender": "female",
+    "house": "Arryn",
+    "faction": "black",
+    "titles": [
+      "Lady of the Eyrie"
+    ],
+    "page": "Jeyne Arryn",
+    "actors": [
+      "Amanda Collin"
+    ],
+    "episodes": [
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S03E02",
+      "S03E04",
+      "S03E06",
+      "S03E07"
+    ]
+  },
+  {
+    "id": "jason",
+    "name": "Jason Lannister",
+    "gender": "male",
+    "house": "Lannister",
+    "faction": "green",
+    "titles": [
+      "Lord of Casterly Rock"
+    ],
+    "page": "Jason Lannister",
+    "actors": [
+      "Jefferson Hall"
+    ],
+    "episodes": [
+      "S01E03",
+      "S01E05",
+      "S02E06",
+      "S02E08"
+    ]
+  },
+  {
+    "id": "tyland",
+    "name": "Tyland Lannister",
+    "gender": "male",
+    "house": "Lannister",
+    "faction": "green",
+    "titles": [
+      "Master of Ships",
+      "Master of Coin"
+    ],
+    "page": "Tyland Lannister",
+    "actors": [
+      "Jefferson Hall"
+    ],
+    "episodes": [
+      "S01E03",
+      "S01E04",
+      "S01E05",
+      "S01E06",
+      "S01E08",
+      "S01E09",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E08",
+      "S03E01",
+      "S03E05",
+      "S03E06",
+      "S03E07"
+    ]
+  },
+  {
+    "id": "addam",
+    "name": "Addam of Hull",
+    "gender": "male",
+    "parents": [
+      "corlys"
+    ],
+    "faction": "black",
+    "aliases": [
+      "Addam Velaryon"
+    ],
+    "page": "Addam of Hull",
+    "actors": [
+      "Clinton Liberty"
+    ],
+    "episodes": [
+      "S02E02",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E05",
+      "S03E07",
+      "S03E08"
+    ]
+  },
+  {
+    "id": "alyn",
+    "name": "Alyn of Hull",
+    "gender": "male",
+    "parents": [
+      "corlys"
+    ],
+    "faction": "black",
+    "aliases": [
+      "Alyn Velaryon"
+    ],
+    "page": "Alyn of Hull",
+    "actors": [
+      "Abubakar Salim"
+    ],
+    "episodes": [
+      "S02E01",
+      "S02E02",
+      "S02E04",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ]
+  },
+  {
+    "id": "hugh",
+    "name": "Hugh Hammer",
+    "gender": "male",
+    "aliases": [
+      "Hugh the Hammer"
+    ],
+    "page": "Hugh Hammer",
+    "actors": [
+      "Kieran Bew"
+    ],
+    "episodes": [
+      "S02E01",
+      "S02E02",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E04",
+      "S03E06",
+      "S03E08"
+    ]
+  },
+  {
+    "id": "ulf",
+    "name": "Ulf White",
+    "gender": "male",
+    "aliases": [
+      "Ulf the White"
+    ],
+    "page": "Ulf White",
+    "actors": [
+      "Tom Bennett"
+    ],
+    "episodes": [
+      "S02E02",
+      "S02E03",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E04",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ]
+  },
+  {
+    "id": "mysaria",
+    "name": "Mysaria",
+    "gender": "female",
+    "faction": "black",
+    "aliases": [
+      "The White Worm"
+    ],
+    "page": "Mysaria",
+    "actors": [
+      "Sonoya Mizuno"
+    ],
+    "episodes": [
+      "S01E01",
+      "S01E02",
+      "S01E04",
+      "S01E08",
+      "S01E09",
+      "S02E01",
+      "S02E02",
+      "S02E03",
+      "S02E04",
+      "S02E05",
+      "S02E06",
+      "S02E07",
+      "S02E08",
+      "S03E01",
+      "S03E02",
+      "S03E03",
+      "S03E04",
+      "S03E05",
+      "S03E06",
+      "S03E07",
+      "S03E08"
+    ]
+  },
+  {
+    "id": "lyman",
+    "name": "Lyman Beesbury",
+    "gender": "male",
+    "house": "Beesbury",
+    "faction": "black",
+    "titles": [
+      "Master of Coin"
+    ],
+    "page": "Lyman Beesbury"
+  },
+  {
+    "id": "orwyle",
+    "name": "Orwyle",
+    "gender": "male",
+    "faction": "green",
+    "titles": [
+      "Grand Maester"
+    ],
+    "page": "Orwyle"
+  },
+  {
+    "id": "ottoTyrell",
+    "name": "Lyonel Tyrell",
+    "gender": "male",
+    "house": "Tyrell",
+    "titles": [
+      "Lord of Highgarden"
+    ],
+    "page": "Lyonel Tyrell"
+  },
+  {
+    "id": "davos",
+    "name": "Davos Blackwood",
+    "gender": "male",
+    "house": "Blackwood",
+    "faction": "black",
+    "titles": [
+      "Ser"
+    ],
+    "page": "Davos Blackwood"
+  },
+  {
+    "id": "willem",
+    "name": "Willem Blackwood",
+    "gender": "male",
+    "house": "Blackwood",
+    "faction": "black",
+    "titles": [
+      "Ser"
+    ],
+    "page": "Willem Blackwood"
+  },
+  {
+    "id": "oscar",
+    "name": "Oscar Tully",
+    "gender": "male",
+    "house": "Tully",
+    "faction": "black",
+    "titles": [
+      "Lord of Riverrun"
+    ],
+    "page": "Oscar Tully"
+  },
+  {
+    "id": "grover",
+    "name": "Grover Tully",
+    "gender": "male",
+    "house": "Tully",
+    "titles": [
+      "Lord of Riverrun"
+    ],
+    "page": "Grover Tully"
+  },
+  {
+    "id": "maegor",
+    "name": "Maegor I Targaryen",
+    "gender": "male",
+    "parents": [
+      "aegon1",
+      "visenya"
+    ],
+    "house": "Targaryen",
+    "page": "Maegor I Targaryen"
+  },
+  {
+    "id": "elderRhaena",
+    "name": "Rhaena Targaryen (daughter of Aenys)",
+    "gender": "female",
+    "parents": [
+      "aenys",
+      "alyssaV"
+    ],
+    "house": "Targaryen",
+    "page": "Rhaena Targaryen (daughter of Aenys)"
+  },
+  {
+    "id": "aerea",
+    "name": "Aerea Targaryen",
+    "gender": "female",
+    "parents": [
+      "elderRhaena"
+    ],
+    "house": "Targaryen",
+    "page": "Aerea Targaryen"
+  }
+]
