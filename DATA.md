@@ -39,3 +39,12 @@ Approximate marker positions in src/places.ts are a separate adaptation of [theM
 Battle records in `src/battles.ts` identify the show wiki page for each action. Episode ranges include off-screen reports and context. Consult the TV account separately from any book section. Political changes and occupations are indexed by episode and article in `src/allegiance.ts` and `src/holdings.ts`. Rider affiliations combine these records with the named dragon entries. Strategic summaries are editorial interpretations of the referenced landmarks, not quantitative ratings.
 
 The optional natural map edition has SHA-256 `e13206937b1e7a49952353f2cc44a9cdc460f5f2382e1db7c2e0e04a298dd9f4`. Positions use the matching labeled map at 2000 × 2000 preview resolution. Only individually identified markers are included.
+
+## Dragon evidence
+
+The show timeline in `src/dragon-state.ts` uses end-of-episode records. Each named dragon maps to its Game of Thrones Wiki article via `--source`. An observation can be an explicit report or appearance. The last recorded life status can be older than a change of rider. The catalog does not infer survival from the absence of a death date.
+
+- [Dreamfyre](https://gameofthrones.fandom.com/wiki/Dreamfyre) and [the season three finale](https://gameofthrones.fandom.com/wiki/The_Treasons_at_Tumbleton) distinguish the dragon's status from the end of a bond. A dream sequence is not a physical sighting.
+- [Sunfyre](https://gameofthrones.fandom.com/wiki/Sunfyre), [Sheepstealer](https://gameofthrones.fandom.com/wiki/Sheepstealer) and [Daeron](https://gameofthrones.fandom.com/wiki/Daeron_Targaryen) illustrate uncertain survival, injury and rider uncertainty. [Tyraxes](https://gameofthrones.fandom.com/wiki/Tyraxes) and [Stormcloud](https://gameofthrones.fandom.com/wiki/Stormcloud) have documented bonds without confirmed flights.
+- [Cannibal](https://gameofthrones.fandom.com/wiki/Cannibal) and [Grey Ghost](https://gameofthrones.fandom.com/wiki/Grey_Ghost) are book identifications of collectively mentioned wild dragons. Show queries keep their individual life status unknown.
+- [Vermithor](https://gameofthrones.fandom.com/wiki/Vermithor) is explicitly compared with Vhagar in S02E07. Other size bands are qualitative. The measured VFX model for Vhagar does not provide a scale for the other dragons.

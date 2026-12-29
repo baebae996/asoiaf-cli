@@ -18,7 +18,13 @@ asoiaf --version
 hotd dragon compare Vhagar Caraxes
 ```
 
-For example, run `hotd dragon riders Sheepstealer --canon both` to compare the recorded riders in each adaptation.
+**Which dragons are alive at the end of season 3, and who rides them?** Run this show query for a [size-grouped list with riders](#dragon-status-and-riders). The results contain spoilers through the selected episode.
+
+```sh
+hotd dragon list --status alive --at S03E08 --sort size --riders
+```
+
+Run `hotd dragon riders Sheepstealer --canon both` to compare the recorded riders in each adaptation.
 
 ```text
 show
@@ -69,9 +75,28 @@ The defaults are `--series hotd --canon show --lineage legal --detail simple`. S
 
 Use `--source` for references, `--limit` to cap results and `-o <file>` to save output. Text, table, Markdown and JSON suit records. Use tree, Mermaid or SVG for supported relationship diagrams.
 
+## Dragon status and riders
+
+Choose a season or episode with `--at S03` or `--at S03E08`. Status queries default to the latest indexed episode. The `lastRecord` column shows when the dragon's life status was last documented. A dragon may have last appeared several episodes earlier.
+
+| Question                                    | Example                                                      |
+| ------------------------------------------- | ------------------------------------------------------------ |
+| Which dragons were wild?                    | `hotd d list --wild --at S02E08`                             |
+| Which dragons were injured?                 | `hotd d list --condition injured --at S03E07`                |
+| Who is the current rider?                   | `hotd d riders Dreamfyre --current`                          |
+| Who had ridden this dragon by that episode? | `hotd d riders Vhagar --history --at S01E06`                 |
+| How do these dragons compare in size?       | `hotd d compare Syrax Vermithor Vhagar --sort size --at S03` |
+
+- **Survival** — `--status` accepts `alive`, `dead` or `unknown`. The living list excludes unconfirmed cases. Wild dragons with inferred names are flagged in the notes.
+- **Riders** — `riders` alone shows the last recorded bond. Add `--current` or `--at` to check whether it still holds. On a list, `--riders` displays the bond and `--rider <name>` filters by it. Undated searches without a state filter also match former riders.
+- **Condition** — `--condition` accepts `injured`, `missing` or `unknown` for the dragon. A missing rider is marked separately under `relation`.
+- **Size** — `--sort size` groups dragons by available evidence. Names within a group are alphabetical, with unknown sizes last. Only the two largest living dragons have an explicit ranking.
+
+Dated queries, current bonds and size sorting use the show catalog. Undated rider histories also support `--canon book` and `--canon both`.
+
 ## Coverage and credits
 
-The show catalog has 82 characters, 22 houses and 19 dragons. The book catalog has 83 characters, 22 houses and 20 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
+The show catalog has 82 characters, 22 houses and 21 dragons. The book catalog has 83 characters, 22 houses and 22 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
 
 Character credits and episode data draw on the [Game of Thrones Wiki](https://gameofthrones.fandom.com/wiki/Game_of_Thrones_Wiki) and its contributors (CC BY-SA, see individual pages for terms). Other references include George R. R. Martin’s _Fire & Blood_ and [Pixomondo’s discussion of dragon visual effects](https://www.artofvfx.com/house-of-the-dragon-sven-martin-vfx-supervisor-pixomondo/).
 

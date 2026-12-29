@@ -307,6 +307,12 @@ function dragon(
   return { name, riders, trait, size, faction, aliases };
 }
 export const dragons = [
+  dragon("Cannibal", [], "Wild dragon of Dragonstone", "Unknown", "Unknown", [
+    "The Cannibal",
+  ]),
+  dragon("Grey Ghost", [], "Wild dragon of Dragonstone", "Unknown", "Unknown", [
+    "Gray Ghost",
+  ]),
   dragon(
     "Vhagar",
     ["visenya", "baelon", "laena", "aemond"],
@@ -392,7 +398,7 @@ export const dragons = [
   dragon(
     "Stormcloud",
     ["aegon3"],
-    "Young dragon bonded to Aegon the Younger",
+    "Young dragon raised on Dragonstone",
     "Small",
     "black",
   ),
@@ -403,12 +409,7 @@ export const dragons = [
     "Unknown",
     "historical",
   ),
-  dragon(
-    "Sheepstealer",
-    ["rhaena"],
-    "Wild dragon associated with sheep",
-    "Unknown",
-  ),
+  dragon("Sheepstealer", ["rhaena"], "Known for hunting sheep", "Unknown"),
   dragon(
     "Meraxes",
     ["conquerorR"],

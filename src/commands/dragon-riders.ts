@@ -1,14 +1,45 @@
 import { register } from "../cli.js";
+import { timed } from "../timeline.js";
+import { showEnd, dragonState, wildNote, records } from "../dragon-state.js";
 register(
   "dragon riders <dragon>",
-  "Look up the latest recorded rider or previous riders",
+  "Latest known rider, current bond or chronological history",
   (db, [name], o) => {
-    const d = db.dragon(name),
-      riders = db.names(d.riders);
+    if (o.history && o.current)
+      throw Error("Choose either --current or --history");
+    const d = db.dragon(name);
+    if (!o.at && !o.current) {
+      const riders = db.names(d.riders);
+      return {
+        data: { dragon: d.name, riders: o.history ? riders : riders.slice(-1) },
+        pages: [d.name],
+        notes:
+          db.canon === "show" && records[d.name]?.inferred
+            ? [wildNote]
+            : o.history
+              ? []
+              : ["Last recorded bond only. Use --current for current status."],
+      };
+    }
+    const at = showEnd(db, o.at),
+      s = dragonState(db, d, at);
     return {
-      data: { dragon: d.name, riders: o.history ? riders : riders.slice(-1) },
-      pages: [d.name],
+      data: {
+        dragon: d.name,
+        at,
+        ...(o.history
+          ? { riders: s.history }
+          : { rider: s.rider, relation: s.relation }),
+      },
+      pages: s.pages,
+      notes: s.inferred ? [wildNote] : [],
     };
   },
-  (c) => c.option("--history"),
+  (c) => {
+    timed(c);
+    c.option("--current", "Current rider or bond at the cutoff").option(
+      "--history",
+      "All riders recorded through the cutoff",
+    );
+  },
 );

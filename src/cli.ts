@@ -16,6 +16,10 @@ export interface Flags {
   detail: "simple" | "detailed";
   continent?: string;
   at?: string;
+  current?: boolean;
+  wild?: boolean;
+  status?: string;
+  condition?: string;
   season?: string;
   actions?: string[];
   zoom?: string;
@@ -78,7 +82,7 @@ export function treeOptions(c: Command) {
 }
 const app = new Command("asoiaf")
   .description("Explore House of the Dragon")
-  .version("0.2.0")
+  .version("0.3.0")
   .addHelpText(
     "after",
     "\nShortcuts: asoiaf Daemon | hotd Vhagar | asoiaf house Hightower\nData: curated HOTD records. Missing entries do not imply absence.",
