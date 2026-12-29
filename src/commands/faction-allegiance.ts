@@ -1,7 +1,8 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { member } from "../allegiance.js";
 import { historical, describe } from "../timeline.js";
-register(
+export default defineCommand(
   "faction allegiance <name>",
   "Trace documented allegiance",
   (_, [name], o) => {

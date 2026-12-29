@@ -1,7 +1,8 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { place, atlas } from "../places.js";
 import { nearby, approximation } from "../spatial.js";
-register(
+export default defineCommand(
   "map nearby <place>",
   "Nearest mapped landmarks by compass direction",
   (_, [name], o) => {

@@ -1,6 +1,7 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { house } from "../catalog.js";
-register(
+export default defineCommand(
   "house heads <house>",
   "List the latest or historical recorded heads",
   (db, [name], o) => {

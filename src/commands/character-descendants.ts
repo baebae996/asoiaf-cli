@@ -1,5 +1,6 @@
-import { register, treeOptions } from "../cli.js";
-register(
+import { defineCommand } from "../core/command.js";
+import { treeOptions } from "../core/options.js";
+export default defineCommand(
   "character descendants <name>",
   "List descendants once at their nearest generation",
   (db, [name], o) => {
@@ -23,4 +24,5 @@ register(
     return { data, pages: [...seen].map((v) => v.page) };
   },
   treeOptions,
+  { splitLineage: true },
 );

@@ -1,8 +1,9 @@
 import { listResult } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { house, houses } from "../catalog.js";
 import type { House } from "../data.js";
-register(
+export default defineCommand(
   "house liege <house>",
   "Trace the chain of formal allegiance",
   (_, [name], o) => {

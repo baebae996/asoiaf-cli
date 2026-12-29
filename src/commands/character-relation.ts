@@ -1,8 +1,10 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { relation, relationOptions } from "./relation.js";
-register(
+export default defineCommand(
   "character relation <a> <b>",
   "Trace relationships between two characters",
   relation("character"),
   relationOptions,
+  { splitLineage: true, bloodDefault: true },
 );

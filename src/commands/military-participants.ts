@@ -1,6 +1,7 @@
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { action, sideFilter } from "../battles.js";
-register(
+export default defineCommand(
   "military participants <battle>",
   "List combatants at the time of the action",
   (_, [name], o) => {

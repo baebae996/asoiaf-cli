@@ -1,6 +1,7 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { institution, hand } from "../institutions.js";
-register(
+export default defineCommand(
   "institution info <name>",
   "Explain responsibilities and limits",
   (_, [name], o) => {

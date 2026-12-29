@@ -1,8 +1,9 @@
-import { register, positive } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { positive } from "../core/options.js";
 import { house } from "../catalog.js";
 import type { Person } from "../data.js";
 import type { Edge } from "../render.js";
-register(
+export default defineCommand(
   "house tree <house>",
   "Draw family lines with optional cadet branches and mounts",
   (db, [name], o) => {
@@ -86,4 +87,5 @@ register(
       .option("--include-branches")
       .option("--riders");
   },
+  { splitLineage: true },
 );

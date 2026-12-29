@@ -1,7 +1,7 @@
 import type { Dragon } from "./data.js";
 import { records, type dragonState } from "./dragon-state.js";
 import { mounts } from "./forces.js";
-import type { Flags } from "./cli.js";
+import type { Flags } from "./core/options.js";
 export type State = ReturnType<typeof dragonState>;
 export function life(s: State) {
   return { status: s.status, condition: s.condition, lastRecord: s.lastRecord };

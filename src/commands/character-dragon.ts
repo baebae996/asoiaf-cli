@@ -1,5 +1,6 @@
-import { register } from "../cli.js";
-register(
+import { defineCommand } from "../core/command.js";
+
+export default defineCommand(
   "character dragon <name>",
   "Find recorded mounts for a rider",
   (db, [name]) => {

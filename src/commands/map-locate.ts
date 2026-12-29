@@ -1,7 +1,8 @@
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { place, atlas, summary } from "../places.js";
 import { nearby, point, approximation } from "../spatial.js";
-register(
+export default defineCommand(
   "map locate <place>",
   "Locate a marker or export an annotated map",
   (_, [name], o) => {

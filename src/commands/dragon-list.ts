@@ -1,7 +1,8 @@
 import { selectRows } from "../core/result.js";
 import { factionKey } from "../factions.js";
 import { dragonSide } from "../forces.js";
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { matches } from "../catalog.js";
 import { timed } from "../timeline.js";
 import { dragonState, showEnd, wildNote, records } from "../dragon-state.js";
@@ -15,7 +16,7 @@ import {
   allegianceAt,
 } from "../dragon-view.js";
 
-register(
+export default defineCommand(
   "dragon list",
   "Filter dragons by life status, condition, rider and wild status",
   (db, _, o) => {

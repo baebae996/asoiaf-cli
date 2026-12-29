@@ -1,5 +1,6 @@
-import { register, choice, treeOptions } from "../cli.js";
-register(
+import { defineCommand } from "../core/command.js";
+import { choice, treeOptions } from "../core/options.js";
+export default defineCommand(
   "character ancestors <name>",
   "Trace ancestors by generation and parental line",
   (db, [name], o) => {
@@ -29,4 +30,5 @@ register(
     treeOptions(c);
     choice(c, "line", ["both", "paternal", "maternal"], "both");
   },
+  { splitLineage: true },
 );

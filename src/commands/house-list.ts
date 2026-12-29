@@ -1,9 +1,10 @@
 import { listResult } from "../core/result.js";
 import { factionKey } from "../factions.js";
 import { affiliation } from "../allegiance.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { houses, matches } from "../catalog.js";
-register(
+export default defineCommand(
   "house list",
   "Filter houses by region or allegiance",
   (db, args, o) => {

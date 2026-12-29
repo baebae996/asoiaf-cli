@@ -1,5 +1,5 @@
 import { find, matches, normalize } from "./catalog.js";
-import type { Flags } from "./cli.js";
+import type { Flags } from "./core/options.js";
 export const atlas = "https://www.sermountaingoat.co.uk/map/";
 export interface Place {
   name: string;

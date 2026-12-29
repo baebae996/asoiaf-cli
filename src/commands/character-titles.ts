@@ -1,7 +1,8 @@
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { period, records, detail, groupsFor, scopeNote } from "../service.js";
 import { honors } from "../honors.js";
-register(
+export default defineCommand(
   "character titles <name>",
   "Show concurrent offices, titles and memberships",
   (db, [name], o) => {

@@ -1,13 +1,16 @@
 import { selectRows } from "../core/result.js";
 import { seasons, duringSeason } from "../core/episode.js";
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { matches } from "../catalog.js";
 import { battles, brief, sideFilter } from "../battles.js";
-register(
+export default defineCommand(
   "military list",
   "Filter battles by season, side and action types",
   (_, __, o) => {
-    const types = o.actions;
+    const types: string[] | undefined = Array.isArray(o.type)
+      ? o.type
+      : undefined;
     const side = sideFilter(o.faction);
     const rows = selectRows(
       battles.filter(

@@ -1,8 +1,9 @@
 import { selectRows } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { institution } from "../institutions.js";
 import { period, membershipRecords, detail, scopeNote } from "../service.js";
-register(
+export default defineCommand(
   "institution members <organization>",
   "Known members and their documented roles",
   (_, [name], o) => {

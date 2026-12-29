@@ -1,8 +1,9 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { roster } from "../allegiance.js";
 import { faction } from "../factions.js";
 import { timed, scope } from "../timeline.js";
-register(
+export default defineCommand(
   "faction info <faction>",
   "Describe a political group",
   (_, [name], o) => {

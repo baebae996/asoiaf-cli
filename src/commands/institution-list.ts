@@ -1,7 +1,8 @@
 import { selectRows } from "../core/result.js";
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { directory, institution } from "../institutions.js";
-register(
+export default defineCommand(
   "institution list",
   "Browse organizations, offices and memberships",
   (_, __, o) => {

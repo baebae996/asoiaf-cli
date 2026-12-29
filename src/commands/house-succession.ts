@@ -1,5 +1,6 @@
 import { selectRows } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { house } from "../catalog.js";
 const claims: Record<string, string[][]> = {
   Targaryen: [
@@ -26,7 +27,7 @@ const claims: Record<string, string[][]> = {
     ["larys", "Younger son", "Younger brother of Harwin", "Historical"],
   ],
 };
-register(
+export default defineCommand(
   "house succession <house>",
   "Explain documented heirs and competing claims",
   (db, [name], o) => {

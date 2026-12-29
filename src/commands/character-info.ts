@@ -1,8 +1,9 @@
 import { profileTitles } from "../honors.js";
 import { affiliation } from "../allegiance.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { unknown } from "../catalog.js";
-register(
+export default defineCommand(
   "character info <name>",
   "Show a character profile",
   (db, [name], o) => {
@@ -36,4 +37,6 @@ register(
     };
     return { data, pages: [p.page] };
   },
+  undefined,
+  { splitLineage: true },
 );

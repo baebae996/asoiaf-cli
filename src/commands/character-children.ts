@@ -1,5 +1,6 @@
 import { selectRows } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import type { Person } from "../data.js";
 import { Catalog, unknown } from "../catalog.js";
 import { ageAt, chronology } from "../character-age.js";
@@ -50,7 +51,7 @@ function orderChildren(children: Person[]) {
   );
 }
 
-register(
+export default defineCommand(
   "character children <name>",
   "List direct children with parents and optional show ages",
   (db, [name], o) => {

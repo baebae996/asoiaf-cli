@@ -1,7 +1,8 @@
 import { listResult } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { house, houses } from "../catalog.js";
-register(
+export default defineCommand(
   "house vassals <house>",
   "Follow feudal ties down through sworn houses",
   (_, [name], o) => {

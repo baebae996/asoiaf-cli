@@ -1,8 +1,9 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { find, NoMatch } from "../catalog.js";
 import { history, eventRow, eventPages } from "../history.js";
 import { timed } from "../timeline.js";
-register(
+export default defineCommand(
   "timeline info <event>",
   "Look up an event and its dating evidence",
   (db, [name], o) => {

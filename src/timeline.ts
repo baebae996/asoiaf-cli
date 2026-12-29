@@ -1,5 +1,5 @@
 import { episodeEnd } from "./core/episode.js";
-import type { Flags } from "./cli.js";
+import type { Flags } from "./core/options.js";
 import type { Command } from "commander";
 export function timed(c: Command) {
   c.option("--at <episode>", "End of season or episode, e.g. S02 or S02E08");

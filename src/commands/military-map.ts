@@ -1,8 +1,9 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { action } from "../battles.js";
 import { places, atlas } from "../places.js";
 import { nearby } from "../spatial.js";
-register(
+export default defineCommand(
   "military map <battle>",
   "Locate a documented battlefield landmark",
   (_, [name]) => {

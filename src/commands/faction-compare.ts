@@ -1,10 +1,11 @@
 import { selectRows } from "../core/result.js";
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { faction } from "../factions.js";
 import { timed, scope } from "../timeline.js";
 import { mounts, territories } from "../forces.js";
 import { roster } from "../allegiance.js";
-register(
+export default defineCommand(
   "faction compare <first> <second>",
   "Compare documented forces and holdings",
   (_, names, o) => {

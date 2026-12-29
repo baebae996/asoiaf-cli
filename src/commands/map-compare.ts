@@ -1,7 +1,8 @@
 import { listResult } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { assessment } from "../strategy.js";
-register(
+export default defineCommand(
   "map compare <first> <others...>",
   "Compare strategic features",
   (_, names, o) => {

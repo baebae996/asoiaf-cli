@@ -1,9 +1,10 @@
 import { selectRows } from "../core/result.js";
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { roster } from "../allegiance.js";
 import { faction } from "../factions.js";
 import { timed, scope } from "../timeline.js";
-register(
+export default defineCommand(
   "faction members <faction>",
   "List recorded supporters",
   (_, [name], o) => {

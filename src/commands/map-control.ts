@@ -1,9 +1,10 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { place } from "../places.js";
 import { houses } from "../catalog.js";
 import { holdings } from "../holdings.js";
 import { historical, describe } from "../timeline.js";
-register(
+export default defineCommand(
   "map control <place>",
   "Separate traditional rule from military control",
   (_, [name], o) => {

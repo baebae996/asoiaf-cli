@@ -1,8 +1,9 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { timed } from "../timeline.js";
 import { dragonState, showEnd, wildNote, records } from "../dragon-state.js";
 import { life, pairing, allegianceAt, asOf, sizeAt } from "../dragon-view.js";
-register(
+export default defineCommand(
   "dragon info <dragon>",
   "Show traits, size and optional episode status",
   (db, [name], o) => {

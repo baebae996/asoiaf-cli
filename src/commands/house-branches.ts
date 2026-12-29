@@ -1,6 +1,7 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { house } from "../catalog.js";
-register(
+export default defineCommand(
   "house branches <house>",
   "Look up recorded cadet branches",
   (_, [name]) => {

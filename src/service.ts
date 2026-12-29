@@ -1,6 +1,6 @@
 import { factionKey } from "./factions.js";
 import { normalize, NoMatch, UnavailableInCanon } from "./catalog.js";
-import type { Flags } from "./cli.js";
+import type { Flags } from "./core/options.js";
 import { windowFor, overlaps, seasons } from "./core/episode.js";
 import { timed } from "./timeline.js";
 import type { Command } from "commander";

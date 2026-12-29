@@ -1,7 +1,8 @@
-import { register, positive } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { positive } from "../core/options.js";
 import { house } from "../catalog.js";
 import type { Person } from "../data.js";
-register(
+export default defineCommand(
   "house members <house>",
   "Filter birth-house members by generation or dragon bond",
   (db, [name], o) => {

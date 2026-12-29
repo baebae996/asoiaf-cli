@@ -1,6 +1,7 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { action, brief } from "../battles.js";
-register(
+export default defineCommand(
   "military info <battle>",
   "Show military objectives and belligerents",
   (_, [name], o) => {

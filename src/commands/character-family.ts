@@ -1,4 +1,5 @@
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import type { Person } from "../data.js";
 const types = [
   "parents",
@@ -10,7 +11,7 @@ const types = [
   "uncles-aunts",
   "cousins",
 ];
-register(
+export default defineCommand(
   "character family <name>",
   "Trace close relatives and distinguish half siblings",
   (db, [name], o) => {
@@ -72,4 +73,5 @@ register(
     };
   },
   (c) => choice(c, "type", ["all", ...types], "all"),
+  { splitLineage: true },
 );

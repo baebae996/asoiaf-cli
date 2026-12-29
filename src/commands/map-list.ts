@@ -1,7 +1,8 @@
 import { listResult } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { coverage, filters, places, summary } from "../places.js";
-register(
+export default defineCommand(
   "map list",
   "Filter places by geography or traditional holding",
   (_, __, o) => {

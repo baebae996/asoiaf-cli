@@ -6,9 +6,10 @@ import { honors, profileTitles, isPersonalTitle } from "../honors.js";
 import { episodeEnd, episodeKey } from "../core/episode.js";
 import { timed } from "../timeline.js";
 import { affiliation } from "../allegiance.js";
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { house, matches, normalize } from "../catalog.js";
-register(
+export default defineCommand(
   "character list",
   "Filter the cast by affiliation, episode or identity",
   (db, _, o) => {

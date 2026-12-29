@@ -1,8 +1,9 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { place, summary, coverage, atlas } from "../places.js";
 import { nearby, approximation } from "../spatial.js";
 import { importance } from "../strategy.js";
-register(
+export default defineCommand(
   "map info <place>",
   "Show a place and local landmarks",
   (_, [name]) => {

@@ -1,9 +1,10 @@
 import { selectRows } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { faction } from "../factions.js";
 import { timed, scope } from "../timeline.js";
 import { mounts } from "../forces.js";
-register(
+export default defineCommand(
   "faction dragons <faction>",
   "Show dragons by rider's allegiance",
   (_, [name], o) => {

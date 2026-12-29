@@ -1,6 +1,6 @@
 import { normalize } from "./catalog.js";
 import type { Person } from "./data.js";
-import type { Flags } from "./cli.js";
+import type { Flags } from "./core/options.js";
 import { directory } from "./institutions.js";
 import { windowFor, overlaps } from "./core/episode.js";
 import { service } from "./service.js";

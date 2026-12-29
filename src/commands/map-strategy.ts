@@ -1,6 +1,7 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { assessment } from "../strategy.js";
-register(
+export default defineCommand(
   "map strategy <place>",
   "Examine terrain and strategic value",
   (_, [name]) => {

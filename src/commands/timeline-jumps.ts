@@ -1,5 +1,6 @@
 import { seasons } from "../core/episode.js";
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { visible } from "../history.js";
 import { ageAt, chronology } from "../character-age.js";
 import { timed } from "../timeline.js";
@@ -18,7 +19,7 @@ const jumps = [
   ["S02E01", "S02E02", "minutes"],
   ["S02E02", "S02E03", "~half a day"],
 ];
-register(
+export default defineCommand(
   "timeline jumps",
   "Show documented time jumps and optional approximate ages",
   (db, _, o) => {

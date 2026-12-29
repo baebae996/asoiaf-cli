@@ -1,4 +1,9 @@
-import { choice, register, type Handler, type Configure } from "../cli.js";
+import {
+  defineCommand,
+  type Handler,
+  type Configure,
+} from "../core/command.js";
+import { choice } from "../core/options.js";
 import { type Person } from "../data.js";
 import { type Edge } from "../render.js";
 import { type Catalog, house, houses, normalize, find } from "../catalog.js";
@@ -300,9 +305,10 @@ export const relationOptions: Configure = (c) => {
     "--type blood uses biological ancestry unless --lineage is specified.",
   );
 };
-register(
+export default defineCommand(
   "relation <a> <b>",
   "Find directed relationships between two entities",
   relation(),
   relationOptions,
+  { splitLineage: true, bloodDefault: true },
 );

@@ -1,10 +1,11 @@
 import { selectRows } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { faction } from "../factions.js";
 import { timed, scope } from "../timeline.js";
 import { territories } from "../forces.js";
 import { atlas } from "../places.js";
-register(
+export default defineCommand(
   "faction territories <faction>",
   "List documented holdings or map their markers",
   (_, [name], o) => {

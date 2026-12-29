@@ -1,8 +1,10 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { relation, relationOptions } from "./relation.js";
-register(
+export default defineCommand(
   "house relation <a> <b>",
   "Trace relationships between two houses",
   relation("house"),
   relationOptions,
+  { bloodDefault: true },
 );

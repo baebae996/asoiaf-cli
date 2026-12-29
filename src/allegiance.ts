@@ -1,4 +1,4 @@
-import type { Flags } from "./cli.js";
+import type { Flags } from "./core/options.js";
 import { find, matches } from "./catalog.js";
 import { type Event, snapshot, cutoff, first } from "./timeline.js";
 type Member = {

@@ -1,7 +1,8 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { timed } from "../timeline.js";
 import { showEnd, dragonState, wildNote, records } from "../dragon-state.js";
-register(
+export default defineCommand(
   "dragon riders <dragon>",
   "Latest known rider, current bond or chronological history",
   (db, [name], o) => {

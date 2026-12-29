@@ -1,8 +1,9 @@
 import { selectRows } from "../core/result.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { institution } from "../institutions.js";
 import { period, officeRecords, detail, scopeNote } from "../service.js";
-register(
+export default defineCommand(
   "institution holders <office>",
   "Look up documented holders, including acting appointments",
   (_, [name], o) => {

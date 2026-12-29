@@ -1,9 +1,10 @@
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { ageAt, chronology } from "../character-age.js";
 import { episodeEnd } from "../core/episode.js";
 import { timed } from "../timeline.js";
 
-register(
+export default defineCommand(
   "character age <name>",
   "Estimate age at the end of a show episode or season",
   (db, [name], o) => {

@@ -2,7 +2,7 @@ import { battles } from "./battles.js";
 import { yearAt, chronology } from "./character-age.js";
 import { milestones } from "./milestones.js";
 import type { Catalog } from "./catalog.js";
-import type { Flags } from "./cli.js";
+import type { Flags } from "./core/options.js";
 import { episodeEnd, duringSeason } from "./core/episode.js";
 export function visible(episode: string, o: Flags) {
   return episode <= episodeEnd(o.at) && duringSeason(episode, o.season);

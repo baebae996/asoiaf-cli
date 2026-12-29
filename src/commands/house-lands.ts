@@ -1,6 +1,7 @@
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { house } from "../catalog.js";
-register(
+export default defineCommand(
   "house lands <house>",
   "List seats and recorded holdings by type",
   (_, [name], o) => {

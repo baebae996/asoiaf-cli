@@ -1,5 +1,6 @@
 import { selectRows } from "../core/result.js";
-import { register, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice } from "../core/options.js";
 import { timed } from "../timeline.js";
 import { dragonState, showEnd, wildNote, records } from "../dragon-state.js";
 import {
@@ -10,7 +11,7 @@ import {
   sizeNote,
   orderDragons,
 } from "../dragon-view.js";
-register(
+export default defineCommand(
   "dragon compare <first> <others...>",
   "Compare dragons and their riders at a given episode",
   (db, args, o) => {

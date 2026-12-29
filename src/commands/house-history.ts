@@ -1,7 +1,8 @@
-import { register, range } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { range } from "../core/options.js";
 import { house } from "../catalog.js";
 import { events } from "../data.js";
-register(
+export default defineCommand(
   "house history <house>",
   "Trace house milestones across a range of years",
   (db, [name], o) => {

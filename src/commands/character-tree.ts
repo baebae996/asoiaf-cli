@@ -1,7 +1,8 @@
-import { register, choice, treeOptions } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice, treeOptions } from "../core/options.js";
 import type { Edge } from "../render.js";
 import type { Person } from "../data.js";
-register(
+export default defineCommand(
   "character tree <name>",
   "Draw a personal pedigree grouped by co-parent",
   (db, [name], o) => {
@@ -53,4 +54,5 @@ register(
     c.setOptionValue("spouses", true);
     c.setOptionValue("siblings", true);
   },
+  { splitLineage: true },
 );

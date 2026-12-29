@@ -1,12 +1,13 @@
 import { listResult } from "../core/result.js";
-import { register, range, choice } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { range, choice } from "../core/options.js";
 import { events } from "../data.js";
 import { episodeEnd } from "../core/episode.js";
 import { timed } from "../timeline.js";
 import { history, inYears } from "../history.js";
 import { records } from "../service.js";
 import { yearAt, chronology } from "../character-age.js";
-register(
+export default defineCommand(
   "character timeline <name>",
   "Combine personal milestones, offices, military events and appearances",
   (db, [name], o) => {

@@ -1,5 +1,6 @@
-import { register } from "../cli.js";
-register(
+import { defineCommand } from "../core/command.js";
+
+export default defineCommand(
   "character aliases <name>",
   "List alternate English names and epithets",
   (db, [name]) => {

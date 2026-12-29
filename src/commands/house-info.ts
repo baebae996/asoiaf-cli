@@ -1,7 +1,8 @@
 import { affiliation } from "../allegiance.js";
-import { register } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+
 import { house } from "../catalog.js";
-register(
+export default defineCommand(
   "house info <house>",
   "Describe a house, its seat, heraldry and income",
   (db, [name], o) => {

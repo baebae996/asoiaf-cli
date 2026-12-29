@@ -1,9 +1,10 @@
 import { selectRows } from "../core/result.js";
 import { seasons } from "../core/episode.js";
-import { register, choice, range } from "../cli.js";
+import { defineCommand } from "../core/command.js";
+import { choice, range } from "../core/options.js";
 import { history, eventRow, eventPages } from "../history.js";
 import { timed } from "../timeline.js";
-register(
+export default defineCommand(
   "timeline list",
   "Selected events by AC year and disclosure episode",
   (db, _, o) => {
