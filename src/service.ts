@@ -1,0 +1,232 @@
+import type { Flags } from "./cli.js";
+import { episodeEnd, timed } from "./timeline.js";
+import type { Command } from "commander";
+import {
+  council,
+  king,
+  queen,
+  hand,
+  blackHand,
+  lc,
+  qlc,
+  commander,
+  institution,
+} from "./institutions.js";
+type Status = "appointed" | "acting" | "nominated" | "vacant" | "unknown";
+type Side = "Greens" | "Blacks" | "Unknown";
+export type Service = {
+  person: string;
+  role: string;
+  first: string;
+  through: string;
+  side: Side;
+  status: Status;
+  page: string;
+  group?: string;
+  appointed?: string;
+  released?: string;
+  duringOnly?: boolean;
+  evidence?: string;
+};
+// Inclusive evidence windows, not inferred accession or dismissal dates.
+// An isolated observation supports only that episode unless corroborated.
+function term(
+  person: string,
+  role: string,
+  first: string,
+  through: string,
+  side: Side = "Unknown",
+  extra: Partial<Service> = {},
+): Service {
+  return {
+    person,
+    role,
+    first,
+    through,
+    side,
+    status: "appointed",
+    page: institution(role).page,
+    ...extra,
+  };
+}
+const cole = "Criston Cole",
+  otto = "Otto Hightower",
+  corlys = "Corlys Velaryon",
+  daemon = "Daemon Targaryen";
+export const service = [
+  term(otto, hand, "S01E01", "S01E03", "Unknown", {
+    released: "S01E04",
+    page: "King of the Narrow Sea",
+  }),
+  term("Lyonel Strong", hand, "S01E05", "S01E05", "Unknown", {
+    page: "We Light the Way",
+    released: "S01E06",
+  }),
+  term(otto, hand, "S01E07", "S02E01", "Greens", {
+    released: "S02E02",
+    evidence: "Second term. Back in office by Driftmark.",
+  }),
+  term(cole, hand, "S02E02", "S03E05", "Greens", {
+    appointed: "S02E02",
+    released: "S03E06",
+    evidence: "Aegon replaces Otto with Cole.",
+  }),
+  term(otto, hand, "S02E06", "S02E06", "Greens", {
+    status: "nominated",
+    page: "Smallfolk",
+    evidence: "Aemond proposes recalling Otto. No reinstatement confirmed.",
+  }),
+  term("Vacant", hand, "S03E06", "S03E06", "Greens", { status: "vacant" }),
+  term(corlys, blackHand, "S02E06", "S03E04", "Blacks", {
+    page: "Corlys Velaryon",
+    evidence: "Offered in S02E05. Seen serving by S02E06.",
+  }),
+  term("Alyn of Hull", blackHand, "S03E04", "S03E04", "Blacks", {
+    status: "acting",
+    evidence: "Corlys delegates his duties temporarily.",
+  }),
+  term("Aemond Targaryen", "Prince Regent", "S02E05", "S03E01", "Greens", {
+    appointed: "S02E05",
+    page: "Regent (episode)",
+  }),
+  term("Harrold Westerling", lc, "S01E02", "S01E08", "Unknown", {
+    released: "S01E09",
+    page: king,
+  }),
+  term(cole, lc, "S01E09", "S03E05", "Greens", {
+    released: "S03E06",
+    page: "Criston Cole",
+    evidence: "Designation announced in S01E09. Exact investiture unknown.",
+  }),
+  term("Steffon Darklyn", qlc, "S02E01", "S02E05", "Blacks", {
+    released: "S02E06",
+    page: "Steffon Darklyn",
+  }),
+  term("Lyman Beesbury", "Master of Coin", "S01E01", "S01E08", "Unknown", {
+    released: "S01E09",
+    page: council,
+  }),
+  term("Tyland Lannister", "Master of Coin", "S02E01", "S02E08", "Greens", {
+    page: council,
+  }),
+  term("Lyonel Strong", "Master of Laws", "S01E01", "S01E04", "Unknown", {
+    page: council,
+  }),
+  term("Jasper Wylde", "Master of Laws", "S02E01", "S02E08", "Greens", {
+    page: council,
+  }),
+  term(corlys, "Master of Ships", "S01E01", "S01E02", "Unknown", {
+    page: council,
+  }),
+  term("Tyland Lannister", "Master of Ships", "S01E03", "S01E08", "Unknown", {
+    page: council,
+  }),
+  term("Larys Strong", "Master of Whisperers", "S02E03", "S02E08", "Greens", {
+    page: "Larys Strong",
+  }),
+  term("Mellos", "Grand Maester", "S01E01", "S01E05", "Unknown", {
+    page: council,
+  }),
+  term("Orwyle", "Grand Maester", "S01E08", "S02E08", "Greens", {
+    page: council,
+  }),
+  term(daemon, commander, "S01E01", "S01E01", "Unknown", {
+    duringOnly: true,
+  }),
+  term("Harwin Strong", commander, "S01E06", "S01E06", "Unknown", {
+    page: "Harwin Strong",
+    released: "S01E06",
+    evidence: "Documented during this episode. Exact term unknown.",
+  }),
+  term(cole, king, "S01E03", "S03E05", "Greens", {
+    released: "S03E06",
+    group: king,
+  }),
+  term("Erryk Cargyll", queen, "S01E10", "S02E01", "Blacks", {
+    group: queen,
+    released: "S02E02",
+  }),
+  term("Arryk Cargyll", king, "S01E09", "S02E01", "Greens", {
+    group: king,
+    released: "S02E02",
+  }),
+  term("Rhaenyra Targaryen", council, "S01E06", "S01E06", "Unknown", {
+    group: council,
+  }),
+];
+export function period(c: Command) {
+  timed(c);
+  c.option("--season <number>", "Any service during season 1, 2 or 3").option(
+    "--history",
+    "Include earlier records through the cutoff",
+  );
+}
+export function windowFor(o: Flags) {
+  if (o.season && (!/^[123]$/.test(o.season) || o.at))
+    throw Error("Use --season 1, 2 or 3 separately from --at");
+  const end = episodeEnd(o.season ? "S0" + o.season : o.at);
+  const start = o.season ? "S0" + o.season + "E01" : o.history ? "S01E01" : end;
+  return { start, end };
+}
+export function sideOf(value?: string): Side | undefined {
+  if (!value) return;
+  if (/^greens?$/i.test(value)) return "Greens";
+  if (/^blacks?$/i.test(value)) return "Blacks";
+  throw Error("Expected greens or blacks");
+}
+export function records(o: Flags) {
+  const { start, end } = windowFor(o),
+    side = sideOf(o.faction);
+  return service
+    .filter(
+      (r) =>
+        r.first <= end &&
+        r.through >= start &&
+        (o.history || o.season || (!r.duringOnly && r.released !== end)) &&
+        (o.history || r.status !== "nominated"),
+    )
+    .map((r) => {
+      // Do not backdate allegiance into Viserys's reign.
+      return {
+        ...r,
+        side:
+          r.side === "Greens" && end < "S01E09" ? ("Unknown" as const) : r.side,
+        released: r.released && r.released <= end ? r.released : undefined,
+      };
+    })
+    .filter((r) => !side || r.side === side)
+    .sort((a, b) => a.first.localeCompare(b.first));
+}
+export function groupsFor(r: Service) {
+  if (r.group) return [r.group];
+  if (
+    r.status === "nominated" ||
+    r.status === "vacant" ||
+    r.status === "unknown"
+  )
+    return [];
+  return institution(r.role).groups;
+}
+export function detail(r: Service, o: Flags) {
+  return {
+    status: r.status,
+    faction: r.side,
+    firstEvidence: r.first,
+    ...(o.history || o.detail === "detailed"
+      ? {
+          appointed: r.appointed ?? "Unknown",
+          ...(r.released ? { left: r.released } : {}),
+          ...(o.detail === "detailed" && r.evidence
+            ? { evidence: r.evidence }
+            : {}),
+        }
+      : {}),
+  };
+}
+export function scopeNote(o: Flags) {
+  const { start, end } = windowFor(o);
+  return (
+    (start === end ? "As of " + end : start + " through " + end) +
+    ". Partial coverage. First evidence may differ from appointment."
+  );
+}
