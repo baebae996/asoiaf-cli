@@ -314,3 +314,32 @@ test("paired offices support generic and court-specific searches", () => {
     /^Acting/,
   );
 });
+test("jumps span adjacent episodes and share age evidence without inventing births", () => {
+  const jumps = data("t", "jumps", "--season", "1", "--character", "Rhaenyra");
+  assert.equal(jumps.length, 10);
+  assert.deepEqual(
+    jumps.slice(4, 8).map((r) => r.elapsed),
+    ["days to weeks", "10 years", "days to weeks", "6 years"],
+  );
+  for (const [i, row] of jumps.entries()) {
+    if (i) {
+      assert.equal(jumps[i - 1].after, row.before);
+      assert.equal(jumps[i - 1].to, row.from);
+    }
+    assert.equal(
+      row.after,
+      "~" + data("c", "age", "Rhaenyra", "--at", row.to).age,
+    );
+  }
+  const cross = data("t", "jumps", "--season", "2", "--at", "S02E01");
+  assert.deepEqual(cross, [
+    { from: "S01E10", to: "S02E01", elapsed: "~8 days" },
+  ]);
+  for (const p of ["Baela", "Daeron"]) {
+    assert.equal(data("c", "age", p, "--at", "S01E05").ageStatus, "unknown");
+    assert.equal(
+      data("t", "jumps", "--character", p, "--at", "S01E06").at(-1).before,
+      "Unknown",
+    );
+  }
+});

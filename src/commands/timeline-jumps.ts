@@ -5,11 +5,17 @@ import { timed } from "../timeline.js";
 const jumps = [
   ["S01E01 prologue", "S01E01", "~11 years"],
   ["S01E01", "S01E02", "~6 months"],
-  ["S01E02", "S01E03", "~3 years"],
+  ["S01E02", "S01E03", "nearly 3 years"],
   ["S01E03", "S01E04", "over a year"],
+  ["S01E04", "S01E05", "days to weeks"],
   ["S01E05", "S01E06", "10 years"],
   ["S01E06", "S01E07", "days to weeks"],
   ["S01E07", "S01E08", "6 years"],
+  ["S01E08", "S01E09", "a few hours"],
+  ["S01E09", "S01E10", "a few hours"],
+  ["S01E10", "S02E01", "~8 days"],
+  ["S02E01", "S02E02", "minutes"],
+  ["S02E02", "S02E03", "~half a day"],
 ];
 register(
   "timeline jumps",
@@ -37,7 +43,7 @@ register(
       data,
       notes: [
         data.length
-          ? "Selected jumps. Ages use approximate episode years."
+          ? "Estimated gaps between scenes or episodes. Ages use approximate episode years, including time within each episode."
           : "Unknown — no documented jumps in this selection.",
       ],
       pages: [chronology, ...(p ? [p.page] : [])],

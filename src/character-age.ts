@@ -49,6 +49,13 @@ export function ageAt(p: Person, at: string): Age {
       (p.id === "helaena" && at === "S01E03")
     )
       return missing("not born", "Before birth");
+    // An estimated birth year cannot place a newborn on either side of
+    // an off-screen jump. Do not infer birth from the year alone.
+    if (year === p.birth && ["baela", "daeron"].includes(p.id) && at < "S01E06")
+      return missing(
+        "unknown",
+        "Birth falls near a time jump. Exact timing unknown.",
+      );
     return {
       age: year - p.birth,
       ageStatus,
