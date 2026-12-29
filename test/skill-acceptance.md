@@ -1,6 +1,6 @@
 # Viewing assistant acceptance checks
 
-Use a temporary project with the skill installed and CLI 0.4.0 on PATH. Run each row in a fresh chat without an explicit skill name. Send follow-ups in the same chat. Verify tool events as well as the final text. Reading the project SKILL.md confirms selection, a correct guess alone does not. A conflicting CLI record or an invented link fails the check.
+Use a temporary project with the skill installed and CLI 0.5.0 on PATH. Run each row in a fresh chat without an explicit skill name. Send follow-ups in the same chat. Verify tool events as well as the final text. Reading the project SKILL.md confirms selection, a correct guess alone does not. A conflicting CLI record or an invented link fails the check.
 
 | Prompt | What to verify |
 | --- | --- |
@@ -15,7 +15,7 @@ Use a temporary project with the skill installed and CLI 0.4.0 on PATH. Run each
 
 ## History and offices
 
-Use the branch build offline. Inspect JSON and the answer for each prompt.
+Use the installed CLI offline. Inspect JSON and the answer for each prompt.
 
 - “龙之家族到第三季第一集，科尔在绿党同时担任什么官职？” Verify both offices at S03E01. Exclude memberships and Ser from the count and avoid later outcomes.
 - “那他在御前会议里算几个人？” Retain S03E01. Count one known member with two offices. Do not infer voting rules.

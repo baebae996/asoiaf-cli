@@ -29,7 +29,7 @@ asoiaf --version
 hotd dragon compare Vhagar Caraxes
 ```
 
-Examples below use the commands in this branch. If `hotd --help` lacks `timeline` or `institution`, [run from source](#run-from-source). Use English names and quote names containing spaces. Short names and approximate spellings work too.
+These examples use asoiaf-cli 0.5.0 or newer. If `hotd --help` lacks `timeline` or `institution`, update with `npm install -g asoiaf-cli@latest`. Use English names and quote names containing spaces. Short names and approximate spellings work too.
 
 ## Characters and houses
 
@@ -235,7 +235,7 @@ npx skills add baebae996/asoiaf-cli --skill asoiaf
 
 In a new chat, try “$asoiaf 奥蒙德·海塔尔和戴伦是什么亲戚？只说身世。” or “Who held Harrenhal as of S02E03, and whose seat was it traditionally?”
 
-The skill uses a compatible installed CLI or, when allowed, runs version 0.4.0 via npx. The 0.4.0 fallback lacks the history and office commands. Use the [source build](#run-from-source) for those queries. The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
+The skill uses a compatible installed CLI or, when allowed, runs version 0.5.0 via npx. The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
 
 ## Run from source
 

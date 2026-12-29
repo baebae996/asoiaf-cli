@@ -1,8 +1,8 @@
 {
   "name": "asoiaf-cli",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
-  "description": "An offline House of the Dragon reference for characters, houses, dragons, geography, factions and battles",
+  "description": "An offline House of the Dragon reference for characters, houses, dragons, geography, factions, battles, history and offices",
   "license": "MIT",
   "engines": {
     "node": ">=24.15"
