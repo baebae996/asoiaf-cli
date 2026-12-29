@@ -31,3 +31,23 @@ test("episode directory has 26 distinct credits and keeps synopses opt-in", () =
   fails("info", "S02");
   fails("list", "--canon", "book");
 });
+import { scenes, evidence } from "../dist/episode/indexed.js";
+import { metadata } from "../dist/episode/metadata.js";
+import { Catalog } from "../dist/core/catalog.js";
+import { places } from "../dist/map/places.js";
+test("scene index uses covered episodes, credited characters and known locations", () => {
+  const db = new Catalog("show", "legal");
+  assert.deepEqual(
+    [...new Set(scenes.map((r) => r.episode))],
+    metadata.map((e) => e.episode),
+  );
+  for (const row of scenes) {
+    assert.ok(
+      row.location === "Unknown" || places.some((p) => p.name === row.location),
+      row.location,
+    );
+    for (const id of row.people)
+      assert.ok(db.byId(id).episodes.includes(row.episode), id);
+    assert.ok(evidence(row).every((u) => u.startsWith("https://")));
+  }
+});
