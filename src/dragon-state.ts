@@ -27,7 +27,7 @@ export const records: Record<string, RecordEntry> = {
   Cannibal: unconfirmed,
   "Grey Ghost": unconfirmed,
   Vhagar: observed(
-    "S01E06 S01E07 S01E10 S02E01 S02E04 S02E07 S02E08 S03E02 S03E05",
+    "S01E06 S01E07 S01E10 S02E01 S02E04 S02E07 S02E08 S03E02 S03E05 S03E08",
     {
       changes: [
         ["S01E02", "missing", "unknown"],
@@ -84,7 +84,7 @@ const bonds: Record<string, Bond> = {
   rhaenyra: { start: "S01E01" },
   rhaenys: { start: "S01E05" },
   aegon: { start: "S01E06", flown: "S01E07" },
-  helaena: { start: "S01E10", end: "S03E08" },
+  helaena: { start: "S01E07", end: "S03E08" },
   daeron: { start: "S02E03", flown: "S02E07" },
   hugh: { start: "S02E07" },
   ulf: { start: "S02E07" },
@@ -142,6 +142,8 @@ export function dragonState(db: Catalog, d: Dragon, at: string) {
           .sort()
           .at(-1) ?? "Unknown");
   const pages = [d.name];
+  if (d.name === "Vhagar" && at >= "S03E08")
+    pages.push("The Treasons at Tumbleton");
   if (d.name === "Dreamfyre" && at >= "S03E08")
     pages.push("The Treasons at Tumbleton");
   if (uncertain) pages.push("Daeron Targaryen");
