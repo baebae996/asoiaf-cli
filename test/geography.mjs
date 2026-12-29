@@ -280,7 +280,7 @@ test("occupation is independent of allegiance and traditional ownership", () => 
     "black",
   );
   assert.equal(control(castle, "S03E04").side, "Unknown");
-  assert.equal(control(castle, "S03E07").side, "green");
+  assert.equal(control(castle, "S03E07").side, "Unknown");
   assert.equal(control("Oldtown", "S02E01").holder, "House Hightower");
   assert.equal(control("Duskendale", "S02E03").side, "black");
   assert.equal(control("Duskendale", "S02E04").side, "green");
@@ -293,4 +293,13 @@ test("occupation is independent of allegiance and traditional ownership", () => 
       (r) => r.name === castle,
     ),
   );
+});
+
+test("a battlefield victory alone does not put an undefended castle on the holdings map", () => {
+  for (const side of ["green", "black"])
+    assert.ok(
+      !json("f", "territories", side, "--at", "S03E07").data.some(
+        (p) => p.name === "Rook's Rest",
+      ),
+    );
 });

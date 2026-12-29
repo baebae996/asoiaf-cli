@@ -106,9 +106,9 @@ export const holdings: Record<string, Event[]> = {
     ),
     held(
       "S03E07",
-      "green",
-      "Aegon II's forces",
-      "Aegon defeats the force sent to recover the castle.",
+      "Unknown",
+      "Unknown",
+      "The clash in the woods does not establish a new garrison. The castle is reported undefended.",
       "Retaking of Rook's Rest",
     ),
   ],
