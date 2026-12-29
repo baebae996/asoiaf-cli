@@ -1,18 +1,18 @@
 # Relationship data checks
 
-The catalog is a curated snapshot. The show is the default. Historical relatives may use shared background from *Fire & Blood* when the adaptation gives no conflicting account. An unnamed intermediate relative preserves a known generation without inventing a name. An empty list means no matching record is available.
+The catalog is a curated snapshot. The show is the default. Historical relatives may use shared background from _Fire & Blood_ when the adaptation gives no conflicting account. An unnamed intermediate relative preserves a known generation without inventing a name. An empty list means no matching record is available.
 
 ## Adaptation differences
 
-| Check | Show | Book | Reference |
-| --- | --- | --- | --- |
-| Ormund and Otto | Hobert is Ormund's father and Otto's brother | Otto's elder brother is unnamed | [Ormund](https://awoiaf.westeros.org/index.php/Ormund_Hightower) |
-| Vaemond and Corlys | Brothers | Nephew and uncle | [Vaemond](https://awoiaf.westeros.org/index.php/Vaemond_Velaryon) |
-| Oscar and Grover | Grandson | Great-grandson through Elmo | [Elmo](https://awoiaf.westeros.org/index.php/Elmo) |
-| Addam and Alyn | Sons of Marilda and Corlys | Marilda is recorded. Paternity is disputed. | [Marilda](https://awoiaf.westeros.org/index.php/Marilda_of_Hull) |
-| Rhaenyra's three Velaryon sons | Laenor in legal queries, Harwin in biological queries | Laenor in legal queries, disputed biological father omitted | [Family tree](https://www.gamesradar.com/targaryen-family-tree-house-of-the-dragon/) |
-| Sheepstealer | Rhaena | Nettles. Rhaena rides Morning. | [HBO Max Asia clip](https://www.youtube.com/watch?v=ijvzDMgX_Lo), [showrunner interview](https://www.gamesradar.com/entertainment/fantasy-shows/house-of-the-dragon-season-3-showrunner-explains-why-rhaena-replaces-nettles-in-the-george-r-r-martin-adaptation/) |
-| Balerion | Includes Daenys from production material | Includes Aerea from the historical account | [Balerion](https://awoiaf.westeros.org/index.php/Balerion) |
+| Check                          | Show                                                  | Book                                                        | Reference                                                                                                                                                                                                                                                          |
+| ------------------------------ | ----------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ormund and Otto                | Hobert is Ormund's father and Otto's brother          | Otto's elder brother is unnamed                             | [Ormund](https://awoiaf.westeros.org/index.php/Ormund_Hightower)                                                                                                                                                                                                   |
+| Vaemond and Corlys             | Brothers                                              | Nephew and uncle                                            | [Vaemond](https://awoiaf.westeros.org/index.php/Vaemond_Velaryon)                                                                                                                                                                                                  |
+| Oscar and Grover               | Grandson                                              | Great-grandson through Elmo                                 | [Elmo](https://awoiaf.westeros.org/index.php/Elmo)                                                                                                                                                                                                                 |
+| Addam and Alyn                 | Sons of Marilda and Corlys                            | Marilda is recorded. Paternity is disputed.                 | [Marilda](https://awoiaf.westeros.org/index.php/Marilda_of_Hull)                                                                                                                                                                                                   |
+| Rhaenyra's three Velaryon sons | Laenor in legal queries, Harwin in biological queries | Laenor in legal queries, disputed biological father omitted | [Family tree](https://www.gamesradar.com/targaryen-family-tree-house-of-the-dragon/)                                                                                                                                                                               |
+| Sheepstealer                   | Rhaena                                                | Nettles. Rhaena rides Morning.                              | [HBO Max Asia clip](https://www.youtube.com/watch?v=ijvzDMgX_Lo), [showrunner interview](https://www.gamesradar.com/entertainment/fantasy-shows/house-of-the-dragon-season-3-showrunner-explains-why-rhaena-replaces-nettles-in-the-george-r-r-martin-adaptation/) |
+| Balerion                       | Includes Daenys from production material              | Includes Aerea from the historical account                  | [Balerion](https://awoiaf.westeros.org/index.php/Balerion)                                                                                                                                                                                                         |
 
 Additional checks include [Jocelyn's maternal half-siblings](https://awoiaf.westeros.org/index.php/Jocelyn_Baratheon), [Quicksilver's two riders](https://awoiaf.westeros.org/index.php/Quicksilver) and [Stormcloud](https://awoiaf.westeros.org/index.php/Stormcloud). Dragon lookups include documented bonds. A bond does not establish that a flight appeared on screen. The last recorded rider is a historical lookup, with no assertion of current status.
 
@@ -30,3 +30,12 @@ hotd dragon riders Sheepstealer --canon both
 ## Attribution
 
 The cast and episode records adapt the [Game of Thrones Wiki](https://gameofthrones.fandom.com/wiki/Game_of_Thrones_Wiki) contributors' credits and appearances into structured fields. The `page` field of each entry in `data/characters.json` identifies the source article. Use `--source` on a show profile to open its references and consult the page history for individual contributors. Adapted wiki material retains its source CC BY-SA terms, including any exceptions indicated on the original pages. See [Fandom reuse guidance](https://support.fandom.com/hc/en-us/articles/360035075654-I-want-to-reuse-text-or-images-from-a-Fandom-wiki). The MIT license applies to the software.
+
+## Geography
+
+Selected HOTD holdings and place names are indexed by their Game of Thrones Wiki article titles (use --source). Traditional holdings do not establish present occupation.
+Approximate marker positions in src/places.ts are a separate adaptation of [theMountainGoat's speculative world map](https://www.sermountaingoat.co.uk/map/), based on Tear's work, world © George R. R. Martin. These map data and annotated maps are [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), excluded from the MIT code license. No Quartermaester scripts or map tiles are bundled.
+
+Battle records in `src/battles.ts` identify the show wiki page for each action. Episode ranges include off-screen reports and context. Consult the TV account separately from any book section. Political changes and occupations are indexed by episode and article in `src/allegiance.ts` and `src/holdings.ts`. Rider affiliations combine these records with the named dragon entries. Strategic summaries are editorial interpretations of the referenced landmarks, not quantitative ratings.
+
+The optional natural map edition has SHA-256 `e13206937b1e7a49952353f2cc44a9cdc460f5f2382e1db7c2e0e04a298dd9f4`. Positions use the matching labeled map at 2000 × 2000 preview resolution. Only individually identified markers are included.

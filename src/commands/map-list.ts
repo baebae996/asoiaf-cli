@@ -1,0 +1,20 @@
+import { register } from "../cli.js";
+import { coverage, filters, places, summary } from "../places.js";
+register(
+  "map list",
+  "Filter places by geography or traditional holding",
+  (_, __, o) => {
+    const rows = places.filter((p) => filters(p, o));
+    return {
+      data: rows.map(summary),
+      notes: [coverage],
+      pages: rows.slice(0, o.limit).map((p) => p.page),
+    };
+  },
+  (c) =>
+    c
+      .option("--region <name>")
+      .option("--house <name>")
+      .option("--type <kind>")
+      .option("--continent <name>"),
+);

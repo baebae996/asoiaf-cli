@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { places } from "./places.js";
 import { Command, Option, InvalidArgumentError } from "commander";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import {
@@ -13,6 +14,12 @@ import { render, type Result } from "./render.js";
 
 export interface Flags {
   detail: "simple" | "detailed";
+  continent?: string;
+  at?: string;
+  season?: string;
+  actions?: string[];
+  zoom?: string;
+  nearby?: boolean;
   depth: number;
   from?: number;
   to?: number;
@@ -71,7 +78,7 @@ export function treeOptions(c: Command) {
 }
 const app = new Command("asoiaf")
   .description("Explore House of the Dragon")
-  .version("0.1.0")
+  .version("0.2.0")
   .addHelpText(
     "after",
     "\nShortcuts: asoiaf Daemon | hotd Vhagar | asoiaf house Hightower\nData: curated HOTD records. Missing entries do not imply absence.",
@@ -84,7 +91,7 @@ choice(app, "detail", ["simple", "detailed"], "simple");
 choice(
   app,
   "format",
-  ["text", "json", "table", "markdown", "tree", "svg", "mermaid"],
+  ["text", "json", "table", "markdown", "tree", "svg", "png", "mermaid"],
   "text",
 );
 app
@@ -92,6 +99,9 @@ app
   .option("--limit <count>", "Maximum results", positive)
   .option("-o, --output <file>", "Write the result to a file");
 const groups = [
+  app.command("military").alias("mil"),
+  app.command("faction").alias("f"),
+  app.command("map").alias("m"),
   app.command("character").alias("c"),
   app.command("house").alias("h"),
   app.command("dragon").alias("d"),
@@ -108,7 +118,7 @@ export function register(
     .command(parent ? tail.join(" ") : path)
     .description(description);
   configure?.(cmd);
-  cmd.action((...params) => {
+  cmd.action(async (...params) => {
     const o = cmd.optsWithGlobals<
       Flags & {
         format: string;
@@ -118,6 +128,14 @@ export function register(
         output?: string;
       }
     >();
+    if (
+      prefix === "military" &&
+      cmd.name() === "list" &&
+      Array.isArray(o.type)
+    ) {
+      o.actions = o.type;
+      delete o.type;
+    }
     const args = params.slice(0, -2).flat() as string[];
     if (o.from && o.to && o.from > o.to)
       throw Error("--from cannot exceed --to");
@@ -131,7 +149,11 @@ export function register(
     const results: Result[] = [];
     let missing: UnavailableInCanon | undefined;
     let matched = false;
+    const showOnly = ["map", "faction", "military"].includes(prefix);
+    if (showOnly && o.canon !== "show")
+      throw Error("Only show records are available for " + prefix);
     const split =
+      !showOnly &&
       [
         "tree",
         "relation",
@@ -178,6 +200,17 @@ export function register(
                     ),
                   ),
                 ];
+        if (r.map && ["png", "svg"].includes(o.format)) {
+          if (!o.output && o.format === "png")
+            throw Error("PNG requires -o <file>");
+          const { draw } = await import("./cartography.js");
+          const image = await draw(r.map, o.format);
+          if (o.output) writeFileSync(o.output, image);
+          else console.log(image.toString());
+          return;
+        }
+        if (o.format === "png") throw Error("PNG requires a map query");
+        delete r.map;
         delete r.pages;
         results.push(r);
       }
@@ -231,6 +264,10 @@ async function main() {
           : "show";
       const db = new Catalog(canon, "legal");
       const items = [
+        ...places.map((p) => ({
+          ...p,
+          aliases: p.aliases.filter((a) => !houses.some((h) => h.name === a)),
+        })),
         ...db.people,
         ...db.dragons,
         ...houses.map((h) => ({ ...h, aliases: ["House " + h.name] })),
@@ -251,7 +288,13 @@ async function main() {
       }
       const match = find(items, argv[i]);
       const kind =
-        "id" in match ? "character" : "seat" in match ? "house" : "dragon";
+        "types" in match
+          ? "map"
+          : "id" in match
+            ? "character"
+            : "seat" in match
+              ? "house"
+              : "dragon";
       argv.splice(i, 1, kind, "info", match.name);
     } else if (group && groups.includes(group)) {
       const j = positional(i + 1);

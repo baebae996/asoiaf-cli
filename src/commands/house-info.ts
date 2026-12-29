@@ -1,3 +1,4 @@
+import { affiliation } from "../allegiance.js";
 import { register } from "../cli.js";
 import { house } from "../catalog.js";
 register(
@@ -13,7 +14,10 @@ register(
         words: h.words,
         arms: h.arms,
         liege: h.liege,
-        faction: h.faction,
+        faction:
+          db.canon === "show"
+            ? affiliation("House " + h.name, o, h.faction)
+            : h.faction,
         wealth: h.wealth,
         ...(o.detail === "detailed"
           ? {
