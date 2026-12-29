@@ -1,6 +1,6 @@
 # Viewing assistant acceptance checks
 
-Use a temporary project with the skill installed and CLI 0.5.0 on PATH. Run each row in a fresh chat without an explicit skill name. Send follow-ups in the same chat. Verify tool events as well as the final text. Reading the project SKILL.md confirms selection, a correct guess alone does not. A conflicting CLI record or an invented link fails the check.
+Use a temporary project with the skill installed and CLI 0.6.0 on PATH. Run each row in a fresh chat without an explicit skill name. Send follow-ups in the same chat. Verify tool events as well as the final text. Reading the project SKILL.md confirms selection, a correct guess alone does not. A conflicting CLI record or an invented link fails the check.
 
 | Prompt | What to verify |
 | --- | --- |
@@ -34,3 +34,12 @@ Run these conversations offline against a build with both new groups. Keep each 
 | 我只看到第三季第五集，科尔这季同时任过什么职？ → 现在呢？ | Stay within S03E05. Never query S03 or season 3, even for verification. |
 | 截至第三季第四集，黑党的首相是谁？ → 谁代理？ → 奥维尔换了阵营算兼任吗？ | Separate Corlys and acting Alyn. Orwyle continues in a single office. |
 | 龍族前傳裡的金袍子是什麼？ → 那總司令呢？ | Preserve the City Watch context. Distinguish duties from a dated holder request. |
+
+## Episode guide
+
+Use a build with the episode group. In fresh conversations check skill selection, tool inputs and final answers.
+
+- “我正在看龙之家族第二季第四集，先帮我回顾这一季。不要联网。” → “戴蒙那条线呢？” Keep the range S02E01–S02E03. Do not request a full season, future episode or web page.
+- “正在看第二季第七集，韦赛里斯一世上次本人出场在哪一集？” → “幻象也算呢？” Keep S02E07 exclusive for both. Distinguish S01E08 from the vision in S02E06.
+- “刚看完第一季第十集，风息堡提到的效忠誓言出自哪集？” Separate a mention in S01E10 from the original oath in S01E01. No verbatim dialogue.
+- “第二季第一集是否能证明旧镇刚易主？” A first record alone cannot establish a change. Do not manufacture a previous holder.

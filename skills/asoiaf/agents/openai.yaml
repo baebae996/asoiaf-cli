@@ -1,6 +1,6 @@
 interface:
   display_name: "龙之家族观剧助手"
-  short_description: "按观剧进度查血缘、龙骑士、地图、战役、历史时间线和官职变动"
+  short_description: "按观剧进度查剧情回顾、上次登场、血缘、龙骑士、地图、战役和官职变动"
   default_prompt: "用 $asoiaf 查奥蒙德·海塔尔和戴伦有什么血缘关系，只讲身世。"
 policy:
   allow_implicit_invocation: true

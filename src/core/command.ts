@@ -22,6 +22,7 @@ export function defineCommand(
   return { path, description, handler, configure, policy };
 }
 const definitions = [
+  { name: "episode", alias: "ep", showOnly: true },
   { name: "timeline", alias: "t", showOnly: true },
   { name: "institution", alias: "i", showOnly: true },
   { name: "military", alias: "mil", showOnly: true },

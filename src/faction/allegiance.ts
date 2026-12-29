@@ -335,3 +335,20 @@ export function affiliation(name: string, o: Flags, fallback?: string) {
   const m = members.find((x) => x.name === name);
   return m ? snapshot(m.events, o)?.side : fallback;
 }
+
+// Only transitions between two known affiliations count as a switch.
+export function switches() {
+  return members.flatMap((m) =>
+    m.events.flatMap((e, i) => {
+      const prior = m.events[i - 1];
+      if (
+        !prior ||
+        prior.side === "Unknown" ||
+        e.side === "Unknown" ||
+        prior.side === e.side
+      )
+        return [];
+      return [{ name: m.name, before: prior.side, ...e }];
+    }),
+  );
+}
