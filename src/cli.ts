@@ -17,6 +17,7 @@ export interface Flags {
   continent?: string;
   at?: string;
   season?: string;
+  actions?: string[];
   zoom?: string;
   nearby?: boolean;
   depth: number;
@@ -98,6 +99,7 @@ app
   .option("--limit <count>", "Maximum results", positive)
   .option("-o, --output <file>", "Write the result to a file");
 const groups = [
+  app.command("military").alias("mil"),
   app.command("faction").alias("f"),
   app.command("map").alias("m"),
   app.command("character").alias("c"),
