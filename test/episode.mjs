@@ -130,3 +130,23 @@ test("search distinguishes the scene from its later mention and never links forw
     "S02E02",
   );
 });
+test("previous distinguishes visions, the prologue and narration, excludes the current episode and flags gaps", () => {
+  const v = (...rest) =>
+    query("previous", "Viserys I", "--at", "S02E07", ...rest);
+  assert.equal(v().data[0].episode, "S01E08");
+  assert.equal(v("--type", "vision").data[0].episode, "S02E06");
+  assert.deepEqual(
+    v("--type", "all", "--limit", "2").data.map((r) => r.episode),
+    ["S02E06", "S01E08"],
+  );
+  assert.equal(v("--type", "flashback").data[0].episode, "S01E01");
+  assert.equal(
+    query("previous", "Rhaenyra", "--type", "voice", "--at", "S01E02").data[0]
+      .episode,
+    "S01E01",
+  );
+  assert.match(query("previous", "Otto", "--at", "S03E01").notes[0], /Unknown/);
+  assert.equal(query("previous", "Daemon", "--at", "S01E01").data.length, 0);
+  fails("previous", "Daemon");
+  fails("previous", "Daemon", "--at", "S02");
+});
