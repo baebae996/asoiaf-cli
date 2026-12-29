@@ -84,7 +84,7 @@ export function treeOptions(c: Command) {
 }
 const app = new Command("asoiaf")
   .description("Explore House of the Dragon")
-  .version("0.3.0")
+  .version("0.4.0")
   .addHelpText(
     "after",
     "\nShortcuts: asoiaf Daemon | hotd Vhagar | asoiaf house Hightower\nData: curated HOTD records. Missing entries do not imply absence.",

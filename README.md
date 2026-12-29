@@ -42,15 +42,15 @@ This is an unofficial fan project. Coverage is partial and queries may reveal pl
 
 ## Viewing assistant skill
 
-Use the [asoiaf skill](skills/asoiaf/SKILL.md) to ask in English or Chinese about family connections, dragons, places, factions and battles. From the root of a checkout containing the skill, install it for your project and choose your agent when prompted.
+Use the [asoiaf skill](skills/asoiaf/SKILL.md) to ask in English or Chinese about family connections, dragons, places, factions and battles. Run this in your project and choose your agent when prompted.
 
 ```sh
-npx skills add . --skill asoiaf
+npx skills add baebae996/asoiaf-cli --skill asoiaf
 ```
 
 In a new chat, try “$asoiaf 奥蒙德·海塔尔和戴伦是什么亲戚？只说身世。” or “Who held Harrenhal as of S02E03, and whose seat was it traditionally?”
 
-The skill uses the installed CLI or, when allowed, runs version 0.3.0 via npx. The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
+The skill uses a compatible installed CLI or, when allowed, runs version 0.4.0 via npx. The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
 
 ## Run from source
 
@@ -89,16 +89,16 @@ Use `--source` for references, `--limit` to cap results and `-o <file>` to save 
 
 ## Ages and children
 
-In a checkout with these commands, build with `npm ci` and run:
+With asoiaf-cli 0.4.0 or newer, try these queries:
 
 ```sh
-node dist/cli.js character age Rhaenyra --at S03E01
-node dist/cli.js character children Rhaenyra --at S03E01 --lineage both --ages
+hotd character age Rhaenyra --at S03E01
+hotd character children Rhaenyra --at S03E01 --lineage both --ages
 ```
 
-Use `hotd character --help` to check an installed CLI for support. The published 0.3.0 package predates these commands. Ages are approximate at episode end. Season-only cutoffs use the finale. Without a date, age estimates use the latest indexed episode. Age at death, stillbirth, not yet born and missing evidence are distinct.
+Use `hotd character --help` to check an installed CLI for support. Ages are approximate at episode end. Season-only cutoffs use the finale. Without a date, age estimates use the latest indexed episode. Age at death, stillbirth, not yet born and missing evidence are distinct.
 
-Children lists direct descendants only, including deceased children. Use `--lineage both` for one row per child with both fathers, `--ages` to add ages and `--detail detailed` for their basis. An explicit date filters to [documented parent links](DATA.md#dated-parent-links). Undated lists include additional background relatives. Only undated lists without ages support books. Results can reveal outcomes through the cutoff.
+The children command lists direct children only, including deceased children. Use `--lineage both` for one row per child with both fathers, `--ages` to add ages and `--detail detailed` for their basis. An explicit date filters to [documented parent links](DATA.md#dated-parent-links). Undated lists include additional background relatives. Only undated lists without ages support books. Results can reveal outcomes through the cutoff.
 
 ## Dragon status and riders
 
