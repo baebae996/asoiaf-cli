@@ -23,6 +23,10 @@ export type Service = {
   status: Status;
   page: string;
   group?: string;
+  // A change of court need not be a new appointment.
+  continued?: boolean;
+  councilFrom?: string;
+  factionSince?: string;
   appointed?: string;
   released?: string;
   duringOnly?: boolean;
@@ -125,6 +129,18 @@ export const service = [
   term("Tyland Lannister", "Master of Coin", "S02E01", "S02E08", "Greens", {
     page: council,
   }),
+  term("Torrhen Manderly", "Master of Coin", "S03E04", "S03E08", "Blacks", {
+    appointed: "S03E04",
+    page: "Torrhen Manderly",
+  }),
+  term("Mysaria", council, "S03E01", "S03E02", "Blacks", {
+    group: council,
+    page: "Mysaria",
+  }),
+  term("Mysaria", "Mistress of Whisperers", "S03E03", "S03E07", "Blacks", {
+    released: "S03E08",
+    page: "Mysaria",
+  }),
   term("Lyonel Strong", "Master of Laws", "S01E01", "S01E04", "Unknown", {
     page: council,
   }),
@@ -146,6 +162,12 @@ export const service = [
   }),
   term("Orwyle", "Grand Maester", "S01E06", "S03E01", "Greens", {
     page: "Orwyle",
+  }),
+  term("Orwyle", "Grand Maester", "S03E02", "S03E08", "Blacks", {
+    page: "Orwyle",
+    continued: true,
+    councilFrom: "S03E04",
+    evidence: "Pledges to Rhaenyra while continuing as Grand Maester.",
   }),
   term(daemon, commander, "S01E01", "S01E01", "Unknown", {
     duringOnly: true,
@@ -209,6 +231,11 @@ export function records(o: Flags) {
         ...r,
         side:
           r.side === "Greens" && end < "S01E09" ? ("Unknown" as const) : r.side,
+        ...(r.side === "Greens" && r.first < "S01E09" && end >= "S01E09"
+          ? { factionSince: "S01E09" }
+          : {}),
+        councilFrom:
+          r.councilFrom && end < r.councilFrom ? "Unknown" : r.councilFrom,
         released: r.released && r.released <= end ? r.released : undefined,
       };
     })
@@ -217,6 +244,7 @@ export function records(o: Flags) {
 }
 export function groupsFor(r: Service) {
   if (r.group) return [r.group];
+  if (r.councilFrom === "Unknown") return [];
   if (
     r.status === "nominated" ||
     r.status === "vacant" ||
@@ -230,6 +258,8 @@ export function detail(r: Service, o: Flags) {
     status: r.status,
     faction: r.side,
     firstEvidence: r.first,
+    ...(r.factionSince ? { factionSince: r.factionSince } : {}),
+    ...(r.continued ? { continuation: true } : {}),
     ...(o.history || o.detail === "detailed"
       ? {
           appointed: r.appointed ?? "Unknown",

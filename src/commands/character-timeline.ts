@@ -72,8 +72,9 @@ register(
         )
       : [];
     for (const r of terms) {
-      const action =
-        r.status === "nominated"
+      const action = r.continued
+        ? "Continued with " + r.side
+        : r.status === "nominated"
           ? "Proposed"
           : r.status === "acting"
             ? "Acting"

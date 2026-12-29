@@ -144,7 +144,7 @@ Dated queries, current bonds and size sorting use the show catalog. Undated ride
 
 ## Coverage and credits
 
-The show catalog has 88 characters, 22 houses and 21 dragons. The book catalog has 89 characters, 22 houses and 22 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
+The show catalog has 89 characters, 22 houses and 21 dragons. The book catalog has 90 characters, 22 houses and 22 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
 
 Character credits and episode data draw on the [Game of Thrones Wiki](https://gameofthrones.fandom.com/wiki/Game_of_Thrones_Wiki) and its contributors (CC BY-SA, see individual pages for terms). Other references include George R. R. Martin’s _Fire & Blood_ and [Pixomondo’s discussion of dragon visual effects](https://www.artofvfx.com/house-of-the-dragon-sven-martin-vfx-supervisor-pixomondo/).
 

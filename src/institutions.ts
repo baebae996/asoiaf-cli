@@ -108,6 +108,12 @@ export const directory = [
     seat,
   ),
   entry(
+    "Mistress of Whisperers",
+    "office",
+    "Gathers intelligence for the queen.",
+    { ...seat, page: "Master of Whisperers" },
+  ),
+  entry(
     "Master of Whisperers",
     "office",
     "Gathers intelligence for the crown.",

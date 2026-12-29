@@ -205,3 +205,49 @@ test("dated appointments and guard membership use the earliest supported episode
     /Smallfolk_\(episode\)|Smallfolk_%28episode%29/,
   );
 });
+test("changing court and joining a council are distinct from appointment", () => {
+  for (const [at, side] of [
+    ["S03E01", "green"],
+    ["S03E02", "black"],
+    ["S03E04", "black"],
+  ]) {
+    const r = data("i", "holders", "Grand Maester", "--at", at)[0];
+    assert.equal(r.holder, "Orwyle");
+    assert.equal(r.faction.toLowerCase(), side + "s");
+    assert.equal(data("f", "allegiance", "Orwyle", "--at", at).side, side);
+    assert.equal(
+      data("i", "members", "Black Council", "--at", at).some(
+        (x) => x.name === "Orwyle",
+      ),
+      at === "S03E04",
+    );
+  }
+  assert.match(
+    data("c", "timeline", "Orwyle", "--type", "office").at(-1).event,
+    /Continued/,
+  );
+  assert.equal(
+    data(
+      "i",
+      "holders",
+      "Master of Coin",
+      "--at",
+      "S03E03",
+      "--faction",
+      "black",
+    )[0].holder,
+    "Unknown",
+  );
+  assert.equal(
+    data(
+      "i",
+      "holders",
+      "Master of Coin",
+      "--at",
+      "S03E04",
+      "--faction",
+      "black",
+    )[0].holder,
+    "Torrhen Manderly",
+  );
+});

@@ -156,6 +156,60 @@ add(
   "Constituent Free City.",
   "organization",
 );
+add(
+  "green",
+  "S01E09",
+  "Crownlands",
+  "Orwyle|Jasper Wylde|Tyland Lannister",
+  "The Green Council",
+  "Serves on the Green Council.",
+);
+member("Orwyle").events.push({
+  episode: "S03E02",
+  side: "black",
+  page: "Orwyle",
+  evidence: "Pledges fealty to Rhaenyra.",
+});
+add(
+  "black",
+  "S03E04",
+  "North",
+  "Torrhen Manderly",
+  "Torrhen Manderly",
+  "Named Master of Coin by Rhaenyra.",
+);
+add(
+  "black",
+  "S03E01",
+  "Crownlands",
+  "Mysaria",
+  "Mysaria",
+  "Serves on the Black Council.",
+);
+add(
+  "black",
+  "S01E10",
+  "Crownlands",
+  "Steffon Darklyn|Erryk Cargyll",
+  "The Black Queen",
+  "Serves in the Queensguard.",
+);
+add(
+  "green",
+  "S01E09",
+  "Crownlands",
+  "Arryk Cargyll",
+  "The Green Council",
+  "Serves Aegon.",
+);
+add(
+  "green",
+  "S02E03",
+  "Riverlands",
+  "Larys Strong",
+  "Larys Strong",
+  "Serves as Master of Whisperers.",
+);
 export function member(name: string) {
   return find(members, name);
 }
@@ -244,6 +298,11 @@ for (const [name, end] of Object.entries({
   "Otto Hightower": "S03E02",
   "Helaena Targaryen": "S03E08",
   "Green Council": "S03E02",
+  "Jasper Wylde": "S03E02",
+  "Steffon Darklyn": "S02E06",
+  "Arryk Cargyll": "S02E02",
+  "Erryk Cargyll": "S02E02",
+  Mysaria: "S03E08",
   "Craghas Drahar": "S01E03",
   "Criston Cole": "S03E06",
   "Ormund Hightower": "S03E08",

@@ -31,7 +31,17 @@ register(
         const terms = rows.filter((r) => r.person === name);
         return {
           name,
-          roles: terms.map((r) => (r.group ? "Member" : r.role)),
+          roles: [
+            ...new Set(
+              terms.map((r) =>
+                r.group
+                  ? "Member"
+                  : r.status === "acting"
+                    ? "Acting " + r.role
+                    : r.role,
+              ),
+            ),
+          ],
           ...(o.history || o.detail === "detailed"
             ? { records: terms.map((r) => ({ role: r.role, ...detail(r, o) })) }
             : {}),
