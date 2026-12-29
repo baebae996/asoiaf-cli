@@ -1,7 +1,7 @@
 import type { Person } from "./data.js";
 import type { Flags } from "./cli.js";
 import { directory } from "./institutions.js";
-import { windowFor } from "./service.js";
+import { service, windowFor } from "./service.js";
 // Only dated attestations can participate in snapshots. Unbounded legacy
 // labels are useful for a lifetime index but not for an as-of query.
 const dated = [
@@ -29,4 +29,24 @@ export function honors(p: Person, o: Flags) {
       ...(p.titles ?? []).filter((t) => !directory.some((e) => e.name === t)),
     );
   return [...new Set(names)];
+}
+
+// A profile is a career index. Only dated queries establish simultaneity.
+export function profileTitles(p: Person) {
+  const offices = service.filter(
+    (r) =>
+      r.person === p.name &&
+      !r.group &&
+      (r.status === "appointed" || r.status === "acting"),
+  );
+  const labels = offices.map((r) =>
+    r.status === "acting" ? "Acting " + r.role : r.role,
+  );
+  return [
+    ...new Set([
+      ...(p.titles ?? []),
+      ...dated.filter(([id]) => id === p.id).map(([, title]) => title),
+      ...labels,
+    ]),
+  ];
 }

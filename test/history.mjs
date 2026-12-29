@@ -343,3 +343,38 @@ test("jumps span adjacent episodes and share age evidence without inventing birt
     );
   }
 });
+test("all 26 episode snapshots agree with character and faction evidence", async () => {
+  const { affiliation } = await import("../dist/allegiance.js");
+  const { profileTitles } = await import("../dist/honors.js");
+  const db = new Catalog("show", "legal");
+  for (let s = 1; s <= 3; s++)
+    for (let i = 1; i <= (s === 1 ? 10 : 8); i++) {
+      const at = "S0" + s + "E" + String(i).padStart(2, "0");
+      const seats = new Set();
+      for (const r of records({ at })) {
+        if (r.status === "vacant") continue;
+        const p = db.people.find((x) => x.name === r.person);
+        if (r.side !== "Unknown")
+          assert.equal(
+            affiliation(p.name, { at }, p.faction) + "s",
+            r.side.toLowerCase(),
+            at + " " + p.name,
+          );
+        if (r.group) continue;
+        const label = (r.status === "acting" ? "Acting " : "") + r.role;
+        assert.ok(profileTitles(p).includes(label), at + " " + label);
+        const seat = r.side + " " + label;
+        assert.ok(!seats.has(seat), at + " duplicate " + seat);
+        seats.add(seat);
+      }
+    }
+  assert.deepEqual(data("c", "info", "Alyn of Hull").titles, [
+    "Acting Hand of the Queen",
+  ]);
+  assert.ok(
+    data("c", "info", "Torrhen Manderly").titles.includes("Master of Coin"),
+  );
+  assert.ok(
+    data("c", "list", "--title", "Ser").some((p) => p.name === "Criston Cole"),
+  );
+});

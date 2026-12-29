@@ -1,6 +1,6 @@
 import { records, membershipRecords } from "../service.js";
 import { directory, sharedOffices, council } from "../institutions.js";
-import { honors } from "../honors.js";
+import { honors, profileTitles } from "../honors.js";
 import { timed, episodeEnd } from "../timeline.js";
 import { affiliation } from "../allegiance.js";
 import { register, choice } from "../cli.js";
@@ -54,7 +54,12 @@ register(
         (!o.title ||
           (officeFilter
             ? selected.has(p.name)
-            : (o.at ? honors(p, o) : p.titles)?.some((t) =>
+            : (o.at
+                ? honors(p, o)
+                : db.canon === "show"
+                  ? profileTitles(p)
+                  : p.titles
+              )?.some((t) =>
                 o.at ? normalize(t) === query : normalize(t).includes(query),
               ))) &&
         (!o.episode || p.episodes?.includes(o.episode.toUpperCase())) &&

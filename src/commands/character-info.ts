@@ -1,3 +1,4 @@
+import { profileTitles } from "../honors.js";
 import { affiliation } from "../allegiance.js";
 import { register } from "../cli.js";
 import { unknown } from "../catalog.js";
@@ -11,7 +12,7 @@ register(
       name: p.name,
       aliases: p.aliases,
       house: p.house ?? unknown,
-      titles: p.titles ?? [],
+      titles: db.canon === "show" ? profileTitles(p) : (p.titles ?? []),
       faction:
         (db.canon === "show" ? affiliation(p.name, o, p.faction) : p.faction) ??
         unknown,
