@@ -11,6 +11,8 @@ register(
   (db, _, o) => {
     if (o.at && (!o.title || db.canon !== "show"))
       throw Error("--at requires --title and --canon show");
+    if (o.at && o.episode && episodeEnd(o.episode) > episodeEnd(o.at))
+      throw Error("--episode exceeds --at");
     const query = normalize(o.title ?? "");
     const role = directory.find((e) =>
       [e.name, ...e.aliases].some((n) => normalize(n) === query),

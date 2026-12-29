@@ -17,7 +17,7 @@ export function history(db: Catalog, o: Flags) {
   episodeEnd(o.at);
   const records = milestones.map(({ ids, ...e }) => ({
     ...e,
-    people: ids.map((id) => db.people.find((p) => p.id === id)!.name),
+    people: ids.map((id) => db.byId(id).name),
   }));
   for (const b of battles) {
     // Wait for the last covered episode before revealing a multi-episode roster.

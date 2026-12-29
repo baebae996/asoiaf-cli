@@ -59,7 +59,8 @@ register(
         precision: "estimated",
       });
     function push(episode: string, type: string, event: string) {
-      const year = yearAt(episode);
+      const year =
+        p.id === "jae" && episode === "S01E01" ? 101 : yearAt(episode);
       if (episode <= end && inYears(year, o))
         rows.push({ year, episode, type, event, precision: "estimated" });
     }

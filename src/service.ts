@@ -56,10 +56,10 @@ const cole = "Criston Cole",
 export const service = [
   term(otto, hand, "S01E01", "S01E03", "Unknown", {
     released: "S01E04",
-    page: "King of the Narrow Sea",
+    page: hand,
   }),
   term("Lyonel Strong", hand, "S01E05", "S01E05", "Unknown", {
-    page: "We Light the Way",
+    page: hand,
     released: "S01E06",
   }),
   term(otto, hand, "S01E07", "S02E01", "Greens", {
