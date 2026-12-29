@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createApp } from "./core/command.js";
 import { shortcuts } from "./core/shortcuts.js";
-import { commands } from "./commands/index.js";
+import { commands } from "./commands.js";
 async function main() {
   const { app, groups } = createApp(commands);
   await app.parseAsync(shortcuts(app, groups, process.argv.slice(2)), {

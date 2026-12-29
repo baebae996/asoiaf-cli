@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { Catalog } from "../dist/catalog.js";
-import { service } from "../dist/appointments.js";
-import { records } from "../dist/service.js";
+import { Catalog } from "../dist/core/catalog.js";
+import { service } from "../dist/institution/appointments.js";
+import { records } from "../dist/institution/service.js";
 import { episodeEnd } from "../dist/core/episode.js";
 const cli = fileURLToPath(new URL("../dist/cli.js", import.meta.url));
 function invoke(...args) {
@@ -345,8 +345,8 @@ test("jumps span adjacent episodes and share age evidence without inventing birt
   }
 });
 test("all 26 episode snapshots agree with character and faction evidence", async () => {
-  const { affiliation } = await import("../dist/allegiance.js");
-  const { profileTitles } = await import("../dist/honors.js");
+  const { affiliation } = await import("../dist/faction/allegiance.js");
+  const { profileTitles } = await import("../dist/institution/honors.js");
   const db = new Catalog("show", "legal");
   for (let s = 1; s <= 3; s++)
     for (let i = 1; i <= (s === 1 ? 10 : 8); i++) {

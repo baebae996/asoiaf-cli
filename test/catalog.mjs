@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Catalog } from "../dist/catalog.js";
+import { Catalog } from "../dist/core/catalog.js";
 
 const shared = {
   Cannibal: [],

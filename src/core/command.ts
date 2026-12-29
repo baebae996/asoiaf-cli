@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { Command } from "commander";
-import { Catalog, UnavailableInCanon } from "../catalog.js";
-import type { Result } from "../render.js";
+import { Catalog, UnavailableInCanon } from "./catalog.js";
+import type { Result } from "../render/index.js";
 import { finalizeResult } from "./result.js";
 import { choice, positive, type Flags } from "./options.js";
 import { output } from "./output.js";

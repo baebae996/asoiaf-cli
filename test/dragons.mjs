@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { Catalog } from "../dist/catalog.js";
-import { dragonState, records } from "../dist/dragon-state.js";
-import { mounts } from "../dist/forces.js";
+import { Catalog } from "../dist/core/catalog.js";
+import { dragonState, records } from "../dist/dragon/state.js";
+import { mounts } from "../dist/faction/forces.js";
 const cli = fileURLToPath(new URL("../dist/cli.js", import.meta.url));
 function invoke(...args) {
   return spawnSync(

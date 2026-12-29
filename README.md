@@ -148,7 +148,7 @@ The show catalog has 89 characters, 22 houses and 21 dragons. The book catalog h
 
 Character credits and episode data draw on the [Game of Thrones Wiki](https://gameofthrones.fandom.com/wiki/Game_of_Thrones_Wiki) and its contributors (CC BY-SA, see individual pages for terms). Other references include George R. R. Martin’s _Fire & Blood_ and [Pixomondo’s discussion of dragon visual effects](https://www.artofvfx.com/house-of-the-dragon-sven-martin-vfx-supervisor-pixomondo/).
 
-Queries do not contact external services. See [data checks and sources](DATA.md) for adaptation differences. Edit `data/characters.json`, `src/data.ts` and the book overrides in `src/catalog.ts` to maintain the snapshot, then run `npm test` to rebuild and verify it.
+Queries do not contact external services. See [data checks and sources](DATA.md) for adaptation differences. Edit `data/characters.json`, `src/house/data.ts`, `src/dragon/data.ts`, `src/character/siblings.ts` and the book overrides in `src/core/catalog.ts` to maintain the snapshot, then run `npm test` to rebuild and verify it.
 
 The [MIT license](LICENSE) covers the code. Third-party content retains its original terms.
 
@@ -190,3 +190,7 @@ hotd mil map "First Battle of Tumbleton" --format png -o battle.png
 ```
 
 Use `continent`, `region` (default) or `local` for map zoom. Only indexed markers are eligible. An image shows approximate landmarks on a speculative map. Borders, deployments, routes and mileage are unavailable. See [map attribution and noncommercial share-alike terms](DATA.md#geography).
+
+### Adding a command
+
+Keep each handler in its domain under `src/<domain>/commands/` and register it in that directory's `index.ts`. The CLI loads the domain lists through `src/commands.ts`. Put shared option parsing, episode bounds and result handling in `src/core/`, and output formats in `src/render/`. Update `test/contracts.mjs` and add a behavior test for the command. Run `npm test` to rebuild the generated `dist/` directory and database from scratch.

@@ -1,5 +1,5 @@
-import { places } from "../places.js";
-import { Catalog, houses, find } from "../catalog.js";
+import { places } from "../map/places.js";
+import { Catalog, houses, find } from "./catalog.js";
 import type { Command } from "commander";
 export function shortcuts(app: Command, groups: Command[], input: string[]) {
   const argv = [...input];

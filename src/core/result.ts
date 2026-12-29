@@ -1,4 +1,4 @@
-import type { Result } from "../render.js";
+import type { Result } from "../render/index.js";
 export const wiki = (title: string) =>
   "https://gameofthrones.fandom.com/wiki/" +
   encodeURIComponent(title.replaceAll(" ", "_"));

@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { render, type Result } from "../render.js";
+import { render, type Result } from "../render/index.js";
 export async function output(
   results: Result[],
   o: { format: string; output?: string },
@@ -8,7 +8,7 @@ export async function output(
     if (r.map && ["png", "svg"].includes(o.format)) {
       if (!o.output && o.format === "png")
         throw Error("PNG requires -o <file>");
-      const { draw } = await import("../cartography.js");
+      const { draw } = await import("../render/cartography.js");
       const image = await draw(r.map, o.format);
       if (o.output) writeFileSync(o.output, image);
       else console.log(image.toString());
