@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { seasons } from "../core/episode.js";
 import { register, choice, range } from "../cli.js";
 import { history, eventRow, eventPages } from "../history.js";
@@ -6,9 +7,10 @@ register(
   "timeline list",
   "Selected events by AC year and disclosure episode",
   (db, _, o) => {
-    const rows = history(db, o)
-      .filter((e) => !o.type || o.type === e.type)
-      .slice(0, o.limit);
+    const rows = selectRows(
+      history(db, o).filter((e) => !o.type || o.type === e.type),
+      o,
+    );
     return {
       data: rows.map(eventRow),
       pages: eventPages(rows),

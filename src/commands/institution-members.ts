@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { register } from "../cli.js";
 import { institution } from "../institutions.js";
 import { period, membershipRecords, detail, scopeNote } from "../service.js";
@@ -7,7 +8,7 @@ register(
   (_, [name], o) => {
     const org = institution(name, "organization");
     const rows = membershipRecords(name, o);
-    const members = [...new Set(rows.map((r) => r.person))];
+    const members = selectRows([...new Set(rows.map((r) => r.person))], o);
     return {
       data: members.map((name) => {
         const terms = rows.filter((r) => r.person === name);
@@ -29,7 +30,10 @@ register(
             : {}),
         };
       }),
-      pages: [org.page, ...rows.map((r) => r.page)],
+      pages: [
+        org.page,
+        ...rows.filter((r) => members.includes(r.person)).map((r) => r.page),
+      ],
       notes: [
         (members.length ? "Known members" : "Unknown") +
           " — " +

@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { register } from "../cli.js";
 import type { Person } from "../data.js";
 import { Catalog, unknown } from "../catalog.js";
@@ -80,7 +81,8 @@ register(
       const { age, ageStatus, basis } = ageAt(p, at);
       return { age, ageStatus, ...(o.detail === "detailed" ? { basis } : {}) };
     }
-    const data = children.map((p) => {
+    const visible = selectRows(children, o);
+    const data = visible.map((p) => {
       return {
         name: p.name,
         ...ageFields(p),
@@ -108,7 +110,7 @@ register(
     if (
       db.canon === "book" &&
       o.lineage !== "legal" &&
-      children.some((p) => ["jace", "luke", "joff"].includes(p.id))
+      visible.some((p) => ["jace", "luke", "joff"].includes(p.id))
     )
       notes.push(
         "The biological father of the three Velaryon princes is disputed in the book.",
@@ -120,7 +122,7 @@ register(
       notes,
       pages: [
         parent.page,
-        ...children.slice(0, o.limit).map((c) => c.page),
+        ...visible.map((c) => c.page),
         ...(o.ages ? [chronology] : []),
       ],
     };

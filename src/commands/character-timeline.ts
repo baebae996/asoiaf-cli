@@ -1,10 +1,11 @@
+import { listResult } from "../core/result.js";
 import { register, range, choice } from "../cli.js";
 import { events } from "../data.js";
 import { episodeEnd } from "../core/episode.js";
 import { timed } from "../timeline.js";
-import { history, inYears, eventPages } from "../history.js";
+import { history, inYears } from "../history.js";
 import { records } from "../service.js";
-import { yearAt } from "../character-age.js";
+import { yearAt, chronology } from "../character-age.js";
 register(
   "character timeline <name>",
   "Combine personal milestones, offices, military events and appearances",
@@ -31,6 +32,7 @@ register(
       type: string;
       event: string;
       precision: string;
+      page?: string;
     }[] = [];
     const include = (type: string) =>
       !o.type || o.type === "all" || o.type === type;
@@ -45,6 +47,7 @@ register(
         type: e.type,
         event: e.name,
         precision: e.precision,
+        page: e.page,
       });
     if (
       include("family") &&
@@ -61,11 +64,11 @@ register(
         event: "Birth",
         precision: "estimated",
       });
-    function push(episode: string, type: string, event: string) {
+    function push(episode: string, type: string, event: string, page?: string) {
       const year =
         p.id === "jae" && episode === "S01E01" ? 101 : yearAt(episode);
       if (episode <= end && inYears(year, o))
-        rows.push({ year, episode, type, event, precision: "estimated" });
+        rows.push({ year, episode, type, event, page, precision: "estimated" });
     }
     const terms = include("office")
       ? records({ ...o, history: true }).filter(
@@ -82,8 +85,8 @@ register(
             : r.appointed
               ? "Appointed"
               : "First documented";
-      push(r.first, "office", action + " — " + r.role);
-      if (r.released) push(r.released, "office", "Left — " + r.role);
+      push(r.first, "office", action + " — " + r.role, r.page);
+      if (r.released) push(r.released, "office", "Left — " + r.role, r.page);
     }
     if (include("appearance"))
       for (const ep of p.episodes ?? []) push(ep, "appearance", "Appearance");
@@ -93,8 +96,13 @@ register(
       (a, b) => order(a) - order(b) || a.episode.localeCompare(b.episode),
     );
     return {
-      data: rows,
-      pages: [p.page, ...eventPages(past), ...terms.map((r) => r.page)],
+      ...listResult(
+        rows,
+        o,
+        ({ page, ...row }) => row,
+        (r) => (r.page ? [r.page] : []),
+        [p.page, chronology],
+      ),
       notes: [
         rows.length
           ? "AC years. Episode is the evidence point, not necessarily the event date."

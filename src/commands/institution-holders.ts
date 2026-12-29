@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { register } from "../cli.js";
 import { institution } from "../institutions.js";
 import { period, officeRecords, detail, scopeNote } from "../service.js";
@@ -5,7 +6,8 @@ register(
   "institution holders <office>",
   "Look up documented holders, including acting appointments",
   (_, [name], o) => {
-    const { roles, rows } = officeRecords(name, o);
+    const { roles, rows: all } = officeRecords(name, o);
+    const rows = selectRows(all, o);
     return {
       data: rows.length
         ? rows.map((r) => ({
@@ -15,7 +17,9 @@ register(
           }))
         : [{ office: name, holder: "Unknown", status: "unknown" }],
       pages: [
-        ...roles.map((r) => institution(r).page),
+        ...(rows.length ? rows.map((r) => r.role) : roles).map(
+          (r) => institution(r).page,
+        ),
         ...rows.map((r) => r.page),
       ],
       notes: [scopeNote(o)],

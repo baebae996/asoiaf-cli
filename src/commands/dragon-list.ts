@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { factionKey } from "../factions.js";
 import { dragonSide } from "../forces.js";
 import { register, choice } from "../cli.js";
@@ -21,8 +22,8 @@ register(
     const dated = !!(o.at || o.status || o.condition || o.wild || o.riders);
     const at = dated || o.sort === "size" ? showEnd(db, o.at) : undefined;
     const rider = typeof o.rider === "string" ? db.person(o.rider) : null;
-    const rows = orderDragons([...db.dragons], o.sort, at ?? "")
-      .flatMap((d) => {
+    const rows = selectRows(
+      orderDragons([...db.dragons], o.sort, at ?? "").flatMap((d) => {
         const s = dated && at ? dragonState(db, d, at) : undefined;
         if (s) {
           if (!s.known) return [];
@@ -59,8 +60,9 @@ register(
             inferred: db.canon === "show" && records[d.name]?.inferred,
           },
         ];
-      })
-      .slice(0, o.limit);
+      }),
+      o,
+    );
     return {
       data: rows.map((r) => r.row),
       pages: rows.flatMap((r) => r.pages),

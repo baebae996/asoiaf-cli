@@ -1,3 +1,4 @@
+import { listResult } from "../core/result.js";
 import { register } from "../cli.js";
 import { house, houses } from "../catalog.js";
 import type { House } from "../data.js";
@@ -15,7 +16,12 @@ register(
       if (!o.recursive) break;
       h = houses.find((x) => x.name === liege);
     }
-    return { data, pages: [...seen].map((n) => "House " + n) };
+    return listResult(
+      data,
+      o,
+      (r) => r,
+      (r) => ["House " + r.house],
+    );
   },
   (c) => c.option("--recursive"),
 );

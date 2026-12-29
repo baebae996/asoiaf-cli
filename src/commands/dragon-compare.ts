@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { register, choice } from "../cli.js";
 import { timed } from "../timeline.js";
 import { dragonState, showEnd, wildNote, records } from "../dragon-state.js";
@@ -17,7 +18,8 @@ register(
     if (list.length < 2) throw Error("Specify at least two different dragons");
     const at = o.at || o.sort === "size" ? showEnd(db, o.at) : undefined;
     const pages: string[] = [];
-    const data = orderDragons(list, o.sort, at ?? "").map((d) => {
+    const selected = selectRows(orderDragons(list, o.sort, at ?? ""), o);
+    const data = selected.map((d) => {
       const s = at ? dragonState(db, d, at) : undefined;
       pages.push(...(s?.pages ?? [d.name]));
       return {
@@ -40,7 +42,7 @@ register(
         ...(o.sort === "size" ? [sizeNote] : []),
         ...(db.canon === "show" &&
         (!at || at >= "S01E10") &&
-        list.some((d) => records[d.name]?.inferred)
+        selected.some((d) => records[d.name]?.inferred)
           ? [wildNote]
           : []),
       ],

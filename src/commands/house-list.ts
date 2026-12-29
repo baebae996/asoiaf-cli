@@ -1,3 +1,4 @@
+import { listResult } from "../core/result.js";
 import { factionKey } from "../factions.js";
 import { affiliation } from "../allegiance.js";
 import { register } from "../cli.js";
@@ -26,8 +27,12 @@ register(
             : h.faction,
       }));
     return {
-      data,
-      pages: data.slice(0, o.limit).map((h) => "House " + h.name),
+      ...listResult(
+        data,
+        o,
+        (r) => r,
+        (h) => ["House " + h.name],
+      ),
     };
   },
   (c) => c.option("--region <name>").option("--faction <side>"),

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { selectRows } from "./core/result.js";
 import { places } from "./places.js";
 import { Command, Option, InvalidArgumentError } from "commander";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
@@ -202,7 +203,7 @@ export function register(
           continue;
         }
         if (!r.root && Array.isArray(r.data) && o.limit)
-          r.data = r.data.slice(0, o.limit);
+          r.data = selectRows(r.data, o);
         r.canon = canon;
         if (split) r.lineage = line;
         if (o.source)

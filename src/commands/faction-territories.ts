@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { register } from "../cli.js";
 import { faction } from "../factions.js";
 import { timed, scope } from "../timeline.js";
@@ -8,7 +9,7 @@ register(
   "List documented holdings or map their markers",
   (_, [name], o) => {
     const side = faction(name).name,
-      rows = territories(side, o).slice(0, o.limit);
+      rows = selectRows(territories(side, o), o);
     return {
       data: rows.map(({ p, e }) => ({
         name: p.name,

@@ -70,3 +70,31 @@ test("a dated rider filter never uses a later bond", () => {
   assert.ok(princes(["--at", "S01E06"]).includes("Aegon II Targaryen"));
   assert.ok(princes([]).includes("Aegon II Targaryen"));
 });
+test("year and count filters scope sources to visible records", () => {
+  const timeline = (...flags) =>
+    json("c", "timeline", "Criston", "--source", ...flags);
+  for (const result of [
+    timeline("--limit", "1"),
+    timeline("--from", "112", "--to", "112"),
+  ]) {
+    assert.equal(result.sources.length, 2);
+    assert.ok(result.data.every((r) => !("page" in r)));
+    assert.doesNotMatch(
+      result.sources.join(),
+      /Hand_of_the_King|Butcher|Duskendale/,
+    );
+  }
+  const holders = json(
+    "i",
+    "holders",
+    "Hand",
+    "--at",
+    "S03E01",
+    "--source",
+    "--limit",
+    "1",
+  );
+  assert.equal(holders.data.length, 1);
+  assert.doesNotMatch(holders.sources.join(), /Corlys/);
+  assert.equal(json("f", "list", "--source", "--limit", "1").sources.length, 1);
+});

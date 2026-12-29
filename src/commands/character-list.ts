@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { activeRidersAt } from "../dragon-state.js";
 import { titleRecords } from "../service.js";
 import { factionKey } from "../factions.js";
@@ -63,8 +64,9 @@ register(
             ? (a.episodes?.[0] ?? "Z").localeCompare(b.episodes?.[0] ?? "Z")
             : 0) || a.name.localeCompare(b.name),
     );
+    const visible = selectRows(list, o);
     return {
-      data: list.map((p) => ({
+      data: visible.map((p) => ({
         name: p.name,
         house: p.house,
         first:
@@ -72,9 +74,9 @@ register(
         birthAC: p.birth,
       })),
       pages: [
-        ...list.slice(0, o.limit).map((p) => p.page),
+        ...visible.map((p) => p.page),
         ...terms
-          .filter((r) => list.some((p) => p.name === r.person))
+          .filter((r) => visible.some((p) => p.name === r.person))
           .map((r) => r.page),
       ],
       notes:

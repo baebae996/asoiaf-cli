@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { register, choice } from "../cli.js";
 import { roster } from "../allegiance.js";
 import { faction } from "../factions.js";
@@ -6,7 +7,7 @@ register(
   "faction members <faction>",
   "List recorded supporters",
   (_, [name], o) => {
-    const rows = roster(faction(name).name, o).slice(0, o.limit);
+    const rows = selectRows(roster(faction(name).name, o), o);
     return {
       data: rows.map(({ page, ...r }) => r),
       pages: rows.map((r) => r.page),

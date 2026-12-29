@@ -1,3 +1,4 @@
+import { listResult } from "../core/result.js";
 import { register } from "../cli.js";
 import { house, houses } from "../catalog.js";
 register(
@@ -16,8 +17,13 @@ register(
       }
     }
     return {
-      data,
-      pages: ["House " + h.name, ...data.map((x) => "House " + x.house)],
+      ...listResult(
+        data,
+        o,
+        (r) => r,
+        (x) => ["House " + x.house],
+        ["House " + h.name],
+      ),
     };
   },
   (c) => c.option("--recursive"),

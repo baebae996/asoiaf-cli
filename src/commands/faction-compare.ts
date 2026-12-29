@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { register, choice } from "../cli.js";
 import { faction } from "../factions.js";
 import { timed, scope } from "../timeline.js";
@@ -8,7 +9,7 @@ register(
   "Compare documented forces and holdings",
   (_, names, o) => {
     const pages: string[] = [];
-    const data = names.map((n) => {
+    const data = selectRows(names, o).map((n) => {
       const side = faction(n).name;
       const result: Record<string, string | number | string[]> = { side };
       function add(kind: string, rows: { name: string; page: string }[]) {

@@ -1,3 +1,4 @@
+import { listResult } from "../core/result.js";
 import { register } from "../cli.js";
 import { coverage, filters, places, summary } from "../places.js";
 register(
@@ -6,9 +7,8 @@ register(
   (_, __, o) => {
     const rows = places.filter((p) => filters(p, o));
     return {
-      data: rows.map(summary),
+      ...listResult(rows, o, summary, (p) => [p.page]),
       notes: [coverage],
-      pages: rows.slice(0, o.limit).map((p) => p.page),
     };
   },
   (c) =>

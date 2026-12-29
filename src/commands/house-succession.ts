@@ -1,3 +1,4 @@
+import { selectRows } from "../core/result.js";
 import { register } from "../cli.js";
 import { house } from "../catalog.js";
 const claims: Record<string, string[][]> = {
@@ -34,7 +35,7 @@ register(
       db.people.some((p) => p.id === id),
     );
     return {
-      data: list.slice(0, o.limit).map(([id, relation, basis, status]) => ({
+      data: selectRows(list, o).map(([id, relation, basis, status]) => ({
         claimant: db.byId(id).name,
         relation: db.canon === "book" && id === "vaemond" ? "Nephew" : relation,
         basis:
