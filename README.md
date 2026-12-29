@@ -40,6 +40,18 @@ riders  Nettles
 
 This is an unofficial fan project. Coverage is partial and queries may reveal plot details.
 
+## Viewing assistant skill
+
+Use the [asoiaf skill](skills/asoiaf/SKILL.md) to ask in English or Chinese about family connections, dragons, places, factions and battles. Run this in your project and choose your agent when prompted.
+
+```sh
+npx skills add baebae996/asoiaf-cli --skill asoiaf
+```
+
+In a new chat, try “$asoiaf 奥蒙德·海塔尔和戴伦是什么亲戚？只说身世。” or “Who held Harrenhal as of S02E03, and whose seat was it traditionally?”
+
+The skill uses a compatible installed CLI or, when allowed, runs version 0.4.0 via npx. The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
+
 ## Run from source
 
 Use Node.js 24.15 or newer. Run these commands in the repository directory. The install builds the TypeScript CLI and its local SQLite database.
@@ -66,7 +78,7 @@ Use `hotd <group> <command> --help` for arguments and filters. Quote names conta
 
 | Group              | Commands                                                                                                                               |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `character` (`c`)  | list, info, family, tree, relation, ancestors, descendants, titles, dragon, timeline, aliases                                          |
+| `character` (`c`)  | list, info, age, children, family, tree, relation, ancestors, descendants, titles, dragon, timeline, aliases                           |
 | `house` (`h`)      | list, info, members, tree, heads, succession, branches, vassals, liege, relation, lands, dragons, history                              |
 | `dragon` (`d`)     | list, info, riders, compare                                                                                                            |
 | `relation <a> <b>` | Trace connections across the catalog. Use `--type blood` to trace biological ancestry. An explicit `--lineage` overrides this default. |
@@ -74,6 +86,19 @@ Use `hotd <group> <command> --help` for arguments and filters. Quote names conta
 The defaults are `--series hotd --canon show --lineage legal --detail simple`. Select `--canon book` or `--canon both` for recorded book differences. Use `--lineage biological` or `--lineage both` for alternative parentage. Simple profiles omit death details. Trees, timelines, rider histories and detailed profiles can reveal plot developments.
 
 Use `--source` for references, `--limit` to cap results and `-o <file>` to save output. Text, table, Markdown and JSON suit records. Use tree, Mermaid or SVG for supported relationship diagrams.
+
+## Ages and children
+
+With asoiaf-cli 0.4.0 or newer, try these queries:
+
+```sh
+hotd character age Rhaenyra --at S03E01
+hotd character children Rhaenyra --at S03E01 --lineage both --ages
+```
+
+Use `hotd character --help` to check an installed CLI for support. Ages are approximate at episode end. Season-only cutoffs use the finale. Without a date, age estimates use the latest indexed episode. Age at death, stillbirth, not yet born and missing evidence are distinct.
+
+The children command lists direct children only, including deceased children. Use `--lineage both` for one row per child with both fathers, `--ages` to add ages and `--detail detailed` for their basis. An explicit date filters to [documented parent links](DATA.md#dated-parent-links). Undated lists include additional background relatives. Only undated lists without ages support books. Results can reveal outcomes through the cutoff.
 
 ## Dragon status and riders
 

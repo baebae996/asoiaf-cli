@@ -117,12 +117,20 @@ function display(v: unknown): string {
   return String(v ?? "Unknown");
 }
 function tabulate(data: unknown, md: boolean) {
+  function present(row: Record<string, unknown>) {
+    return row.age === null &&
+      ["stillborn", "not born"].includes(String(row.ageStatus))
+      ? { ...row, age: "N/A" }
+      : row;
+  }
   const rows: Record<string, unknown>[] = Array.isArray(data)
-    ? data.map((x) => (typeof x === "object" ? x : { name: x }))
-    : Object.entries(data as object).map(([field, value]) => ({
-        field,
-        value,
-      }));
+    ? data.map((x) => (typeof x === "object" ? present(x) : { name: x }))
+    : Object.entries(present(data as Record<string, unknown>)).map(
+        ([field, value]) => ({
+          field,
+          value,
+        }),
+      );
   if (!rows.length) return "No records";
   const headers = [...new Set(rows.flatMap((row) => Object.keys(row)))];
   const cells = [
