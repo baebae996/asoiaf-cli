@@ -5,7 +5,7 @@ register(
   "military list",
   "Filter battles by season, side and action types",
   (_, __, o) => {
-    const types = o.type as unknown as string[] | undefined;
+    const types = o.actions;
     const side = sideFilter(o.faction);
     const rows = battles
       .filter(

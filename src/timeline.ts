@@ -44,7 +44,7 @@ export function describe(events: Event[], o: Flags) {
   return {
     data: {
       side: row?.side ?? "Unknown",
-      holder: row?.holder,
+      ...(row?.holder ? { holder: row.holder } : {}),
       episode: row?.episode,
       ...(o.detail === "detailed"
         ? {

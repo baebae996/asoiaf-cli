@@ -1,7 +1,7 @@
 import { roster, member } from "./allegiance.js";
 import { holdings } from "./holdings.js";
 import { places, filters } from "./places.js";
-import { snapshot, cutoff, first } from "./timeline.js";
+import { snapshot, cutoff } from "./timeline.js";
 import type { Flags } from "./cli.js";
 export function territories(side: string, o: Flags) {
   return places.flatMap((p) => {

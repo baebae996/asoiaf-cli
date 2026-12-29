@@ -128,6 +128,14 @@ export function register(
         output?: string;
       }
     >();
+    if (
+      prefix === "military" &&
+      cmd.name() === "list" &&
+      Array.isArray(o.type)
+    ) {
+      o.actions = o.type;
+      delete o.type;
+    }
     const args = params.slice(0, -2).flat() as string[];
     if (o.from && o.to && o.from > o.to)
       throw Error("--from cannot exceed --to");
@@ -256,7 +264,10 @@ async function main() {
           : "show";
       const db = new Catalog(canon, "legal");
       const items = [
-        ...places,
+        ...places.map((p) => ({
+          ...p,
+          aliases: p.aliases.filter((a) => !houses.some((h) => h.name === a)),
+        })),
         ...db.people,
         ...db.dragons,
         ...houses.map((h) => ({ ...h, aliases: ["House " + h.name] })),

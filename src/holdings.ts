@@ -17,6 +17,20 @@ export const holdings: Record<string, Event[]> = {
       "Simon Strong yields the castle to Daemon.",
       "Taking of Harrenhal",
     ),
+    held(
+      "S03E02",
+      "green",
+      "Aemond Targaryen",
+      "Aemond reclaims the castle with Vhagar.",
+      "Retaking of Harrenhal",
+    ),
+    held(
+      "S03E04",
+      "Unknown",
+      "Unknown",
+      "Cole finds the castle largely deserted. Continued military control is unclear.",
+      "Gwayne Hightower",
+    ),
   ],
   "King's Landing": [
     held(
@@ -54,18 +68,25 @@ export const holdings: Record<string, Event[]> = {
   ],
   Tumbleton: [
     held(
-      "S03E04",
+      "S03E03",
       "green",
       "Ormund Hightower",
       "The Hightower host occupies the town.",
       "Fall of Tumbleton",
+    ),
+    held(
+      "S03E08",
+      "green",
+      "Surviving Green forces",
+      "The remaining garrison retains the town.",
+      "Battle of Tumbleton",
     ),
   ],
   Duskendale: [
     held(
       "S02E04",
       "green",
-      "Criston Cole",
+      "Cole’s host",
       "Cole's host takes the town.",
       "Sack of Duskendale",
     ),

@@ -1,7 +1,7 @@
 import { register } from "../cli.js";
 import { roster } from "../allegiance.js";
 import { faction } from "../factions.js";
-import { timed, scope, cutoff } from "../timeline.js";
+import { timed, scope } from "../timeline.js";
 register(
   "faction info <faction>",
   "Describe a political group",

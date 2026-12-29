@@ -56,10 +56,10 @@ add(
 );
 add(
   "green",
-  "S02E03",
+  "S01E09",
   "Riverlands",
   "House Bracken",
-  "Battle at the Burning Mill",
+  "House Bracken",
   "The Brackens support Aegon.",
   "house",
 );
@@ -159,6 +159,29 @@ add(
 export function member(name: string) {
   return find(members, name);
 }
+add(
+  "green",
+  "S02E03",
+  "Reach",
+  "Gwayne Hightower",
+  "Gwayne Hightower",
+  "Joins Cole on campaign.",
+);
+add(
+  "divided",
+  "S01E10",
+  "Crownlands",
+  "House Targaryen",
+  "The Black Queen",
+  "Two branches claim the Iron Throne.",
+  "house",
+);
+member("House Bracken").events.push({
+  episode: "S02E05",
+  side: "black",
+  page: "House Bracken",
+  evidence: "Amos Bracken pledges fealty after raids on Bracken lands.",
+});
 member("Ulf White").events.push(
   {
     episode: "S03E07",
@@ -168,7 +191,7 @@ member("Ulf White").events.push(
   },
   {
     episode: "S03E08",
-    side: "unknown",
+    side: "Unknown",
     page: "Battle of Tumbleton",
     evidence: "Ulf attacks both forces. No subsequent allegiance established.",
   },
@@ -177,6 +200,7 @@ for (const [name, end] of Object.entries({
   "Lucerys Velaryon": "S01E10",
   "Rhaenys Targaryen": "S02E04",
   "Jacaerys Velaryon": "S03E02",
+  "Sharako Lohar": "S03E02",
   "Craghas Drahar": "S01E03",
   "Criston Cole": "S03E06",
   "Ormund Hightower": "S03E08",
