@@ -32,3 +32,23 @@ export function sizeAt(d: Dragon, at: string) {
     return at >= "S02E05" ? "Hatchling" : "Unknown";
   return d.size;
 }
+
+const bands = ["Largest", "Second largest", "Large", "Small", "Hatchling"];
+export function orderDragons(
+  rows: Dragon[],
+  sort: string | undefined,
+  at: string,
+) {
+  if (!sort) return rows;
+  const index = (d: Dragon) => {
+    const i = bands.indexOf(sizeAt(d, at));
+    return i < 0 ? bands.length : i;
+  };
+  return rows.sort(
+    (a, b) =>
+      (sort === "size" ? index(a) - index(b) : 0) ||
+      a.name.localeCompare(b.name, "en"),
+  );
+}
+export const sizeNote =
+  "Approximate size groups, alphabetical within each group. Only the top two have an explicit order among living dragons. Unranked entries follow.";
