@@ -1,3 +1,7 @@
+import { records, groupsFor } from "../service.js";
+import { directory, hand, blackHand } from "../institutions.js";
+import { honors } from "../honors.js";
+import { timed, episodeEnd } from "../timeline.js";
 import { affiliation } from "../allegiance.js";
 import { register, choice } from "../cli.js";
 import { house, matches, normalize } from "../catalog.js";
@@ -5,24 +9,44 @@ register(
   "character list",
   "Filter the cast by affiliation, episode or identity",
   (db, _, o) => {
+    if (o.at && (!o.title || db.canon !== "show"))
+      throw Error("--at requires --title and --canon show");
+    const query = normalize(o.title ?? "");
+    const role = directory.find((e) =>
+      [e.name, ...e.aliases].some((n) => normalize(n) === query),
+    );
+    const officeFilter = db.canon === "show" && (query === "hand" || !!role);
+    const terms = officeFilter
+      ? records({ ...o, history: !o.at }).filter(
+          (r) =>
+            r.status !== "nominated" &&
+            (query === "hand"
+              ? [hand, blackHand].includes(r.role)
+              : r.role === role?.name || groupsFor(r).includes(role!.name)),
+        )
+      : [];
+    const selected = new Set(terms.map((r) => r.person));
     const family = o.house ? house(o.house).name : null;
     const list = db.people.filter(
       (p) =>
         (!family || p.house === family) &&
         matches(p.gender, o.gender) &&
-        matches(
-          db.canon === "show" ? affiliation(p.name, o, p.faction) : p.faction,
-          o.faction,
-        ) &&
+        (officeFilter ||
+          matches(
+            db.canon === "show" ? affiliation(p.name, o, p.faction) : p.faction,
+            o.faction,
+          )) &&
         matches(
           db.membershipRegion(p).replace(/^The /, ""),
           o.region?.replace(/^the /i, ""),
         ) &&
         (!o.rider || db.mounts(p).length) &&
         (!o.title ||
-          p.titles?.some((t) =>
-            normalize(t).includes(normalize(o.title ?? "")),
-          )) &&
+          (officeFilter
+            ? selected.has(p.name)
+            : (o.at ? honors(p, o) : p.titles)?.some((t) =>
+                normalize(t).includes(normalize(o.title ?? "")),
+              ))) &&
         (!o.episode || p.episodes?.includes(o.episode.toUpperCase())) &&
         (!o.appeared || p.episodes?.length),
     );
@@ -38,13 +62,26 @@ register(
       data: list.map((p) => ({
         name: p.name,
         house: p.house,
-        first: p.episodes?.[0],
+        first:
+          !o.at || (p.episodes?.[0] ?? "") <= episodeEnd(o.at)
+            ? p.episodes?.[0]
+            : undefined,
         birthAC: p.birth,
       })),
-      pages: list.slice(0, o.limit).map((p) => p.page),
+      pages: [
+        ...list.slice(0, o.limit).map((p) => p.page),
+        ...terms
+          .filter((r) => list.some((p) => p.name === r.person))
+          .map((r) => r.page),
+      ],
+      notes:
+        o.title && !list.length
+          ? ["Unknown — no matching documented titles."]
+          : undefined,
     };
   },
   (c) => {
+    timed(c);
     c.option("--house <name>")
       .option("--gender <gender>")
       .option("--faction <side>")
