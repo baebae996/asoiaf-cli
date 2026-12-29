@@ -1406,5 +1406,46 @@
     "gender": "female",
     "aliases": ["Daenys the Dreamer"],
     "page": "Daenys Targaryen"
+  },
+  {
+    "id": "harrold",
+    "name": "Harrold Westerling",
+    "gender": "male",
+    "page": "Harrold Westerling",
+    "house": "Westerling"
+  },
+  {
+    "id": "jasper",
+    "name": "Jasper Wylde",
+    "gender": "male",
+    "page": "Jasper Wylde",
+    "house": "Wylde"
+  },
+  {
+    "id": "mellos",
+    "name": "Mellos",
+    "gender": "male",
+    "page": "Mellos"
+  },
+  {
+    "id": "steffon",
+    "name": "Steffon Darklyn",
+    "gender": "male",
+    "page": "Steffon Darklyn",
+    "house": "Darklyn"
+  },
+  {
+    "id": "erryk",
+    "name": "Erryk Cargyll",
+    "gender": "male",
+    "page": "Erryk Cargyll",
+    "house": "Cargyll"
+  },
+  {
+    "id": "arryk",
+    "name": "Arryk Cargyll",
+    "gender": "male",
+    "page": "Arryk Cargyll",
+    "house": "Cargyll"
   }
 ]

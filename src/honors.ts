@@ -1,0 +1,32 @@
+import type { Person } from "./data.js";
+import type { Flags } from "./cli.js";
+import { directory } from "./institutions.js";
+import { windowFor } from "./service.js";
+// Only dated attestations can participate in snapshots. Unbounded legacy
+// labels are useful for a lifetime index but not for an as-of query.
+const dated = [
+  ["criston", "Ser", "S01E01", "S03E05"],
+  ["otto", "Ser", "S01E01", "S02E02"],
+  ["daemon", "Prince", "S01E01", "S03E08"],
+  ["daemon", "Prince Consort", "S01E10", "S03E08"],
+  ["rhaenyra", "Princess of Dragonstone", "S01E01", "S01E09"],
+  ["rhaenyra", "Queen", "S01E10", "S03E08"],
+  ["aegon", "Prince", "S01E03", "S01E08"],
+  ["aegon", "King", "S01E09", "S03E08"],
+  ["viserys", "King", "S01E01", "S01E07"],
+  ["alicent", "Queen", "S01E03", "S01E08"],
+  ["alicent", "Queen Dowager", "S01E09", "S03E08"],
+  ["aemond", "Prince", "S01E06", "S02E08"],
+  ["corlys", "Lord of the Tides", "S01E01", "S03E04"],
+];
+export function honors(p: Person, o: Flags) {
+  const { start, end } = windowFor(o);
+  const names = dated
+    .filter(([id, , a, b]) => id === p.id && a <= end && b >= start)
+    .map(([, name]) => name);
+  if (!o.at && !o.season && o.history)
+    names.push(
+      ...(p.titles ?? []).filter((t) => !directory.some((e) => e.name === t)),
+    );
+  return [...new Set(names)];
+}
