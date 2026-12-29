@@ -1,4 +1,4 @@
-import { scene, familyChange } from "./events.js";
+import { highlight, scene, familyChange } from "./events.js";
 export const season1 = [
   scene(
     "S01E01",
@@ -15,7 +15,7 @@ export const season1 = [
     "office",
     "King's Landing",
     ["daemon"],
-    "Daemon commands the City Watch",
+    "Daemon leads a City Watch raid",
     ["gold cloaks"],
   ),
   familyChange(
@@ -34,23 +34,27 @@ export const season1 = [
     ["viserys", "daemon"],
     "Viserys confronts Daemon over the heir for a day",
   ),
-  scene(
-    "S01E01",
-    "crown",
-    "political",
-    "King's Landing",
-    ["viserys", "rhaenyra"],
-    "Rhaenyra named heir",
-    ["name successor"],
+  highlight(
+    scene(
+      "S01E01",
+      "crown",
+      "political",
+      "King's Landing",
+      ["viserys", "rhaenyra"],
+      "Rhaenyra named heir",
+      ["name successor"],
+    ),
   ),
-  scene(
-    "S01E01",
-    "crown",
-    "political",
-    "King's Landing",
-    ["rhaenyra", "viserys", "corlys"],
-    "Lords swear fealty to Rhaenyra",
-    ["oath of fealty", "swear allegiance", "lords oath"],
+  highlight(
+    scene(
+      "S01E01",
+      "crown",
+      "political",
+      "King's Landing",
+      ["rhaenyra", "viserys", "corlys"],
+      "Lords swear fealty to Rhaenyra",
+      ["oath of fealty", "swear allegiance", "lords oath"],
+    ),
   ),
   scene(
     "S01E02",
@@ -77,23 +81,27 @@ export const season1 = [
     ["corlys", "rhaenys", "viserys"],
     "The Velaryons propose a royal marriage",
   ),
-  scene(
-    "S01E02",
-    "dragons",
-    "dragon",
-    "Dragonstone",
-    ["daemon", "otto", "rhaenyra"],
-    "Rhaenyra recovers the stolen dragon egg",
-    ["Dragonstone standoff"],
+  highlight(
+    scene(
+      "S01E02",
+      "dragons",
+      "dragon",
+      "Dragonstone",
+      ["daemon", "otto", "rhaenyra"],
+      "Rhaenyra recovers the stolen dragon egg",
+      ["Dragonstone standoff"],
+    ),
   ),
-  scene(
-    "S01E02",
-    "friends",
-    "family",
-    "King's Landing",
-    ["viserys", "alicent", "rhaenyra"],
-    "Viserys announces his intention to marry Alicent",
-    ["betrothal"],
+  highlight(
+    scene(
+      "S01E02",
+      "friends",
+      "family",
+      "King's Landing",
+      ["viserys", "alicent", "rhaenyra"],
+      "Viserys announces his intention to marry Alicent",
+      ["betrothal"],
+    ),
   ),
   scene(
     "S01E02",
@@ -136,22 +144,26 @@ export const season1 = [
     ["rhaenyra", "criston"],
     "Rhaenyra encounters the white hart",
   ),
-  scene(
-    "S01E03",
-    "crown",
-    "political",
-    "Kingswood",
-    ["viserys", "rhaenyra"],
-    "Viserys reaffirms his choice of heir",
+  highlight(
+    scene(
+      "S01E03",
+      "crown",
+      "political",
+      "Kingswood",
+      ["viserys", "rhaenyra"],
+      "Viserys reaffirms his choice of heir",
+    ),
   ),
-  scene(
-    "S01E03",
-    "sea",
-    "military",
-    "Bloodstone",
-    ["daemon", "corlys", "laenor"],
-    "The alliance defeats the Crabfeeder",
-    ["battle of bloodstone"],
+  highlight(
+    scene(
+      "S01E03",
+      "sea",
+      "military",
+      "Bloodstone",
+      ["daemon", "corlys", "laenor"],
+      "The alliance defeats the Crabfeeder",
+      ["battle of bloodstone"],
+    ),
   ),
   scene(
     "S01E04",
@@ -170,13 +182,15 @@ export const season1 = [
     "Daemon returns from the Stepstones",
     ["king of the narrow sea"],
   ),
-  scene(
-    "S01E04",
-    "friends",
-    "other",
-    "King's Landing",
-    ["daemon", "rhaenyra"],
-    "Daemon takes Rhaenyra into the city",
+  highlight(
+    scene(
+      "S01E04",
+      "friends",
+      "other",
+      "King's Landing",
+      ["daemon", "rhaenyra"],
+      "Daemon takes Rhaenyra into the city",
+    ),
   ),
   scene(
     "S01E04",
@@ -194,14 +208,16 @@ export const season1 = [
     ["alicent", "rhaenyra"],
     "Alicent questions Rhaenyra about Daemon",
   ),
-  scene(
-    "S01E04",
-    "court",
-    "office",
-    "King's Landing",
-    ["viserys", "otto"],
-    "Viserys dismisses Otto as Hand",
-    ["Hand of the King"],
+  highlight(
+    scene(
+      "S01E04",
+      "court",
+      "office",
+      "King's Landing",
+      ["viserys", "otto"],
+      "Viserys dismisses Otto as Hand",
+      ["Hand of the King"],
+    ),
   ),
   familyChange(
     "S01E05",
@@ -235,24 +251,28 @@ export const season1 = [
     ["alicent", "criston"],
     "Cole confides in Alicent",
   ),
-  scene(
-    "S01E05",
-    "court",
-    "political",
-    "King's Landing",
-    ["alicent"],
-    "Alicent wears green at the wedding feast",
-    ["green dress"],
+  highlight(
+    scene(
+      "S01E05",
+      "court",
+      "political",
+      "King's Landing",
+      ["alicent"],
+      "Alicent wears green at the wedding feast",
+      ["green dress"],
+    ),
   ),
-  familyChange(
-    "S01E05",
-    "drift",
-    "family",
-    "King's Landing",
-    ["rhaenyra", "laenor"],
-    "Rhaenyra marries Laenor",
-    ["royal wedding"],
-    ["crown"],
+  highlight(
+    familyChange(
+      "S01E05",
+      "drift",
+      "family",
+      "King's Landing",
+      ["rhaenyra", "laenor"],
+      "Rhaenyra marries Laenor",
+      ["royal wedding"],
+      ["crown"],
+    ),
   ),
   familyChange(
     "S01E06",
@@ -287,21 +307,25 @@ export const season1 = [
     ["harwin", "criston"],
     "Harwin attacks Cole in the training yard",
   ),
-  scene(
-    "S01E06",
-    "dragons",
-    "dragon",
-    "Pentos",
-    ["laena", "daemon"],
-    "Laena dies by Vhagar's fire",
+  highlight(
+    scene(
+      "S01E06",
+      "dragons",
+      "dragon",
+      "Pentos",
+      ["laena", "daemon"],
+      "Laena dies by Vhagar's fire",
+    ),
   ),
-  familyChange(
-    "S01E06",
-    "court",
-    "family",
-    "Harrenhal",
-    ["lyonel", "harwin"],
-    "The Strongs die in the Harrenhal fire",
+  highlight(
+    familyChange(
+      "S01E06",
+      "court",
+      "family",
+      "Harrenhal",
+      ["lyonel", "harwin"],
+      "The Strongs die in the Harrenhal fire",
+    ),
   ),
   scene(
     "S01E07",
@@ -311,15 +335,17 @@ export const season1 = [
     ["daemon", "rhaenyra", "corlys", "rhaenys"],
     "The family gathers for Laena's funeral",
   ),
-  scene(
-    "S01E07",
-    "dragons",
-    "dragon",
-    "Driftmark",
-    ["aemond"],
-    "Aemond claims Vhagar",
-    ["claim Vhagar", "bond with Vhagar"],
-    ["drift"],
+  highlight(
+    scene(
+      "S01E07",
+      "dragons",
+      "dragon",
+      "Driftmark",
+      ["aemond"],
+      "Aemond claims Vhagar",
+      ["claim Vhagar", "bond with Vhagar"],
+      ["drift"],
+    ),
   ),
   scene(
     "S01E07",
@@ -345,13 +371,15 @@ export const season1 = [
     ["laenor"],
     "Laenor stages his death and leaves",
   ),
-  familyChange(
-    "S01E07",
-    "crown",
-    "family",
-    "Unknown",
-    ["daemon", "rhaenyra"],
-    "Rhaenyra marries Daemon",
+  highlight(
+    familyChange(
+      "S01E07",
+      "crown",
+      "family",
+      "Unknown",
+      ["daemon", "rhaenyra"],
+      "Rhaenyra marries Daemon",
+    ),
   ),
   scene(
     "S01E08",
@@ -369,14 +397,16 @@ export const season1 = [
     ["rhaenyra", "rhaenys"],
     "Rhaenyra proposes two Velaryon betrothals",
   ),
-  scene(
-    "S01E08",
-    "drift",
-    "political",
-    "King's Landing",
-    ["viserys", "luke", "rhaenyra"],
-    "Viserys upholds Luke's claim to Driftmark",
-    ["Lord of the Tides"],
+  highlight(
+    scene(
+      "S01E08",
+      "drift",
+      "political",
+      "King's Landing",
+      ["viserys", "luke", "rhaenyra"],
+      "Viserys upholds Luke's claim to Driftmark",
+      ["Lord of the Tides"],
+    ),
   ),
   familyChange(
     "S01E08",
@@ -394,14 +424,16 @@ export const season1 = [
     ["alicent", "rhaenyra", "viserys"],
     "Viserys calls for reconciliation at dinner",
   ),
-  familyChange(
-    "S01E08",
-    "crown",
-    "family",
-    "King's Landing",
-    ["viserys", "alicent"],
-    "Viserys speaks of the prophecy before his death",
-    ["Aegon's dream"],
+  highlight(
+    familyChange(
+      "S01E08",
+      "crown",
+      "family",
+      "King's Landing",
+      ["viserys", "alicent"],
+      "Viserys speaks of the prophecy before his death",
+      ["Aegon's dream"],
+    ),
   ),
   scene(
     "S01E09",
@@ -435,22 +467,26 @@ export const season1 = [
     ["alicent", "rhaenys"],
     "Alicent seeks Rhaenys's support",
   ),
-  scene(
-    "S01E09",
-    "crown",
-    "political",
-    "King's Landing",
-    ["aegon", "criston", "alicent"],
-    "Cole crowns Aegon II",
-    ["coronation"],
+  highlight(
+    scene(
+      "S01E09",
+      "crown",
+      "political",
+      "King's Landing",
+      ["aegon", "criston", "alicent"],
+      "Cole crowns Aegon II",
+      ["coronation"],
+    ),
   ),
-  scene(
-    "S01E09",
-    "dragons",
-    "dragon",
-    "King's Landing",
-    ["rhaenys"],
-    "Rhaenys escapes the Dragonpit on Meleys",
+  highlight(
+    scene(
+      "S01E09",
+      "dragons",
+      "dragon",
+      "King's Landing",
+      ["rhaenys"],
+      "Rhaenys escapes the Dragonpit on Meleys",
+    ),
   ),
   scene(
     "S01E10",
@@ -468,14 +504,16 @@ export const season1 = [
     ["rhaenyra"],
     "Rhaenyra loses Visenya",
   ),
-  scene(
-    "S01E10",
-    "crown",
-    "political",
-    "Dragonstone",
-    ["daemon", "rhaenyra"],
-    "Daemon crowns Rhaenyra",
-    ["black council", "coronation"],
+  highlight(
+    scene(
+      "S01E10",
+      "crown",
+      "political",
+      "Dragonstone",
+      ["daemon", "rhaenyra"],
+      "Daemon crowns Rhaenyra",
+      ["black council", "coronation"],
+    ),
   ),
   scene(
     "S01E10",
@@ -497,13 +535,15 @@ export const season1 = [
     ["Storm's End embassy"],
     ["dragons"],
   ),
-  scene(
-    "S01E10",
-    "dragons",
-    "dragon",
-    "Shipbreaker Bay",
-    ["aemond", "luke"],
-    "Vhagar kills Arrax and Luke",
-    ["fight above Shipbreaker Bay"],
+  highlight(
+    scene(
+      "S01E10",
+      "dragons",
+      "dragon",
+      "Shipbreaker Bay",
+      ["aemond", "luke"],
+      "Vhagar kills Arrax and Luke",
+      ["fight above Shipbreaker Bay"],
+    ),
   ),
 ];

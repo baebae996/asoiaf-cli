@@ -1,4 +1,4 @@
-import { scene } from "./events.js";
+import { highlight, scene, familyChange } from "./events.js";
 export const season3 = [
   scene(
     "S03E01",
@@ -32,22 +32,26 @@ export const season3 = [
     ["rhaenyra", "jace"],
     "Jace questions the plan to take the capital",
   ),
-  scene(
-    "S03E01",
-    "sea",
-    "military",
-    "The Gullet",
-    ["jace", "baela", "corlys"],
-    "The Velaryon fleet engages the Triarchy",
-    ["battle of the gullet"],
+  highlight(
+    scene(
+      "S03E01",
+      "sea",
+      "military",
+      "The Gullet",
+      ["jace", "baela", "corlys"],
+      "The Velaryon fleet engages the Triarchy",
+      ["battle of the gullet"],
+    ),
   ),
-  scene(
-    "S03E01",
-    "dragons",
-    "dragon",
-    "The Gullet",
-    ["jace"],
-    "Jace and Vermax fall in the Gullet",
+  highlight(
+    scene(
+      "S03E01",
+      "dragons",
+      "dragon",
+      "The Gullet",
+      ["jace"],
+      "Jace and Vermax fall in the Gullet",
+    ),
   ),
   scene(
     "S03E02",
@@ -73,22 +77,26 @@ export const season3 = [
     ["baela", "addam", "alyn", "corlys"],
     "The search party recovers Corlys",
   ),
-  scene(
-    "S03E02",
-    "rivers",
-    "military",
-    "Harrenhal",
-    ["aemond"],
-    "Aemond retakes Harrenhal on Vhagar",
+  highlight(
+    scene(
+      "S03E02",
+      "rivers",
+      "military",
+      "Harrenhal",
+      ["aemond"],
+      "Aemond retakes Harrenhal on Vhagar",
+    ),
   ),
-  scene(
-    "S03E02",
-    "capital",
-    "military",
-    "King's Landing",
-    ["rhaenyra", "daemon"],
-    "Rhaenyra takes the capital",
-    ["fall of King's Landing"],
+  highlight(
+    scene(
+      "S03E02",
+      "capital",
+      "military",
+      "King's Landing",
+      ["rhaenyra", "daemon"],
+      "Rhaenyra takes the capital",
+      ["fall of King's Landing"],
+    ),
   ),
   scene(
     "S03E02",
@@ -96,7 +104,7 @@ export const season3 = [
     "political",
     "King's Landing",
     ["otto", "daemon", "rhaenyra"],
-    "Otto faces the new court",
+    "Otto is executed after the capture of the capital",
   ),
   scene(
     "S03E03",
@@ -122,13 +130,15 @@ export const season3 = [
     ["corlys", "alyn", "addam", "rhaenyra"],
     "Corlys raises the status of his sons",
   ),
-  scene(
-    "S03E03",
-    "seeds",
-    "political",
-    "King's Landing",
-    ["daemon", "rhaenyra", "hugh", "ulf", "addam"],
-    "The new riders receive knighthoods",
+  highlight(
+    scene(
+      "S03E03",
+      "seeds",
+      "political",
+      "King's Landing",
+      ["daemon", "rhaenyra", "hugh", "ulf", "addam"],
+      "The new riders receive knighthoods",
+    ),
   ),
   scene(
     "S03E03",
@@ -138,22 +148,26 @@ export const season3 = [
     ["daemon", "rhaenyra"],
     "The crown distributes supplies to the city",
   ),
-  scene(
-    "S03E03",
-    "reach",
-    "political",
-    "King's Landing",
-    ["daemon", "rhaenyra"],
-    "The hostage is exposed as a decoy",
+  highlight(
+    scene(
+      "S03E03",
+      "reach",
+      "political",
+      "King's Landing",
+      ["daemon", "rhaenyra"],
+      "The hostage is exposed as a decoy",
+    ),
   ),
-  scene(
-    "S03E04",
-    "reach",
-    "military",
-    "Tumbleton",
-    ["ormund", "daeron"],
-    "Ormund occupies the Footly seat",
-    ["Hightower army", "occupation of Tumbleton"],
+  highlight(
+    scene(
+      "S03E04",
+      "reach",
+      "military",
+      "Tumbleton",
+      ["ormund", "daeron"],
+      "Ormund occupies the Footly seat",
+      ["Hightower army", "occupation of Tumbleton"],
+    ),
   ),
   scene(
     "S03E04",
@@ -187,13 +201,25 @@ export const season3 = [
     ["hugh"],
     "Hugh watches the town from Vermithor",
   ),
-  scene(
-    "S03E04",
-    "reach",
-    "political",
-    "Tumbleton",
-    ["ormund", "daeron"],
-    "Ormund advances Daeron's claim",
+  highlight(
+    scene(
+      "S03E04",
+      "reach",
+      "political",
+      "Tumbleton",
+      ["ormund", "daeron"],
+      "Ormund advances Daeron's claim",
+    ),
+  ),
+  highlight(
+    scene(
+      "S03E05",
+      "rivers",
+      "other",
+      "Harrenhal",
+      ["aemond"],
+      "Aemond defends Alys from bounty hunters",
+    ),
   ),
   scene(
     "S03E05",
@@ -203,13 +229,15 @@ export const season3 = [
     ["rhaenyra"],
     "Graffiti challenges Rhaenyra's rule",
   ),
-  scene(
-    "S03E05",
-    "capital",
-    "family",
-    "King's Landing",
-    ["alicent", "helaena"],
-    "Alicent plans an escape with Helaena",
+  highlight(
+    scene(
+      "S03E05",
+      "capital",
+      "family",
+      "King's Landing",
+      ["alicent", "helaena"],
+      "Alicent plans an escape with Helaena",
+    ),
   ),
   scene(
     "S03E05",
@@ -243,14 +271,16 @@ export const season3 = [
     ["daemon"],
     "Daemon promises the City Watch higher pay",
   ),
-  scene(
-    "S03E06",
-    "war",
-    "military",
-    "The Riverlands",
-    ["criston", "oscar"],
-    "The river host ambushes Cole's column",
-    ["Butcher's Ball"],
+  highlight(
+    scene(
+      "S03E06",
+      "war",
+      "military",
+      "The Riverlands",
+      ["criston", "oscar"],
+      "Cole dies in the ambush of his column",
+      ["Butcher's Ball"],
+    ),
   ),
   scene(
     "S03E06",
@@ -260,13 +290,15 @@ export const season3 = [
     ["alicent", "helaena"],
     "Guards discover the attempted escape",
   ),
-  scene(
-    "S03E06",
-    "reach",
-    "military",
-    "King's Landing",
-    ["rhaenyra", "daemon"],
-    "The council debates using dragonfire at Tumbleton",
+  highlight(
+    scene(
+      "S03E06",
+      "reach",
+      "military",
+      "King's Landing",
+      ["rhaenyra", "daemon"],
+      "The council debates using dragonfire at Tumbleton",
+    ),
   ),
   scene(
     "S03E06",
@@ -316,13 +348,15 @@ export const season3 = [
     ["aemond"],
     "Aemond trains while recovering",
   ),
-  scene(
-    "S03E07",
-    "dragons",
-    "dragon",
-    "Unknown",
-    ["daemon", "addam", "rhaenyra", "rhaena"],
-    "Caraxes and Seasmoke intervene against Sheepstealer",
+  highlight(
+    scene(
+      "S03E07",
+      "dragons",
+      "dragon",
+      "Unknown",
+      ["daemon", "addam", "rhaenyra", "rhaena"],
+      "Caraxes and Seasmoke intervene against Sheepstealer",
+    ),
   ),
   scene(
     "S03E07",
@@ -339,6 +373,18 @@ export const season3 = [
     "King's Landing",
     ["rhaenyra", "mysaria"],
     "Rhaenyra discusses Daemon's deception with Mysaria",
+  ),
+  highlight(
+    scene(
+      "S03E07",
+      "reach",
+      "political",
+      "Tumbleton",
+      ["ormund", "ulf"],
+      "Ormund courts Ulf outside Tumbleton",
+      [],
+      ["seeds"],
+    ),
   ),
   scene(
     "S03E08",
@@ -358,12 +404,32 @@ export const season3 = [
   ),
   scene(
     "S03E08",
+    "rivers",
+    "dragon",
+    "Harrenhal",
+    ["aemond", "aegon"],
+    "Aegon reaches Harrenhal on Sunfyre",
+  ),
+  highlight(
+    scene(
+      "S03E08",
+      "reach",
+      "military",
+      "Tumbleton",
+      ["ormund", "gwayne", "daeron", "daemon"],
+      "The armies clash at Tumbleton",
+      ["first battle of Tumbleton"],
+      ["seeds"],
+    ),
+  ),
+  scene(
+    "S03E08",
     "reach",
     "military",
     "Tumbleton",
-    ["ormund", "gwayne", "daeron", "daemon"],
-    "The armies clash at Tumbleton",
-    ["first battle of Tumbleton"],
+    ["ormund", "ulf"],
+    "Silverwing strikes the battlements during Ormund's last stand",
+    [],
     ["seeds"],
   ),
   scene(
@@ -389,5 +455,15 @@ export const season3 = [
     "King's Landing",
     ["rhaenyra"],
     "Rhaenyra addresses the crowd at the Great Sept",
+  ),
+  highlight(
+    familyChange(
+      "S03E08",
+      "capital",
+      "family",
+      "King's Landing",
+      ["helaena"],
+      "Helaena dies at the Red Keep",
+    ),
   ),
 ];

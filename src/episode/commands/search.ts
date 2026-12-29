@@ -46,7 +46,19 @@ export default defineCommand(
       ignoreLocation: true,
       includeScore: true,
     }).search(q);
-    const rows = hits.map((hit) => hit.item.row);
+    // Prefer literal terms. For short words a one-letter substitution often
+    // returns unrelated results (e.g. "oath" matching "Otto" or "death").
+    const literal = items.filter((item) =>
+      item.keys.some((k) => (" " + k + " ").includes(" " + q + " ")),
+    );
+    const rows = literal.length
+      ? literal
+          .map((item) => item.row)
+          .sort((a, b) => a.episode.localeCompare(b.episode))
+      : q.length < 5
+        ? []
+        : hits.map((hit) => hit.item.row);
+
     const result = listResult(
       rows,
       { limit: o.limit ?? 5 },

@@ -225,3 +225,17 @@ test("changes retain both sides of a handover, exclude proposals and distinguish
     ),
   );
 });
+test("short summaries retain key events, and short keyword matches exclude unrelated fuzzy hits", () => {
+  for (const { episode } of metadata)
+    assert.equal(
+      scenes.filter((s) => s.episode === episode && s.highlight).length,
+      2,
+      episode,
+    );
+  assert.ok(
+    query("recap", "S01").data.some((r) => r.event.includes("named heir")),
+  );
+  const matches = query("search", "oath").data;
+  assert.equal(matches[0].episode, "S01E01");
+  assert.ok(matches.every((r) => /fealty|allegiance|oath/i.test(r.event)));
+});

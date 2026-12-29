@@ -14,15 +14,19 @@ export default defineCommand(
     const rows = scenes.filter(
       (r) => r.episode >= start && r.episode <= end && matches(r),
     );
-    // Keep both the opening context and the closing turn in short summaries.
+    // Prefer the curated turns, then fill short summaries in broadcast order.
     const selected = detailed
       ? rows
       : [...new Set(rows.map((r) => r.episode))].flatMap((ep) => {
           const group = rows.filter((r) => r.episode === ep);
           const max = start === end ? 5 : 2;
-          return group.length <= max
-            ? group
-            : [...group.slice(0, max - 1), group.at(-1)!];
+          const selected = new Set(
+            [
+              ...group.filter((r) => r.highlight),
+              ...group.filter((r) => !r.highlight),
+            ].slice(0, max),
+          );
+          return group.filter((r) => selected.has(r));
         });
     return {
       ...listResult(selected, o, (r) => describe(db, r, detailed), evidence),
