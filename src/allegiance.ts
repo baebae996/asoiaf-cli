@@ -1,0 +1,211 @@
+import type { Flags } from "./cli.js";
+import { find, matches } from "./catalog.js";
+import { type Event, snapshot, cutoff, first } from "./timeline.js";
+type Member = {
+  name: string;
+  aliases: string[];
+  type: string;
+  region: string;
+  events: Event[];
+  until?: string;
+};
+const members: Member[] = [];
+function add(
+  side: string,
+  episode: string,
+  region: string,
+  names: string,
+  page: string,
+  evidence: string,
+  type = "character",
+) {
+  for (const name of names.split("|"))
+    members.push({
+      name,
+      aliases: type === "house" ? [name.slice(6)] : [],
+      type,
+      region,
+      events: [{ side, episode, evidence, page }],
+    });
+}
+add(
+  "black",
+  "S01E10",
+  "Crownlands",
+  "Rhaenyra Targaryen|Daemon Targaryen|Jacaerys Velaryon|Lucerys Velaryon|Rhaenys Targaryen|Corlys Velaryon|Baela Targaryen",
+  "The Black Queen",
+  "Part of Rhaenyra's party at Dragonstone.",
+);
+add(
+  "black",
+  "S01E10",
+  "Crownlands",
+  "House Velaryon",
+  "The Black Queen",
+  "Corlys commits his fleet.",
+  "house",
+);
+add(
+  "black",
+  "S02E03",
+  "Riverlands",
+  "House Blackwood",
+  "Battle at the Burning Mill",
+  "The Blackwoods fight for Rhaenyra.",
+  "house",
+);
+add(
+  "green",
+  "S02E03",
+  "Riverlands",
+  "House Bracken",
+  "Battle at the Burning Mill",
+  "The Brackens support Aegon.",
+  "house",
+);
+add(
+  "black",
+  "S02E07",
+  "Riverlands",
+  "House Tully",
+  "The Red Sowing",
+  "Oscar Tully pledges the Riverlands to Rhaenyra.",
+  "house",
+);
+add(
+  "black",
+  "S02E07",
+  "Riverlands",
+  "Oscar Tully",
+  "The Red Sowing",
+  "Oscar confirms the oath to Rhaenyra.",
+);
+add(
+  "black",
+  "S02E07",
+  "Crownlands",
+  "Ulf White|Hugh Hammer|Addam of Hull",
+  "The Red Sowing",
+  "Joins Rhaenyra's dragonriders.",
+);
+add(
+  "green",
+  "S01E09",
+  "Crownlands",
+  "Aegon II Targaryen|Aemond Targaryen|Alicent Hightower|Otto Hightower|Criston Cole",
+  "The Green Council",
+  "Aegon's party at the coronation.",
+);
+add(
+  "green",
+  "S01E09",
+  "Crownlands",
+  "Green Council",
+  "The Green Council",
+  "Organizes Aegon's accession.",
+  "organization",
+);
+add(
+  "green",
+  "S01E10",
+  "Stormlands",
+  "House Baratheon",
+  "The Black Queen",
+  "Borros accepts Aemond's marriage pact.",
+  "house",
+);
+add(
+  "green",
+  "S02E08",
+  "Reach",
+  "House Hightower",
+  "The Queen Who Ever Was",
+  "The Hightower host marches for Aegon.",
+  "house",
+);
+add(
+  "green",
+  "S03E03",
+  "Reach",
+  "Ormund Hightower",
+  "Fall of Tumbleton",
+  "Commands the Hightower host.",
+);
+add(
+  "triarchy",
+  "S01E02",
+  "Stepstones",
+  "Craghas Drahar",
+  "The Rogue Prince",
+  "Leads the Triarchy's campaign in the Stepstones.",
+);
+add(
+  "triarchy",
+  "S02E08",
+  "Free Cities",
+  "Sharako Lohar",
+  "The Queen Who Ever Was",
+  "Commands the Triarchy fleet.",
+);
+add(
+  "triarchy",
+  "S01E01",
+  "Free Cities",
+  "Lys|Myr|Tyrosh",
+  "Triarchy",
+  "Constituent Free City.",
+  "organization",
+);
+export function member(name: string) {
+  return find(members, name);
+}
+member("Ulf White").events.push(
+  {
+    episode: "S03E07",
+    side: "green",
+    page: "Ulf White",
+    evidence: "Ormund's agents persuade Ulf to switch sides.",
+  },
+  {
+    episode: "S03E08",
+    side: "unknown",
+    page: "Battle of Tumbleton",
+    evidence: "Ulf attacks both forces. No subsequent allegiance established.",
+  },
+);
+for (const [name, end] of Object.entries({
+  "Lucerys Velaryon": "S01E10",
+  "Rhaenys Targaryen": "S02E04",
+  "Jacaerys Velaryon": "S03E02",
+  "Craghas Drahar": "S01E03",
+  "Criston Cole": "S03E06",
+  "Ormund Hightower": "S03E08",
+}))
+  member(name).until = end;
+export function roster(side: string, o: Flags) {
+  const end = cutoff(o);
+  return members.flatMap((m) => {
+    const e = snapshot(m.events, o);
+    if (
+      !e ||
+      e.side !== side ||
+      (!first(o) && m.until && end >= m.until) ||
+      !matches(m.region, o.region?.replace(/^the /i, "")) ||
+      (o.type && o.type !== "all" && m.type !== o.type)
+    )
+      return [];
+    return [
+      {
+        name: m.name,
+        type: m.type,
+        region: m.region,
+        episode: e.episode,
+        page: e.page,
+      },
+    ];
+  });
+}
+export function affiliation(name: string, o: Flags, fallback?: string) {
+  const m = members.find((x) => x.name === name);
+  return m ? snapshot(m.events, o)?.side : fallback;
+}
