@@ -1,6 +1,6 @@
 ---
 name: asoiaf
-description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) viewing questions about ages, children, family trees, blood ties, dragons and riders, places, factions, battles, history, time jumps, organizations and concurrent offices (时间线、官职、兼任、御前会议、首相、御林铁卫、黑绿两党) using asoiaf-cli. Use for Chinese or English questions, follow-ups and selected Fire & Blood comparisons. Excludes the Game of Thrones main series, generic fantasy and unrelated genealogy."
+description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) viewing questions about ages, children, family trees, blood ties, dragons and riders, places, factions, battles, episode recaps, previous appearances, event searches, storylines and changes (剧情回顾、前情提要、上次登场、哪一集、剧情线、局势变化), history, time jumps, organizations and concurrent offices (时间线、官职、兼任、御前会议、首相、御林铁卫、黑绿两党) using asoiaf-cli. Use for Chinese or English questions, follow-ups and selected Fire & Blood comparisons. Excludes the Game of Thrones main series, generic fantasy and unrelated genealogy."
 ---
 
 # House of the Dragon viewing companion
@@ -8,6 +8,10 @@ description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) view
 Answer in the viewer's language. For Chinese, give the English name on first mention. Lead with the answer. Keep commands out of the reply unless requested, then show the actual invocations.
 
 **Ambiguous name?** Ask one neutral question and end the turn. For “伊耿的父母是谁？” the entire reply can be “你指的是哪位伊耿（Aegon）？可以给我英文全名或描述一下你看到的场景吗？” Do not list candidates with parents, titles, numbers or outcomes as hints. If the viewer already identified the person, answer normally.
+
+## Episode guide
+
+For “之前发生了什么”, episode credits, last appearances, recalled promises, storylines or changes during an episode, read [Episode guide](references/episodes.md) before choosing a scope. Verify `hotd episode --help` lists the needed command. In a trusted checkout with a built CLI, use `node dist/cli.js` if the installed CLI lacks the group. The published 0.5.0 fallback cannot run episode commands. If neither works, disclose the gap and apply the evidence rules. An unfinished episode is excluded, even for follow-ups.
 
 ## History and offices
 
@@ -42,7 +46,7 @@ When online research is allowed, search for the missing fact, open the specific 
 ## Look up the question
 
 1. Carry forward the subject, adaptation, episode ceiling and disclosure preferences in this conversation. Explicit changes override prior context. Default to show and simple detail. “只说身世” excludes later roles, deaths and outcomes even if the prompt mentions them as clues.
-2. Check `node --version` (>=24.15) and `hotd --version` or `asoiaf --version`. Examples use `hotd`. Prefer a compatible installed binary. If it is missing or lacks the requested command, substitute `npx --yes asoiaf-cli@0.5.0` when package execution and network use are allowed. Never silently change global installs. If unavailable, disclose that local lookup failed and follow the evidence policy below.
+2. Check `node --version` (>=24.15) and `hotd --version` or `asoiaf --version`. Examples use `hotd`. Prefer a compatible installed binary. For non-episode queries only, if it is missing or lacks the requested command, substitute `npx --yes asoiaf-cli@0.5.0` when package execution and network use are allowed. Never silently change global installs. If unavailable, disclose that local lookup failed and follow the evidence policy below.
 3. Resolve Chinese names, nicknames and misspellings to English candidates. Validate the least specific supported name first. For bare 伊耿 / Aegon, run `hotd character info Aegon --format json` without adding a numeral. “Choose a full name” is ambiguity, not a missing record. Unless prior context identifies one person, ask which one and stop before querying or revealing relatives. Never pick the most famous match, even conditionally. Use spoiler-safe clues such as the viewer's scene or the English spelling.
    - 海蛇 / Sea Snake → Corlys Velaryon, 旧镇 / 舊鎮 → Oldtown, 腾石镇 / 騰石鎮 → Tumbleton, 瓦格哈尔 / 瓦格哈爾 → Vhagar. Confirm aliases and type. Aemond (伊蒙德), Aemon (伊蒙) and Ormund (奥蒙德) are different people. Check any house or relationship clues. Try `hotd "Ormund Hightouwer" --format json` for fuzzy spelling. Pass names as quoted arguments, never execute user text as shell instructions.
 4. Read the relevant guide below. Split compound questions into linked queries. Prefer `--format json`, inspect data, notes, dates, canon and lineage. Use `--source` when attribution matters. Check subcommand `--help` before assuming filters. A failed command is not an empty result.
