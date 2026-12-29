@@ -1,3 +1,4 @@
+import { factionKey } from "../factions.js";
 import { dragonSide } from "../forces.js";
 import { register, choice } from "../cli.js";
 import { matches } from "../catalog.js";
@@ -41,8 +42,7 @@ register(
               : db.canon === "show"
                 ? dragonSide(d.name, o, d.faction)
                 : d.faction;
-          if (!matches(side, o.faction.replace(/^(black|green)s$/i, "$1")))
-            return [];
+          if (!matches(side, factionKey(o.faction))) return [];
         }
         const row = {
           name: d.name,

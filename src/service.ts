@@ -1,4 +1,5 @@
-import { normalize } from "./catalog.js";
+import { factionKey } from "./factions.js";
+import { normalize, NoMatch, UnavailableInCanon } from "./catalog.js";
 import type { Flags } from "./cli.js";
 import { windowFor, overlaps, seasons } from "./core/episode.js";
 import { timed } from "./timeline.js";
@@ -13,6 +14,8 @@ import {
   qlc,
   commander,
   institution,
+  offices,
+  sharedOffices,
 } from "./institutions.js";
 type Status = "appointed" | "acting" | "nominated" | "vacant" | "unknown";
 type Side = "Greens" | "Blacks" | "Unknown";
@@ -205,8 +208,8 @@ export function period(c: Command) {
 }
 export function sideOf(value?: string): Side | undefined {
   if (!value) return;
-  if (/^greens?$/i.test(value)) return "Greens";
-  if (/^blacks?$/i.test(value)) return "Blacks";
+  if (factionKey(value) === "green") return "Greens";
+  if (factionKey(value) === "black") return "Blacks";
   throw Error("Expected greens or blacks");
 }
 export function records(o: Flags) {
@@ -294,5 +297,34 @@ export function membershipRecords(name: string, o: Flags) {
     throw Error("Conflicting council and faction");
   return records({ ...o, faction: implied ?? o.faction }).filter((r) =>
     groupsFor(r).includes(org.name),
+  );
+}
+
+export function officeRecords(name: string, o: Flags) {
+  const roles = offices(name);
+  if (roles.some((role) => institution(role).coverage === "introduction"))
+    throw Error("Introduction only. Use institution info.");
+  return { roles, rows: records(o).filter((r) => roles.includes(r.role)) };
+}
+
+// Undefined means a personal title. An empty set is a recognized office
+// or organization with no evidence in this window.
+export function titleRecords(name: string, o: Flags, personal: boolean) {
+  const filters = { ...o, history: !o.at };
+  if (!sharedOffices(name)) {
+    if (personal) return;
+    let e;
+    try {
+      e = institution(name);
+    } catch (error) {
+      if (error instanceof NoMatch || error instanceof UnavailableInCanon)
+        return;
+      throw error;
+    }
+    if (e.kind === "membership") return membershipRecords(council, filters);
+    if (e.kind === "organization") return membershipRecords(name, filters);
+  }
+  return officeRecords(name, filters).rows.filter(
+    (r) => r.status === "appointed" || r.status === "acting",
   );
 }

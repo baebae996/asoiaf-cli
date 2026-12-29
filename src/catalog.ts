@@ -33,6 +33,7 @@ export const normalize = (s: string) =>
 export function matches(a: string | undefined, b: string | undefined) {
   return !b || normalize(a ?? "") === normalize(b);
 }
+export class NoMatch extends Error {}
 export class UnavailableInCanon extends Error {}
 // Resolve known names before fuzzy matching. A missing person in one
 // adaptation must never turn into a similarly spelled relative.
@@ -82,11 +83,10 @@ export function find<T extends { name: string; aliases?: string[] }>(
       .filter((r) => r.score! <= (fuzzy[0].score ?? 0) + 0.04)
       .map((r) => r.item);
   }
-  if (hits.length !== 1)
+  if (!hits.length) throw new NoMatch("No match for " + input);
+  if (hits.length > 1)
     throw Error(
-      hits.length
-        ? "Choose a full name: " + hits.map((e) => e.item.name).join(", ")
-        : "No match for " + input,
+      "Choose a full name: " + hits.map((e) => e.item.name).join(", "),
     );
   return hits[0].item;
 }

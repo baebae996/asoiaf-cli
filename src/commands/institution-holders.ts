@@ -1,14 +1,11 @@
 import { register } from "../cli.js";
-import { offices, institution } from "../institutions.js";
-import { period, records, detail, scopeNote } from "../service.js";
+import { institution } from "../institutions.js";
+import { period, officeRecords, detail, scopeNote } from "../service.js";
 register(
   "institution holders <office>",
   "Look up documented holders, including acting appointments",
   (_, [name], o) => {
-    const roles = offices(name);
-    if (roles.some((r) => institution(r).coverage === "introduction"))
-      throw Error("Introduction only. Use institution info.");
-    const rows = records(o).filter((r) => roles.includes(r.role));
+    const { roles, rows } = officeRecords(name, o);
     return {
       data: rows.length
         ? rows.map((r) => ({

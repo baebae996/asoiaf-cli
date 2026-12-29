@@ -1,6 +1,6 @@
-import { records, membershipRecords } from "../service.js";
-import { directory, sharedOffices, council } from "../institutions.js";
-import { honors, profileTitles } from "../honors.js";
+import { titleRecords } from "../service.js";
+import { factionKey } from "../factions.js";
+import { honors, profileTitles, isPersonalTitle } from "../honors.js";
 import { episodeEnd, episodeKey } from "../core/episode.js";
 import { timed } from "../timeline.js";
 import { affiliation } from "../allegiance.js";
@@ -15,27 +15,13 @@ register(
     if (o.at && o.episode && episodeEnd(o.episode) > episodeEnd(o.at))
       throw Error("--episode exceeds --at");
     const query = normalize(o.title ?? "");
-    const role = directory.find((e) =>
-      [e.name, ...e.aliases].some((n) => normalize(n) === query),
-    );
-    const roles =
-      sharedOffices(query) ??
-      (role?.kind === "office" ? [role.name] : undefined);
-    const org =
-      role?.kind === "membership"
-        ? council
-        : role?.kind === "organization"
-          ? query
-          : undefined;
-    const officeFilter = db.canon === "show" && !!(roles || org);
-    const filters = { ...o, history: !o.at };
-    const terms = !officeFilter
-      ? []
-      : org
-        ? membershipRecords(org, filters)
-        : records(filters).filter(
-            (r) => r.status !== "nominated" && roles?.includes(r.role),
-          );
+    const resolved =
+      db.canon === "show" && o.title
+        ? titleRecords(o.title, o, isPersonalTitle(db.people, query))
+        : undefined;
+    const officeFilter = resolved !== undefined;
+    const terms = resolved ?? [];
+    const side = factionKey(o.faction);
     const selected = new Set(terms.map((r) => r.person));
     const family = o.house ? house(o.house).name : null;
     const list = db.people.filter(
@@ -45,7 +31,7 @@ register(
         (officeFilter ||
           matches(
             db.canon === "show" ? affiliation(p.name, o, p.faction) : p.faction,
-            o.faction,
+            side,
           )) &&
         matches(
           db.membershipRegion(p).replace(/^The /, ""),

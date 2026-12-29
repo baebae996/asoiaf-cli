@@ -1,5 +1,5 @@
 import { register } from "../cli.js";
-import { find } from "../catalog.js";
+import { find, NoMatch } from "../catalog.js";
 import { history, eventRow, eventPages } from "../history.js";
 import { timed } from "../timeline.js";
 register(
@@ -11,11 +11,7 @@ register(
     try {
       e = find(rows, name);
     } catch (error) {
-      if (
-        o.at &&
-        error instanceof Error &&
-        error.message.startsWith("No match")
-      )
+      if (o.at && error instanceof NoMatch)
         return { data: { event: "Unknown" } };
       throw error;
     }

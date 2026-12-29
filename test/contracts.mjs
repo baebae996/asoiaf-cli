@@ -46,3 +46,18 @@ test("credit filters validate covered episodes independently of --at", () => {
     json("c", "list", "--episode", "S01E10"),
   );
 });
+test("court aliases and office lookup produce consistent cast results", () => {
+  const queen = (side) =>
+    json("c", "list", "--title", "Queen", "--at", "S02E03", "--faction", side)
+      .data;
+  assert.equal(queen("black")[0].name, "Rhaenyra Targaryen");
+  for (const alias of ["blacks", "The Blacks"])
+    assert.deepEqual(queen(alias), queen("black"));
+  const at = ["--at", "S02E06", "--faction", "The Greens"];
+  const official = json("i", "holders", "Master of Law", ...at).data[0].holder;
+  assert.equal(official, "Jasper Wylde");
+  assert.equal(
+    json("c", "list", "--title", "Master of Law", ...at).data[0].name,
+    official,
+  );
+});

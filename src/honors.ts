@@ -1,3 +1,4 @@
+import { normalize } from "./catalog.js";
 import type { Person } from "./data.js";
 import type { Flags } from "./cli.js";
 import { directory } from "./institutions.js";
@@ -50,4 +51,15 @@ export function profileTitles(p: Person) {
       ...labels,
     ]),
   ];
+}
+
+export function isPersonalTitle(people: Person[], query: string) {
+  return (
+    dated.some(([, name]) => normalize(name) === query) ||
+    people.some((p) =>
+      p.titles?.some(
+        (t) => normalize(t) === query && !directory.some((e) => e.name === t),
+      ),
+    )
+  );
 }

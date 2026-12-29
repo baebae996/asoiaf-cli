@@ -1,3 +1,4 @@
+import { factionKey } from "../factions.js";
 import { affiliation } from "../allegiance.js";
 import { register } from "../cli.js";
 import { houses, matches } from "../catalog.js";
@@ -13,7 +14,7 @@ register(
             db.canon === "show"
               ? affiliation("House " + h.name, o, h.faction)
               : h.faction,
-            o.faction,
+            factionKey(o.faction),
           ),
       )
       .map((h) => ({
