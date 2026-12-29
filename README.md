@@ -18,7 +18,13 @@ asoiaf --version
 hotd dragon compare Vhagar Caraxes
 ```
 
-For example, run `hotd dragon riders Sheepstealer --canon both` to compare the recorded riders in each adaptation.
+**Which dragons are alive at the end of season 3, and who rides them?** Run this show query for a [size-grouped list with riders](#dragon-status-and-riders). The results contain spoilers through the selected episode.
+
+```sh
+hotd dragon list --status alive --at S03E08 --sort size --riders
+```
+
+Run `hotd dragon riders Sheepstealer --canon both` to compare the recorded riders in each adaptation.
 
 ```text
 show
@@ -71,22 +77,22 @@ Use `--source` for references, `--limit` to cap results and `-o <file>` to save 
 
 ## Dragon status and riders
 
-```sh
-hotd dragon list --status alive --at S03E08 --sort size --riders
-hotd d list --wild --at S02E08
-hotd d list --condition injured --at S03E07
-hotd d info Sunfyre --at S02E08 --source
-hotd d riders Dreamfyre --current
-hotd d riders Vhagar --history --at S01E06
-hotd d compare Syrax Vermithor Vhagar --sort size --at S03
-```
+Choose a season or episode with `--at S03` or `--at S03E08`. Status queries default to the latest indexed episode. The `lastRecord` column shows when the dragon's life status was last documented. A dragon may have last appeared several episodes earlier.
 
-Use `--at` for the end of a show episode or season. Status queries without a cutoff use the latest indexed episode. Ordinary `riders` returns the last recorded bond. Use `--current` or `--at` for the current one and `--history` for earlier bonds. Without a date or state filter, `list --rider` searches all recorded bonds. A dated list searches only current ones. Add `--riders` to display them.
+| Question                                    | Example                                                      |
+| ------------------------------------------- | ------------------------------------------------------------ |
+| Which dragons were wild?                    | `hotd d list --wild --at S02E08`                             |
+| Which dragons were injured?                 | `hotd d list --condition injured --at S03E07`                |
+| Who is the current rider?                   | `hotd d riders Dreamfyre --current`                          |
+| Who had ridden this dragon by that episode? | `hotd d riders Vhagar --history --at S01E06`                 |
+| How do these dragons compare in size?       | `hotd d compare Syrax Vermithor Vhagar --sort size --at S03` |
 
-- `--status alive|dead|unknown` uses the last documented life status. Check `lastRecord` for the most recent supporting episode. Unknown life status is excluded from living results.
-- `--condition injured|missing|unknown` describes the dragon. An unknown condition does not establish health. The relation column distinguishes a missing rider, a bonded young dragon, an unclaimed dragon and a wild dragon.
-- `--wild` includes inferred names, marked in the notes. `--sort size` groups comparable dragons, then places unknown sizes last. Ties are alphabetical. Use `--sort name` for name order.
-- Episode queries, current bonds and size ordering use the show catalog. Book and combined queries still support undated rider histories.
+- **Survival** — `--status` accepts `alive`, `dead` or `unknown`. The living list excludes unconfirmed cases. Wild dragons with inferred names are flagged in the notes.
+- **Riders** — `riders` alone shows the last recorded bond. Add `--current` or `--at` to check whether it still holds. On a list, `--riders` displays the bond and `--rider <name>` filters by it. Undated searches without a state filter also match former riders.
+- **Condition** — `--condition` accepts `injured`, `missing` or `unknown` for the dragon. A missing rider is marked separately under `relation`.
+- **Size** — `--sort size` groups dragons by available evidence. Names within a group are alphabetical, with unknown sizes last. Only the two largest living dragons have an explicit ranking.
+
+Dated queries, current bonds and size sorting use the show catalog. Undated rider histories also support `--canon book` and `--canon both`.
 
 ## Coverage and credits
 
