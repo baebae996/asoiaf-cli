@@ -1,0 +1,25 @@
+# People, houses and dragons
+
+Append `--format json` for records. Use full English names after disambiguation.
+
+## Kinship
+
+- Start with `hotd character family "Ormund Hightower"` for relatives, or `hotd character info Ormund` for identity. For a house, use `hotd house members Hightower`, `hotd house liege Hightower` or `hotd house lands Hightower`. Membership, fealty and service are not evidence of descent.
+- For a blood question use `hotd relation "Ormund Hightower" "Daeron Targaryen" --type blood`. Read directed edges from the first subject. A sibling edge is horizontal. Do not render the whole path as successive generations. If “cousin once removed” is ambiguous, identify the intervening parent and explain which generation is older. Do not add an explicit lineage that overrides blood mode.
+- For disputed parentage compare `hotd character family Rhaenyra --lineage both`. Default trees are legal. Label legal and biological links separately, and do not present speculation as established. For ancestors or descendants use the corresponding character subcommand.
+- For “谁是谁的孩子” use `hotd character tree Alicent --direction down --depth 2 --format tree`. For large trees export `hotd house tree Hightower --format svg -o hightower.svg` to a fresh file. Check links, generation direction and any omitted relatives. A house tree can omit children in another house. Cross-check personal families before adding branches. Honor episode limits even when that precludes a full export.
+
+## Dragons
+
+| Intent | Example |
+| --- | --- |
+| Mount associated with a person | `hotd character dragon Daemon` |
+| Current rider | `hotd dragon riders Dreamfyre --current` |
+| All previous bonds through an episode | `hotd dragon riders Vhagar --history --at S01E06` |
+| Adaptation differences | `hotd dragon riders Sheepstealer --canon both` |
+| Size comparison | `hotd dragon compare Syrax Vermithor Vhagar --sort size --at S03` |
+| Wild or injured | `hotd dragon list --wild --at S02E08` or `hotd dragon list --condition injured --at S03E07` |
+
+An undated riders lookup returns the last recorded bond. Check current status separately. In lists `--riders` adds a column, while `--rider NAME` filters and may include past bonds without a date or state filter. A bond alone does not prove the person has ridden. Preserve “rider missing” separately from the dragon's condition. An unclaimed dragon has no current rider.
+
+Dated, current and size-sorted queries use the show only. For book comparisons use undated records. For a ranked living list, follow [the two status queries](query-examples.md).
