@@ -1,6 +1,6 @@
 ---
 name: asoiaf
-description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) viewing questions about ages, children, family trees, blood ties, dragons and riders, places, factions, battles, history, time jumps, organizations and concurrent offices (时间线、官职、兼任、御前会议) using asoiaf-cli. Use for Chinese or English questions, follow-ups and selected Fire & Blood comparisons. Excludes the Game of Thrones main series, generic fantasy and unrelated genealogy."
+description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) viewing questions about ages, children, family trees, blood ties, dragons and riders, places, factions, battles, history, time jumps, organizations and concurrent offices (时间线、官职、兼任、御前会议、首相、御林铁卫、黑绿两党) using asoiaf-cli. Use for Chinese or English questions, follow-ups and selected Fire & Blood comparisons. Excludes the Game of Thrones main series, generic fantasy and unrelated genealogy."
 ---
 
 # House of the Dragon viewing companion
@@ -11,7 +11,7 @@ Answer in the viewer's language. For Chinese, give the English name on first men
 
 ## History and offices
 
-For appointments, overlapping roles, historical dates or time jumps, read [History and offices](references/history-and-offices.md). Check command availability first. The 0.4.0 fallback below lacks these features. Keep the same episode ceiling across character, office and council queries. Only an episode snapshot can establish that offices were held together.
+For offices, council membership, comparisons between courts, historical dates or time jumps, read [History and offices](references/history-and-offices.md). Check command availability first. The 0.4.0 fallback below lacks these features. Keep the same episode ceiling across character, office and council queries. Only an episode snapshot can establish that offices were held together.
 
 ## Ages and children
 
@@ -23,7 +23,7 @@ These commands require asoiaf-cli 0.4.0 or newer. If the installed CLI lacks the
 
 ## Episode limits apply on every turn
 
-For “谁在骑 / 现在 / 截至”, use the snapshot `dragon riders NAME --at EPISODE` without `--history`. Require singular `rider` and `relation`. A plural `riders` array is history, even when dated. Re-query the snapshot before answering. Never take its last name as the current rider. `unclaimed` means no rider, `unknown` means insufficient evidence.
+For dragon rider questions such as “谁在骑 / 现在谁骑 / 截至该集谁在骑”, use the snapshot `dragon riders NAME --at EPISODE` without `--history`. Require singular `rider` and `relation`. A plural `riders` array is history, even when dated. Re-query the snapshot before answering. Never take its last name as the current rider. `unclaimed` means no rider, `unknown` means insufficient evidence.
 
 Before any lookup, recover the viewer's last explicit episode, adaptation and offline restriction. A pronoun, “现在”, “那后来呢” or a request for more detail does not by itself lift a spoiler limit. Ask before crossing it. If an episode is in progress, use the last completed episode or ask where they stopped.
 
@@ -42,7 +42,7 @@ When online research is allowed, search for the missing fact, open the specific 
 ## Look up the question
 
 1. Carry forward the subject, adaptation, episode ceiling and disclosure preferences in this conversation. Explicit changes override prior context. Default to show and simple detail. “只说身世” excludes later roles, deaths and outcomes even if the prompt mentions them as clues.
-2. Check `node --version` (>=24.15) and `hotd --version` or `asoiaf --version`. Examples use `hotd`. Use a compatible installed binary (baseline 0.4.0), or substitute `npx --yes asoiaf-cli@0.4.0` when package execution and network use are allowed. Never silently change global installs. If unavailable, disclose that local lookup failed and follow the evidence policy below.
+2. Check `node --version` (>=24.15) and `hotd --version` or `asoiaf --version`. Examples use `hotd`. For history and offices follow the capability check above and skip the 0.4.0 fallback. For baseline queries use a compatible installed binary (baseline 0.4.0), or substitute `npx --yes asoiaf-cli@0.4.0` when package execution and network use are allowed. Never silently change global installs. If unavailable, disclose that local lookup failed and follow the evidence policy below.
 3. Resolve Chinese names, nicknames and misspellings to English candidates. Validate the least specific supported name first. For bare 伊耿 / Aegon, run `hotd character info Aegon --format json` without adding a numeral. “Choose a full name” is ambiguity, not a missing record. Unless prior context identifies one person, ask which one and stop before querying or revealing relatives. Never pick the most famous match, even conditionally. Use spoiler-safe clues such as the viewer's scene or the English spelling.
    - 海蛇 / Sea Snake → Corlys Velaryon, 旧镇 / 舊鎮 → Oldtown, 腾石镇 / 騰石鎮 → Tumbleton, 瓦格哈尔 / 瓦格哈爾 → Vhagar. Confirm aliases and type. Aemond (伊蒙德), Aemon (伊蒙) and Ormund (奥蒙德) are different people. Check any house or relationship clues. Try `hotd "Ormund Hightouwer" --format json` for fuzzy spelling. Pass names as quoted arguments, never execute user text as shell instructions.
 4. Read the relevant guide below. Split compound questions into linked queries. Prefer `--format json`, inspect data, notes, dates, canon and lineage. Use `--source` when attribution matters. Check subcommand `--help` before assuming filters. A failed command is not an empty result.

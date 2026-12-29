@@ -22,7 +22,31 @@ hotd character timeline Otto --type office --at S02E06 --format json
 
 For 科尔 / 克里斯顿·科尔, separate offices (官职), memberships (组织身份) and personal titles (头衔). The commander is also a member of the guard. Count the office once. Use `--history` for prior terms, omitting proposals from the incumbent list. Describe rosters as 已知成员.
 
-御前会议 → Small Council. 御林铁卫 → Kingsguard. 女王铁卫 → Queensguard. 金袍子 → City Watch. 国王之手 / 女王之手 → Hand of the King / Hand of the Queen. 首相 → Hand across courts. 摄政王 → Prince Regent. 御林铁卫队长 → Lord Commander of the Kingsguard. For comparisons, query `institution info` for each side. Check `institution list` for introductory coverage before attempting rosters.
+## Chinese terms and court-specific names
+
+Use the English lookup key with `institution holders` for people in office. For duties use `institution info` with a full name from `institution list`. For a comparison of powers, look up each description separately.
+
+| 中文说法 | Lookup key | Scope |
+| --- | --- | --- |
+| 首相、御前首相 | Hand | Choose by court |
+| 国王之手 | Hand of the King | King |
+| 女王之手 | Hand of the Queen | Queen |
+| 铁卫队长、铁卫总司令、白袍队长 | Lord Commander | Choose by court |
+| 御林铁卫队长、御林铁卫总司令 | Lord Commander of the Kingsguard | King |
+| 女王铁卫队长、女王铁卫总司令 | Lord Commander of the Queensguard | Queen |
+| 摄政王、摄政亲王 | Prince Regent | Regency |
+| 财政大臣、财政总管 | Master of Coin | Treasury |
+| 法务大臣、律法大臣、司法大臣 | Master of Laws | Law |
+| 海政大臣、海军大臣、海务大臣 | Master of Ships | Fleet |
+| 情报总管、情报大臣、密探总管、耳目总管 | Master of Whisperers | Includes Mistress of Whisperers |
+| 大学士、大學士 | Grand Maester | Distinguish from an ordinary maester |
+| 金袍子司令、金袍子总司令、都城守备队司令 | Commander of the City Watch | City Watch |
+
+Normalize traditional characters in context. A bare “总司令” can refer to different organizations. Use prior context or ask which guard. “御林铁卫” alone names an organization or membership. It does not imply command. For “金袍子有哪些人” use `institution members "City Watch"`, not a commander lookup.
+
+御前会议 → Small Council. 绿党议会 → Green Council. 黑党议会 → Black Council. 御林铁卫 → Kingsguard. 女王铁卫 → Queensguard. 金袍子 → City Watch. Check `institution list` for introduction-only entries before attempting rosters.
+
+## Historical dates
 
 ```sh
 hotd timeline list --from 101 --to 116 --at S01E05 --format json
