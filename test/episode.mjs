@@ -51,3 +51,32 @@ test("scene index uses covered episodes, credited characters and known locations
     assert.ok(evidence(row).every((u) => u.startsWith("https://")));
   }
 });
+test("recaps bound sources and participants, accept cross-season ranges and reject conflicting scopes", () => {
+  const span = query("recap", "--from", "s01e10", "--to", "S02E01", "--source");
+  assert.deepEqual(
+    [...new Set(span.data.map((e) => e.episode))],
+    ["S01E10", "S02E01"],
+  );
+  assert.equal(span.sources.length, 2);
+  assert.ok(
+    query("recap", "--at", "S01E01").data.every((e) => e.episode === "S01E01"),
+  );
+  const d = query(
+    "recap",
+    "S02",
+    "--character",
+    "Daemon",
+    "--detail",
+    "detailed",
+  );
+  assert.ok(
+    d.data.length >= 8 &&
+      d.data.every((e) => e.people.includes("Daemon Targaryen")),
+  );
+  assert.ok(query("recap", "S03", "--house", "Hightower").data.length);
+  assert.equal(query("recap", "S01E01", "--faction", "greens").data.length, 0);
+  fails("recap");
+  fails("recap", "S01", "--at", "S01");
+  fails("recap", "--from", "S01E03");
+  fails("recap", "S02", "--house", "Hightower", "--character", "Otto");
+});

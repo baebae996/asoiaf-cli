@@ -7,7 +7,7 @@ const run = (...args) =>
   execFileSync(process.execPath, [cli, ...args], { encoding: "utf8" });
 const json = (...args) => JSON.parse(run(...args, "--format", "json"));
 const groups = {
-  episode: ["ep", "info list"],
+  episode: ["ep", "info list recap"],
   character: [
     "c",
     "age aliases ancestors children descendants dragon family info list relation timeline titles tree",

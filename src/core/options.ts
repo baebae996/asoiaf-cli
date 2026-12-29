@@ -1,6 +1,8 @@
 import { Command, Option, InvalidArgumentError } from "commander";
 export interface Flags {
   character?: string;
+  location?: string;
+  match?: string;
   organization?: string;
   detail: "simple" | "detailed";
   continent?: string;
