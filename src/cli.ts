@@ -90,7 +90,7 @@ choice(app, "detail", ["simple", "detailed"], "simple");
 choice(
   app,
   "format",
-  ["text", "json", "table", "markdown", "tree", "svg", "mermaid"],
+  ["text", "json", "table", "markdown", "tree", "svg", "png", "mermaid"],
   "text",
 );
 app
@@ -115,7 +115,7 @@ export function register(
     .command(parent ? tail.join(" ") : path)
     .description(description);
   configure?.(cmd);
-  cmd.action((...params) => {
+  cmd.action(async (...params) => {
     const o = cmd.optsWithGlobals<
       Flags & {
         format: string;
@@ -189,6 +189,17 @@ export function register(
                     ),
                   ),
                 ];
+        if (r.map && ["png", "svg"].includes(o.format)) {
+          if (!o.output && o.format === "png")
+            throw Error("PNG requires -o <file>");
+          const { draw } = await import("./cartography.js");
+          const image = await draw(r.map, o.format);
+          if (o.output) writeFileSync(o.output, image);
+          else console.log(image.toString());
+          return;
+        }
+        if (o.format === "png") throw Error("PNG requires a map query");
+        delete r.map;
         delete r.pages;
         results.push(r);
       }

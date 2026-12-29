@@ -5,6 +5,7 @@ export interface Edge {
 }
 export interface Result {
   data: unknown;
+  map?: import("./cartography.js").MapView;
   pages?: string[];
   sources?: string[];
   canon?: string;
