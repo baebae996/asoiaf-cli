@@ -1,3 +1,4 @@
+import { affiliation } from "../allegiance.js";
 import { register } from "../cli.js";
 import { unknown } from "../catalog.js";
 register(
@@ -11,7 +12,9 @@ register(
       aliases: p.aliases,
       house: p.house ?? unknown,
       titles: p.titles ?? [],
-      faction: p.faction ?? unknown,
+      faction:
+        (db.canon === "show" ? affiliation(p.name, o, p.faction) : p.faction) ??
+        unknown,
       age: p.age ? p.age + " (season " + p.ageSeason + ")" : unknown,
       parents: db.parents(p).map((x) => x.name),
       spouses: db.spouses(p).map((x) => x.name),

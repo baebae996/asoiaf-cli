@@ -1,3 +1,4 @@
+import { dragonSide } from "../forces.js";
 import { register } from "../cli.js";
 import { matches } from "../catalog.js";
 register(
@@ -8,7 +9,10 @@ register(
     const data = db.dragons
       .filter(
         (d) =>
-          matches(d.faction, o.faction) &&
+          matches(
+            db.canon === "show" ? dragonSide(d.name, o, d.faction) : d.faction,
+            o.faction,
+          ) &&
           (!rider || d.riders.includes(rider.id)),
       )
       .map((d) => ({ name: d.name, trait: d.trait }));

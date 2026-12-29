@@ -1,3 +1,4 @@
+import { dragonSide } from "../forces.js";
 import { register } from "../cli.js";
 register(
   "dragon info <dragon>",
@@ -15,7 +16,10 @@ register(
         ...(detail
           ? {
               riders: db.names(d.riders),
-              faction: d.faction,
+              faction:
+                db.canon === "show"
+                  ? dragonSide(d.name, o, d.faction)
+                  : d.faction,
               productionModel: model
                 ? "Approx. 90 m long, 150 m wingspan (VFX model)"
                 : undefined,

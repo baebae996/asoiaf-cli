@@ -1,3 +1,4 @@
+import { affiliation } from "../allegiance.js";
 import { register, choice } from "../cli.js";
 import { house, matches, normalize } from "../catalog.js";
 register(
@@ -9,7 +10,10 @@ register(
       (p) =>
         (!family || p.house === family) &&
         matches(p.gender, o.gender) &&
-        matches(p.faction, o.faction) &&
+        matches(
+          db.canon === "show" ? affiliation(p.name, o, p.faction) : p.faction,
+          o.faction,
+        ) &&
         matches(
           db.membershipRegion(p).replace(/^The /, ""),
           o.region?.replace(/^the /i, ""),
