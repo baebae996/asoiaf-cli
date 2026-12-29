@@ -150,3 +150,37 @@ test("previous distinguishes visions, the prologue and narration, excludes the c
   fails("previous", "Daemon");
   fails("previous", "Daemon", "--at", "S02");
 });
+test("threads expand related scenes but never beyond an episode or season", () => {
+  const rows = query(
+    "storylines",
+    "S02",
+    "--location",
+    "Harrenhal",
+    "--detail",
+    "detailed",
+  ).data;
+  const h = rows.find((r) => r.storyline === "Daemon at Harrenhal");
+  assert.ok(h.episodes.includes("S02E03") && h.episodes.includes("S02E08"));
+  assert.ok(
+    rows.every((r) => r.events.every((e) => e.episode.startsWith("S02"))),
+  );
+  const one = query(
+    "storylines",
+    "S02E03",
+    "--character",
+    "Daemon",
+    "--source",
+  );
+  assert.ok(
+    one.data.length && one.data.every((r) => r.episodes.join() === "S02E03"),
+  );
+  assert.equal(one.sources.length, 1);
+  fails(
+    "storylines",
+    "S02",
+    "--location",
+    "Harrenhal",
+    "--character",
+    "Daemon",
+  );
+});
