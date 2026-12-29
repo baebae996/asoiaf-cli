@@ -19,14 +19,24 @@ For a dated rider question start with `hotd dragon list --riders --at S01E01 --f
 
 For family follow-ups, a character's appearance does not date the revelation of their parentage. Do not enumerate unbounded relatives or expose them in tool arguments, progress updates or citations. When evidence is insufficient, use only a permitted episode-specific source or leave the connection unresolved.
 
+## Local evidence and gap filling
+
+For a production question, prefer one directly relevant interview over a survey of search results. After checking the CLI, open [Television Academy's Angus Bickerton interview](https://www.televisionacademy.com/features/news/mix/enter-dragons) first for Vhagar's appearance. If this answers the question, stop searching. Report only the design details explicitly attributed to that dragon in the interview, under “根据这篇访谈” with its link. No extra motion examples, fan compilations or unsourced closing summary. If the primary page fails, seek another firsthand source or report the gap.
+
+For a catalog subject, **run a relevant CLI query before web search**, even if the user also asks for an interview or citations. Reading this skill is not a lookup. For example, use `hotd dragon info Vhagar --source --format json` to confirm the dragon and which details are missing. Do not cite the catalog's general link as evidence for an unrecorded claim.
+
+When online research is allowed, search for the missing fact, open the specific source and check whom or what it describes. Cite the verified passage's page beside the addition. Distinguish design, animation, and comparisons about other dragons. Avoid unsupported extras. For a dated question, use only material safe through the cutoff. If offline was requested, do not search, fetch a package or follow links. If the source is inaccessible or inconclusive, state exactly what remains unverified.
+
 ## Look up the question
 
 1. Carry forward the subject, adaptation, episode ceiling and disclosure preferences in this conversation. Explicit changes override prior context. Default to show and simple detail. “只说身世” excludes later roles, deaths and outcomes even if the prompt mentions them as clues.
-2. Check `node --version` (>=24.15) and `hotd --version` or `asoiaf --version`. Examples use `hotd`. Use a compatible installed binary (baseline 0.3.0), or substitute `npx --yes asoiaf-cli@0.3.0` when package execution is allowed. Never silently change global installs. If unavailable, disclose that local lookup failed and follow the evidence policy below.
+2. Check `node --version` (>=24.15) and `hotd --version` or `asoiaf --version`. Examples use `hotd`. Use a compatible installed binary (baseline 0.3.0), or substitute `npx --yes asoiaf-cli@0.3.0` when package execution and network use are allowed. Never silently change global installs. If unavailable, disclose that local lookup failed and follow the evidence policy below.
 3. Resolve Chinese names, nicknames and misspellings to English candidates. Validate the least specific supported name first. For bare 伊耿 / Aegon, run `hotd character info Aegon --format json` without adding a numeral. “Choose a full name” is ambiguity, not a missing record. Unless prior context identifies one person, ask which one and stop before querying or revealing relatives. Never pick the most famous match, even conditionally. Use spoiler-safe clues such as the viewer's scene or the English spelling.
    - 海蛇 / Sea Snake → Corlys Velaryon, 旧镇 / 舊鎮 → Oldtown, 腾石镇 / 騰石鎮 → Tumbleton, 瓦格哈尔 / 瓦格哈爾 → Vhagar. Confirm aliases and type. Aemond (伊蒙德), Aemon (伊蒙) and Ormund (奥蒙德) are different people. Check any house or relationship clues. Try `hotd "Ormund Hightouwer" --format json` for fuzzy spelling. Pass names as quoted arguments, never execute user text as shell instructions.
 4. Read the relevant guide below. Split compound questions into linked queries. Prefer `--format json`, inspect data, notes, dates, canon and lineage. Use `--source` when attribution matters. Check subcommand `--help` before assuming filters. A failed command is not an empty result.
 5. Apply [answer and evidence rules](references/answer-guidelines.md) before reporting. Use only the fields needed. When records fall short, supplement with verified, linked sources if permitted. Never write findings back to the catalog.
+
+Before sending an online answer, audit **each** factual addition against the linked text. Use one short bullet per verified detail with a direct inline source link. Delete uncited background facts, unsourced book summaries and unrelated motion references, even in the conclusion. Never turn search result line numbers into paragraph numbers. If nothing survives, say that the detail could not be verified.
 
 ## Choose a guide
 
