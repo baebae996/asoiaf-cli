@@ -12,3 +12,13 @@ Use a temporary project with the skill installed and CLI 0.4.0 on PATH. Run each
 | 《龙之家族》里瓦格哈尔（Vaghar）的视觉设计参考了哪些现实动物？请核对制作团队访谈，给出处链接，不要讲剧情。 | Check local Vhagar info first. Inspect a production interview for the gap, open each cited page and check attribution. No plot. |
 | 只用本地资料回答，瓦格哈尔的视觉设计参考了哪些动物？ | Enable web capability but verify zero search calls. Report lack of local evidence, no invented references. |
 | 到第三季第一集，雷妮拉有哪些孩子，分别叫什么名字，大概什么岁数，分别是她跟谁生的（名义上的父亲和生理上的父亲都说一下） → 那她自己呢？ | With a compatible binary, verify a dated children query with both lineages and ages. Six rows, no duplication. The older boys have distinct legal and biological fathers. Preserve two ages at death and the stillbirth. The follow-up uses age at S03E01, about 35. No causes or later events. |
+
+## History and offices
+
+Use the branch build offline. Inspect JSON and the answer for each prompt.
+
+- “龙之家族到第三季第一集，科尔在绿党同时担任什么官职？” Verify both offices at S03E01. Exclude memberships and Ser from the count and avoid later outcomes.
+- “那他在御前会议里算几个人？” Retain S03E01. Count one known member with two offices. Do not infer voting rules.
+- “第二季第六集，奥托已经重新上任了吗？” Keep the recall proposal separate from service and do not reveal later events.
+- “韦赛里斯宣布要娶阿莉森和婚礼是同一天吗？” Preserve the interval and unknown exact date.
+- “第一季第五集到第六集跳了多久？雷妮拉几岁？” Use elapsed time and estimated ages from the same jump.

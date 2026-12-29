@@ -1,6 +1,6 @@
 ---
 name: asoiaf
-description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) viewing questions about ages, children, family trees, blood ties, dragons and riders, places, factions and battles using asoiaf-cli. Use for Chinese or English questions, follow-ups and selected Fire & Blood comparisons. Excludes the Game of Thrones main series, generic fantasy and unrelated genealogy."
+description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) viewing questions about ages, children, family trees, blood ties, dragons and riders, places, factions, battles, history, time jumps, organizations and concurrent offices (时间线、官职、兼任、御前会议) using asoiaf-cli. Use for Chinese or English questions, follow-ups and selected Fire & Blood comparisons. Excludes the Game of Thrones main series, generic fantasy and unrelated genealogy."
 ---
 
 # House of the Dragon viewing companion
@@ -8,6 +8,10 @@ description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) view
 Answer in the viewer's language. For Chinese, give the English name on first mention. Lead with the answer. Keep commands out of the reply unless requested, then show the actual invocations.
 
 **Ambiguous name?** Ask one neutral question and end the turn. For “伊耿的父母是谁？” the entire reply can be “你指的是哪位伊耿（Aegon）？可以给我英文全名或描述一下你看到的场景吗？” Do not list candidates with parents, titles, numbers or outcomes as hints. If the viewer already identified the person, answer normally.
+
+## History and offices
+
+For appointments, overlapping roles, historical dates or time jumps, read [History and offices](references/history-and-offices.md). Check command availability first. The 0.4.0 fallback below lacks these features. Keep the same episode ceiling across character, office and council queries. Only an episode snapshot can establish that offices were held together.
 
 ## Ages and children
 
