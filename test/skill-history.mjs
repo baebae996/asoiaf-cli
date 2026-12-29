@@ -63,3 +63,54 @@ test("Chinese office terms resolve to their documented holders", () => {
     ["Daemon Targaryen", "Harwin Strong"],
   );
 });
+
+// Replay the literal commands the Skill recommends, without a shell.
+function replay(section) {
+  const body = guide.split("## " + section + "\n")[1]?.split("\n## ")[0];
+  const commands = body?.match(/```sh\n([\s\S]*?)\n```/)?.[1];
+  assert.ok(commands, section);
+  return commands.split("\n").map((line) => {
+    const [bin, ...args] = line
+      .match(/"[^"]*"|\S+/g)
+      .map((s) => s.replace(/^"|"$/g, ""));
+    assert.equal(bin, "hotd");
+    assert.deepEqual(args.splice(-2), ["--format", "json"]);
+    return { args, data: query(...args) };
+  });
+}
+test("那黑党呢 → 他还在议会吗 keeps the date, changes court and preserves missing evidence", () => {
+  const turns = replay("Follow-ups and rival courts");
+  for (const { args } of turns)
+    assert.equal(args[args.indexOf("--at") + 1], "S02E03");
+  const [guard, hand, otherGuard, otherHand, council] = turns.map(
+    (x) => x.data,
+  );
+  assert.equal(guard[0].holder, "Criston Cole");
+  assert.equal(hand[0].holder, guard[0].holder);
+  assert.equal(otherGuard[0].holder, "Steffon Darklyn");
+  assert.equal(otherGuard[0].office, "Lord Commander of the Queensguard");
+  assert.equal(otherHand[0].status, "unknown");
+  assert.ok(council.some((p) => p.name === otherGuard[0].holder));
+  assert.ok(!council.some((p) => p.name === guard[0].holder));
+});
+test("代理 and 兼任 require different evidence", () => {
+  const result = query(
+    "institution",
+    "holders",
+    terms.get("首相"),
+    "--at",
+    "S03E04",
+    "--faction",
+    "blacks",
+  );
+  assert.deepEqual(
+    result.map((r) => [r.holder, r.status]),
+    [
+      ["Corlys Velaryon", "appointed"],
+      ["Alyn of Hull", "acting"],
+    ],
+  );
+  const { offices } = query("character", "titles", "Orwyle", "--season", "3");
+  assert.equal(new Set(offices.map((r) => r.office)).size, 1);
+  assert.equal(offices[1].continuation, true);
+});

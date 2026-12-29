@@ -8,6 +8,24 @@ Use the TV continuity only. Check the top-level help for **both** timeline and i
 - For “同时兼任”, check one common episode. If the viewer specifies a season, find the relevant roles within the permitted range, then verify the overlap with a snapshot. Name the verified episode. A list of offices across a season or career cannot prove overlap.
 - Keep “首次有记录” distinct from “正式任命”. Use the returned appointment field only when confirmed. A proposed recall is not a new term. Label acting service 代理. Translate Unknown as 现有资料无法确认. Only Vacant means 明确空缺. A missing name does not establish departure.
 
+## Follow-ups and rival courts
+
+Carry forward the episode ceiling, offline preference, subject, office and side separately. “那黑党呢？” changes the court and keeps the same question and date. “他还在议会吗？” follows the last uniquely identified person. If several people fit, ask whom the viewer means before querying. “那时候呢？” needs a clear date. A change of date requires fresh queries, even if both episodes have the same AC year.
+
+For equivalent offices across courts, use the common key `Hand`, `Lord Commander` or `Master of Whisperers` and repeat the lookup for each requested faction. Preserve the returned formal title. Reusing a king-specific title with the black faction can return a misleading Unknown. For an explicitly named institution, keep the name and explain any mismatch. An unfiltered list can omit one side entirely. Never assume a shared incumbent or a vacancy.
+
+For example, “第二季第三集绿党的铁卫总司令和首相是谁？” → “那黑党呢？” → “他还在御前会议吗？” uses these queries in order.
+
+```sh
+hotd institution holders "Lord Commander" --faction greens --at S02E03 --format json
+hotd institution holders Hand --faction greens --at S02E03 --format json
+hotd institution holders "Lord Commander" --faction blacks --at S02E03 --format json
+hotd institution holders Hand --faction blacks --at S02E03 --format json
+hotd institution members "Black Council" --at S02E03 --format json
+```
+
+Answer each office independently. An ordinary council member is not necessarily Hand. Preserve `acting` even when the permanent holder is also listed. Count people by name, and count distinct offices for a person. A `continuation` across courts does not establish a second appointment. Use `factionSince` when the person's service predates that court.
+
 ## Lookup examples
 
 Use JSON and read notes. Substitute the subject, side and episode. Use `--source` when citations are needed and avoid links that expose later events.
