@@ -13,6 +13,8 @@ Answer in the viewer's language. For Chinese, give the English name on first men
 
 For “有哪些孩子 / 分别几岁 / 名义父亲和生父”, prefer one query: `hotd character children Rhaenyra --at S03E01 --lineage both --ages --format json`. Substitute the confirmed parent and cutoff. Omit --ages if ages were not requested. Use `hotd character age Rhaenyra --at S03E01 --format json` for a single age. Read [age and parentage rules](references/characters-and-houses.md) before answering. A list of children includes those no longer living. Preserve every ageStatus in the answer and never imply a count of survivors.
 
+**Build the age column from the pair (ageStatus, age), never from age alone.** Use the heading “年龄（已故者列去世时年龄）” and render each row before summarizing. For example, `{"age":16,"ageStatus":"at death"}` → **去世时约 16 岁**, not “约 16 岁”. Use “约 6 岁” for estimated, “死产（不适用）” for stillborn, “尚未出生” for not born, and “资料不足” for unknown. Before sending, count the rows marked `at death` and verify the same number of age cells say “去世时”. Only suppress these labels if the viewer explicitly excludes outcomes, in which case omit those ages too.
+
 These commands require asoiaf-cli 0.4.0 or newer. If the installed CLI lacks them, use the versioned npx fallback below when allowed. Otherwise explain the limitation. Use family records only for undated questions, never infer ages or dated parentage from an undated profile.
 
 ## Episode limits apply on every turn
