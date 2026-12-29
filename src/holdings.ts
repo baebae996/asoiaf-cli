@@ -59,11 +59,11 @@ export const holdings: Record<string, Event[]> = {
   ],
   Oldtown: [
     held(
-      "S02E08",
+      "S02E01",
       "green",
       "House Hightower",
-      "The Hightower host marches from its seat for Aegon.",
-      "The Queen Who Ever Was",
+      "Ormund musters the Hightower host in Oldtown for Aegon.",
+      "House Hightower/House of the Dragon",
     ),
   ],
   Tumbleton: [
@@ -77,16 +77,53 @@ export const holdings: Record<string, Event[]> = {
     held(
       "S03E08",
       "green",
-      "Surviving Green forces",
-      "The remaining garrison retains the town.",
+      "Surviving Green forces (nominal)",
+      "Only nominal control remains after the battle.",
       "Battle of Tumbleton",
+    ),
+  ],
+  "Rook's Rest": [
+    held(
+      "S02E03",
+      "black",
+      "House Staunton",
+      "Simon Staunton seeks leave from the Black Council to fortify his seat.",
+      "Simon Staunton",
+    ),
+    held(
+      "S02E04",
+      "green",
+      "Green garrison",
+      "Cole's forces capture the castle.",
+      "Battle at Rook's Rest",
+    ),
+    held(
+      "S03E04",
+      "Unknown",
+      "Janos",
+      "The neglected garrison is now a refugee camp under Janos. Its political allegiance is unclear.",
+      "Retaking of Rook's Rest",
+    ),
+    held(
+      "S03E07",
+      "green",
+      "Aegon II's forces",
+      "Aegon defeats the force sent to recover the castle.",
+      "Retaking of Rook's Rest",
     ),
   ],
   Duskendale: [
     held(
+      "S01E10",
+      "black",
+      "House Darklyn",
+      "Gunthor Darklyn declares for Rhaenyra from his seat at Duskendale.",
+      "House Darklyn",
+    ),
+    held(
       "S02E04",
       "green",
-      "Cole’s host",
+      "Green forces",
       "Cole's host takes the town.",
       "Sack of Duskendale",
     ),

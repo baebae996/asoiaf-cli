@@ -268,3 +268,29 @@ test("allegiance and rider windows start and end on the documented episode", () 
     ),
   );
 });
+
+test("occupation is independent of allegiance and traditional ownership", () => {
+  const control = (place, at) => json("m", "control", place, "--at", at).data;
+  const castle = "Rook's Rest";
+  assert.equal(control(castle, "S02E03").side, "black");
+  assert.equal(control(castle, "S02E04").side, "green");
+  assert.equal(control(castle, "S02E04").traditionalHouse, "Staunton");
+  assert.equal(
+    json("f", "allegiance", "Staunton", "--at", "S02E04").data.side,
+    "black",
+  );
+  assert.equal(control(castle, "S03E04").side, "Unknown");
+  assert.equal(control(castle, "S03E07").side, "green");
+  assert.equal(control("Oldtown", "S02E01").holder, "House Hightower");
+  assert.equal(control("Duskendale", "S02E03").side, "black");
+  assert.equal(control("Duskendale", "S02E04").side, "green");
+  assert.equal(
+    json("f", "allegiance", "Darklyn", "--at", "S02E04").data.side,
+    "green",
+  );
+  assert.ok(
+    json("f", "territories", "green", "--at", "S02E04").data.some(
+      (r) => r.name === castle,
+    ),
+  );
+});

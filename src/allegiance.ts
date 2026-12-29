@@ -184,6 +184,30 @@ add(
   "Tessarion",
   "The Green Council reports that Daeron and Tessarion have taken flight for their cause.",
 );
+add(
+  "black",
+  "S01E10",
+  "Crownlands",
+  "House Staunton",
+  "House Staunton",
+  "Simon Staunton declares for Rhaenyra.",
+  "house",
+);
+add(
+  "black",
+  "S01E10",
+  "Crownlands",
+  "House Darklyn",
+  "House Darklyn",
+  "Gunthor Darklyn declares for Rhaenyra.",
+  "house",
+);
+member("House Darklyn").events.push({
+  episode: "S02E04",
+  side: "green",
+  page: "Sack of Duskendale",
+  evidence: "The remaining house submits to Cole after the fall of Duskendale.",
+});
 member("House Bracken").events.push({
   episode: "S02E05",
   side: "black",
