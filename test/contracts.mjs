@@ -98,3 +98,13 @@ test("year and count filters scope sources to visible records", () => {
   assert.doesNotMatch(holders.sources.join(), /Corlys/);
   assert.equal(json("f", "list", "--source", "--limit", "1").sources.length, 1);
 });
+test("generation queries cite only the root and displayed relative", () => {
+  for (const cmd of ["ancestors", "descendants"]) {
+    const result = json("c", cmd, "Rhaenyra", "--limit", "1", "--source");
+    assert.equal(result.sources.length, 2);
+    assert.deepEqual(
+      result.sources,
+      json("c", cmd, "Rhaenyra", "--source").sources.slice(0, 2),
+    );
+  }
+});

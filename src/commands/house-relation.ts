@@ -1,6 +1,6 @@
 import { defineCommand } from "../core/command.js";
-
-import { relation, relationOptions } from "./relation.js";
+import { relation } from "../relationship.js";
+import { relationOptions } from "../relation-options.js";
 export default defineCommand(
   "house relation <a> <b>",
   "Trace relationships between two houses",

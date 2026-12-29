@@ -1,3 +1,5 @@
+import { traverseGenerations } from "../genealogy.js";
+import { listResult } from "../core/result.js";
 import { defineCommand } from "../core/command.js";
 import { choice, treeOptions } from "../core/options.js";
 export default defineCommand(
@@ -5,26 +7,22 @@ export default defineCommand(
   "Trace ancestors by generation and parental line",
   (db, [name], o) => {
     const p = db.person(name);
-    const seen = new Set([p]),
-      data = [];
-    let level = [p];
-    for (
-      let generation = 1;
-      generation <= o.depth && level.length;
-      generation++
-    ) {
-      level = [...new Set(level.flatMap(db.parents))].filter(
-        (v) =>
-          !seen.has(v) &&
-          (o.line === "both" ||
-            v.gender === (o.line === "maternal" ? "female" : "male")),
-      );
-      for (const v of level) {
-        seen.add(v);
-        data.push({ generation, name: v.name });
-      }
-    }
-    return { data, pages: [...seen].map((v) => v.page) };
+    const rows = traverseGenerations(p, o.depth, (v) =>
+      db
+        .parents(v)
+        .filter(
+          (parent) =>
+            o.line === "both" ||
+            parent.gender === (o.line === "maternal" ? "female" : "male"),
+        ),
+    );
+    return listResult(
+      rows,
+      o,
+      ({ generation, person }) => ({ generation, name: person.name }),
+      ({ person }) => [person.page],
+      [p.page],
+    );
   },
   (c) => {
     treeOptions(c);
