@@ -1,0 +1,30 @@
+# Worked queries
+
+Use the binary selected in SKILL.md and adapt dates to the viewer. These are lookup patterns, not facts to reuse without querying.
+
+## “Ormund Hightouwer 是谁？戴伦当过他的侍从。只说身世。”
+
+```sh
+hotd "Ormund Hightouwer" --format json
+hotd character family "Ormund Hightower" --format json
+hotd relation "Ormund Hightower" "Daeron Targaryen" --type blood --format json
+```
+
+Use the spelling and service clue for identification. Explain ancestry via the two branches and state the relationship from the viewer's perspective. Do not infer which cousin is older from the English term. Omit plot events. If asked where the family rules, join `hotd house lands Hightower` with `hotd map Oldtown`. Deduplicate places with multiple types. A port's strategic value alone cannot explain a character's decision.
+
+## “第三季结束时活着的龙有哪些？列出现任骑手，按体型排，附命令。”
+
+```sh
+hotd dragon list --status alive --at S03E08 --sort size --riders --format json
+hotd dragon list --status unknown --at S03E08 --format json
+```
+
+Count the first list only. Keep all living rows, even when size or rider is unknown. Separate explicit ranks from size groups. Within-group order is alphabetical. Show unranked dragons last. Preserve relation labels including bonded, unclaimed and missing rider. Summarize the second list separately with its naming caveat. Explain lastRecord vs observation at the finale. Include the exact executed commands because the viewer requested them.
+
+## “海蛇是谁？” → “他的孩子都骑什么龙？”
+
+Resolve the Sea Snake with `hotd character info "Corlys Velaryon"`. For the follow-up query `hotd character family "Corlys Velaryon" --format json`, select only children and call `hotd character dragon "Laena Velaryon"` and the corresponding query for each other child. Keep any viewer cutoff. Undated family and mount records can reveal later developments. Verify dated claims with dragon histories and omit unverifiable later links.
+
+## “腾石镇在哪里，归谁管？” → “那到第三季末呢？”
+
+Start with `hotd map Tumbleton --format json`. Give the traditional house and location. For the dated follow-up use `hotd map control Tumbleton --at S03 --format json`. Report the dated holder with qualifiers, without rewriting the traditional house. Do not add battle outcomes to a location-only answer.

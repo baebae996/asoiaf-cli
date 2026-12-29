@@ -40,6 +40,18 @@ riders  Nettles
 
 This is an unofficial fan project. Coverage is partial and queries may reveal plot details.
 
+## Viewing assistant skill
+
+Use the [asoiaf skill](skills/asoiaf/SKILL.md) to ask in English or Chinese about family connections, dragons, places, factions and battles. From the root of a checkout containing the skill, install it for your project and choose your agent when prompted.
+
+```sh
+npx skills add . --skill asoiaf
+```
+
+In a new chat, try “$asoiaf 奥蒙德·海塔尔和戴伦是什么亲戚？只说身世。” or “Who held Harrenhal as of S02E03, and whose seat was it traditionally?”
+
+The skill uses the installed CLI or, when allowed, runs version 0.3.0 via npx. The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
+
 ## Run from source
 
 Use Node.js 24.15 or newer. Run these commands in the repository directory. The install builds the TypeScript CLI and its local SQLite database.
