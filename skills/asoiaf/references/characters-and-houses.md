@@ -4,6 +4,8 @@ Append `--format json` for records. Use full English names after disambiguation.
 
 ## Kinship
 
+For Chinese kinship, derive the term from directed edges, not a literal translation of “cousin”. Check the sex and generation of both connecting parents. Two brothers' children are 堂亲. Other first-cousin pairings are 表亲. If Ormund's father and Alicent's father are brothers, Ormund and Alicent are 堂亲 and Ormund is Daeron's 母亲的堂兄弟（堂舅）. Avoid 表亲 or a made-up compound term for this path. Don't assume relative ages. If edges lack enough detail, describe the steps in plain language instead.
+
 - Start with `hotd character family "Ormund Hightower"` for relatives, or `hotd character info Ormund` for identity. For a house, use `hotd house members Hightower`, `hotd house liege Hightower` or `hotd house lands Hightower`. Membership, fealty and service are not evidence of descent.
 - For a blood question use `hotd relation "Ormund Hightower" "Daeron Targaryen" --type blood`. Read directed edges from the first subject. A sibling edge is horizontal. Do not render the whole path as successive generations. If “cousin once removed” is ambiguous, identify the intervening parent and explain which generation is older. Do not add an explicit lineage that overrides blood mode.
 - For disputed parentage compare `hotd character family Rhaenyra --lineage both`. Default trees are legal. Label legal and biological links separately, and do not present speculation as established. For ancestors or descendants use the corresponding character subcommand.
