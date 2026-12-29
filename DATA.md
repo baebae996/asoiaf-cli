@@ -26,3 +26,7 @@ hotd character family Jace --type parents --lineage both --canon both
 hotd house tree Hightower --include-spouses
 hotd dragon riders Sheepstealer --canon both
 ```
+
+## Attribution
+
+The cast and episode records adapt the [Game of Thrones Wiki](https://gameofthrones.fandom.com/wiki/Game_of_Thrones_Wiki) contributors' credits and appearances into structured fields. The `page` field of each entry in `data/characters.json` identifies the source article. Use `--source` on a show profile to open its references and consult the page history for individual contributors. Adapted wiki material retains its source CC BY-SA terms, including any exceptions indicated on the original pages. See [Fandom reuse guidance](https://support.fandom.com/hc/en-us/articles/360035075654-I-want-to-reuse-text-or-images-from-a-Fandom-wiki). The MIT license applies to the software.

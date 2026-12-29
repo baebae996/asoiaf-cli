@@ -12,8 +12,10 @@
     "hotd": "dist/cli.js"
   },
   "files": [
-    "dist",
-    "data"
+    "dist/",
+    "!dist/build.js",
+    "data/characters.json",
+    "DATA.md"
   ],
   "scripts": {
     "build": "tsc && node dist/build.js",
@@ -28,5 +30,27 @@
     "@types/node": "^24.0.0",
     "typescript": "^5.9.3",
     "prettier": "^3.6.0"
+  },
+  "author": "baebae996",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baebae996/asoiaf-cli.git"
+  },
+  "homepage": "https://github.com/baebae996/asoiaf-cli#readme",
+  "bugs": {
+    "url": "https://github.com/baebae996/asoiaf-cli/issues"
+  },
+  "keywords": [
+    "asoiaf",
+    "house-of-the-dragon",
+    "hotd",
+    "game-of-thrones",
+    "family-tree",
+    "dragons",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

@@ -2,6 +2,38 @@
 
 An offline, English-language companion to *House of the Dragon* in the world of *A Song of Ice and Fire*. The `asoiaf` and `hotd` commands use the same data. A separate *Game of Thrones* dataset is outside the current scope.
 
+## Install
+
+Requires Node.js 24.15 or newer. Try it without a global install.
+
+```sh
+npx asoiaf-cli character info Daemon
+```
+
+Or install both commands globally. The local database is included.
+
+```sh
+npm install -g asoiaf-cli
+asoiaf --version
+hotd dragon compare Vhagar Caraxes
+```
+
+For example, run `hotd dragon riders Sheepstealer --canon both` to compare the recorded riders in each adaptation.
+
+```text
+show
+field   value
+dragon  Sheepstealer
+riders  Rhaena Targaryen
+
+book
+field   value
+dragon  Sheepstealer
+riders  Nettles
+```
+
+This is an unofficial fan project. Coverage is partial and queries may reveal plot details.
+
 ## Run from source
 
 Use Node.js 24.15 or newer. Run these commands in the repository directory. The install builds the TypeScript CLI and its local SQLite database.
