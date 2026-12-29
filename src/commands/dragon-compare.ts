@@ -1,19 +1,51 @@
-import { register } from "../cli.js";
+import { register, choice } from "../cli.js";
+import { timed } from "../timeline.js";
+import { dragonState, showEnd, wildNote, records } from "../dragon-state.js";
+import {
+  life,
+  pairing,
+  asOf,
+  sizeAt,
+  sizeNote,
+  orderDragons,
+} from "../dragon-view.js";
 register(
   "dragon compare <first> <others...>",
-  "Compare two or more dragons side by side",
+  "Compare dragons and their riders at a given episode",
   (db, args, o) => {
     const list = [...new Set(args.map(db.dragon))];
     if (list.length < 2) throw Error("Specify at least two different dragons");
-    return {
-      data: list.map((d) => ({
+    const at = o.at || o.sort === "size" ? showEnd(db, o.at) : undefined;
+    const pages: string[] = [];
+    const data = orderDragons(list, o.sort, at ?? "").map((d) => {
+      const s = at ? dragonState(db, d, at) : undefined;
+      pages.push(...(s?.pages ?? [d.name]));
+      return {
         name: d.name,
-        size: d.size,
+        size: at ? sizeAt(d, at) : d.size,
         trait: d.trait,
-        rider: db.names(d.riders).at(-1),
-        ...(o.detail === "detailed" ? { riders: db.names(d.riders) } : {}),
-      })),
-      pages: list.map((d) => d.name),
+        ...(s
+          ? { ...life(s), ...pairing(s) }
+          : { rider: db.names(d.riders).at(-1) ?? "None" }),
+        ...(o.detail === "detailed"
+          ? { riders: s?.history ?? db.names(d.riders) }
+          : {}),
+      };
+    });
+    return {
+      data,
+      pages,
+      notes: [
+        ...(at ? [asOf(at)] : []),
+        ...(o.sort === "size" ? [sizeNote] : []),
+        ...(db.canon === "show" && list.some((d) => records[d.name]?.inferred)
+          ? [wildNote]
+          : []),
+      ],
     };
+  },
+  (c) => {
+    timed(c);
+    choice(c, "sort", ["name", "size"]);
   },
 );
