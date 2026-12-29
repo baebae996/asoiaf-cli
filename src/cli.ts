@@ -98,6 +98,7 @@ app
   .option("--limit <count>", "Maximum results", positive)
   .option("-o, --output <file>", "Write the result to a file");
 const groups = [
+  app.command("faction").alias("f"),
   app.command("map").alias("m"),
   app.command("character").alias("c"),
   app.command("house").alias("h"),
