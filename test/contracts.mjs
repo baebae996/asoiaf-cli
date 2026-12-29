@@ -61,3 +61,12 @@ test("court aliases and office lookup produce consistent cast results", () => {
     official,
   );
 });
+test("a dated rider filter never uses a later bond", () => {
+  const princes = (at) =>
+    json("c", "list", "--title", "Prince", "--rider", ...at).data.map(
+      (p) => p.name,
+    );
+  assert.deepEqual(princes(["--at", "S01E03"]), ["Daemon Targaryen"]);
+  assert.ok(princes(["--at", "S01E06"]).includes("Aegon II Targaryen"));
+  assert.ok(princes([]).includes("Aegon II Targaryen"));
+});

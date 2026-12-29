@@ -1,3 +1,4 @@
+import { activeRidersAt } from "../dragon-state.js";
 import { titleRecords } from "../service.js";
 import { factionKey } from "../factions.js";
 import { honors, profileTitles, isPersonalTitle } from "../honors.js";
@@ -12,7 +13,9 @@ register(
   (db, _, o) => {
     if (o.at && (!o.title || db.canon !== "show"))
       throw Error("--at requires --title and --canon show");
-    if (o.at && o.episode && episodeEnd(o.episode) > episodeEnd(o.at))
+    const at = o.at ? episodeEnd(o.at) : undefined;
+    const riders = at && o.rider ? activeRidersAt(db, at) : undefined;
+    if (at && o.episode && o.episode > at)
       throw Error("--episode exceeds --at");
     const query = normalize(o.title ?? "");
     const resolved =
@@ -37,7 +40,7 @@ register(
           db.membershipRegion(p).replace(/^The /, ""),
           o.region?.replace(/^the /i, ""),
         ) &&
-        (!o.rider || db.mounts(p).length) &&
+        (!o.rider || (riders ? riders.has(p.id) : db.mounts(p).length)) &&
         (!o.title ||
           (officeFilter
             ? selected.has(p.name)
@@ -50,7 +53,7 @@ register(
                 o.at ? normalize(t) === query : normalize(t).includes(query),
               ))) &&
         (!o.episode || p.episodes?.includes(o.episode)) &&
-        (!o.appeared || p.episodes?.length),
+        (!o.appeared || p.episodes?.some((ep) => !at || ep <= at)),
     );
     list.sort(
       (a, b) =>
@@ -65,9 +68,7 @@ register(
         name: p.name,
         house: p.house,
         first:
-          !o.at || (p.episodes?.[0] ?? "") <= episodeEnd(o.at)
-            ? p.episodes?.[0]
-            : undefined,
+          !at || (p.episodes?.[0] ?? "") <= at ? p.episodes?.[0] : undefined,
         birthAC: p.birth,
       })),
       pages: [

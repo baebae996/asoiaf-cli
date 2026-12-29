@@ -164,3 +164,13 @@ export function dragonState(db: Catalog, d: Dragon, at: string) {
 }
 export const wildNote =
   "Cannibal and Grey Ghost are inferred names for wild dragons mentioned collectively. Their individual survival is unconfirmed.";
+
+// A bond qualifies even if no flight has been shown, just as in dragon list.
+export function activeRidersAt(db: Catalog, at: string) {
+  const riders = new Set<string>();
+  for (const dragon of db.dragons) {
+    const state = dragonState(db, dragon, at);
+    if (state.known && state.active) riders.add(state.active);
+  }
+  return riders;
+}
