@@ -116,20 +116,20 @@ add(
 );
 add(
   "green",
-  "S02E08",
+  "S02E01",
   "Reach",
   "House Hightower",
-  "The Queen Who Ever Was",
-  "The Hightower host marches for Aegon.",
+  "House Hightower/House of the Dragon",
+  "The Hightowers muster at Oldtown for Aegon.",
   "house",
 );
 add(
   "green",
-  "S03E03",
+  "S02E01",
   "Reach",
   "Ormund Hightower",
-  "Fall of Tumbleton",
-  "Commands the Hightower host.",
+  "Ormund Hightower",
+  "Otto reports that Ormund is mustering troops at Oldtown.",
 );
 add(
   "triarchy",
@@ -176,6 +176,14 @@ add(
   "Two branches claim the Iron Throne.",
   "house",
 );
+add(
+  "green",
+  "S02E07",
+  "Reach",
+  "Daeron Targaryen",
+  "Tessarion",
+  "The Green Council reports that Daeron and Tessarion have taken flight for their cause.",
+);
 member("House Bracken").events.push({
   episode: "S02E05",
   side: "black",
@@ -199,8 +207,10 @@ member("Ulf White").events.push(
 for (const [name, end] of Object.entries({
   "Lucerys Velaryon": "S01E10",
   "Rhaenys Targaryen": "S02E04",
-  "Jacaerys Velaryon": "S03E02",
-  "Sharako Lohar": "S03E02",
+  "Jacaerys Velaryon": "S03E01",
+  "Sharako Lohar": "S03E01",
+  "Otto Hightower": "S03E02",
+  "Green Council": "S03E02",
   "Craghas Drahar": "S01E03",
   "Criston Cole": "S03E06",
   "Ormund Hightower": "S03E08",

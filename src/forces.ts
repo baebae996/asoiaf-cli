@@ -10,16 +10,17 @@ export function territories(side: string, o: Flags) {
   });
 }
 const bonds: [string, string, string][] = [
-  ["Vhagar", "Aemond Targaryen", "S01E10"],
-  ["Sunfyre", "Aegon II Targaryen", "S02E04"],
+  ["Vhagar", "Aemond Targaryen", "S01E09"],
+  ["Sunfyre", "Aegon II Targaryen", "S01E09"],
   ["Caraxes", "Daemon Targaryen", "S01E10"],
   ["Syrax", "Rhaenyra Targaryen", "S01E10"],
   ["Meleys", "Rhaenys Targaryen", "S01E10"],
-  ["Moondancer", "Baela Targaryen", "S02E03"],
+  ["Moondancer", "Baela Targaryen", "S01E10"],
   ["Arrax", "Lucerys Velaryon", "S01E10"],
   ["Vermax", "Jacaerys Velaryon", "S01E10"],
   ["Seasmoke", "Addam of Hull", "S02E07"],
   ["Vermithor", "Hugh Hammer", "S02E07"],
+  ["Tessarion", "Daeron Targaryen", "S02E07"],
   ["Silverwing", "Ulf White", "S02E07"],
 ];
 export function mounts(side: string, o: Flags) {

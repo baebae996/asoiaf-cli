@@ -246,3 +246,25 @@ test("atlas positions match labeled landmarks and do not split a shared symbol",
     ),
   );
 });
+
+test("allegiance and rider windows start and end on the documented episode", () => {
+  const names = (side, at) =>
+    json("f", "members", side, "--at", at).data.map((r) => r.name);
+  const dragons = (side, at) =>
+    json("f", "dragons", side, "--at", at).data.map((r) => r.dragon);
+  assert.ok(names("green", "S02E01").includes("Ormund Hightower"));
+  assert.ok(names("green", "S02E01").includes("House Hightower"));
+  assert.deepEqual(dragons("green", "S01E09").sort(), ["Sunfyre", "Vhagar"]);
+  assert.ok(dragons("black", "S01E10").includes("Moondancer"));
+  assert.ok(!dragons("green", "S02E06").includes("Tessarion"));
+  assert.ok(dragons("green", "S02E07").includes("Tessarion"));
+  assert.ok(dragons("black", "S02E08").includes("Vermax"));
+  assert.ok(!dragons("black", "S03E01").includes("Vermax"));
+  assert.ok(!names("triarchy", "S03E01").includes("Sharako Lohar"));
+  assert.ok(names("green", "S03E01").includes("Otto Hightower"));
+  assert.ok(
+    !names("green", "S03E02").some((n) =>
+      ["Otto Hightower", "Green Council"].includes(n),
+    ),
+  );
+});
