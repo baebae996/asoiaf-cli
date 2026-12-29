@@ -108,6 +108,7 @@ app
   .option("-o, --output <file>", "Write the result to a file");
 const groups = [
   app.command("timeline").alias("t"),
+  app.command("institution").alias("i"),
   app.command("military").alias("mil"),
   app.command("faction").alias("f"),
   app.command("map").alias("m"),
@@ -158,9 +159,13 @@ export function register(
     const results: Result[] = [];
     let missing: UnavailableInCanon | undefined;
     let matched = false;
-    const showOnly = ["map", "faction", "military", "timeline"].includes(
-      prefix,
-    );
+    const showOnly = [
+      "map",
+      "faction",
+      "military",
+      "timeline",
+      "institution",
+    ].includes(prefix);
     if (showOnly && o.canon !== "show")
       throw Error("Only show records are available for " + prefix);
     const split =
