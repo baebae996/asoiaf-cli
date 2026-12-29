@@ -2,6 +2,13 @@
 
 Append `--format json` for records. Use full English names after disambiguation.
 
+## Ages and direct children
+
+- Keep the requested season or episode across follow-ups. For a season use its finale. Without a cutoff, age uses the latest indexed episode and children includes undated relatives. When the viewer explicitly asks about the start of an episode, use the previous completed episode if available.
+- For direct children use `hotd character children Rhaenyra --at S03E01 --lineage both --ages --format json`. Read the single data array in returned order. Use one row per child with name, approximate years, legalFather and biologicalFather. Include mother when relevant. Only give both lineages when requested or necessary. Never combine them into two copies of a child. A blank dated list means insufficient evidence by that point. Do not expand it from the unrestricted tree.
+- For a single person use `hotd character age Rhaenyra --at S03E01 --format json`. For a child's calculation add `--detail detailed` to children. The show calendar is approximate. Render estimated as 约 N 岁, at death as 去世时约 N 岁, stillborn as 死产（年龄不适用）, not born as 尚未出生, unknown as 资料不足. A newborn's zero is valid. Do not describe causes, locations or later events. If the user forbids outcomes, omit revealing statuses and explain any omitted age without implying survival.
+- Only undated children without --ages supports book comparisons. Preserve disputed fathers as unknown. Do not substitute book dates or actor ages.
+
 ## Kinship
 
 For Chinese kinship, derive the term from directed edges, not a literal translation of “cousin”. Check the sex and generation of both connecting parents. Two brothers' children are 堂亲. Other first-cousin pairings are 表亲. If Ormund's father and Alicent's father are brothers, Ormund and Alicent are 堂亲 and Ormund is Daeron's 母亲的堂兄弟（堂舅）. Avoid 表亲 or a made-up compound term for this path. Don't assume relative ages. If edges lack enough detail, describe the steps in plain language instead.

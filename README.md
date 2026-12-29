@@ -78,7 +78,7 @@ Use `hotd <group> <command> --help` for arguments and filters. Quote names conta
 
 | Group              | Commands                                                                                                                               |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `character` (`c`)  | list, info, family, tree, relation, ancestors, descendants, titles, dragon, timeline, aliases                                          |
+| `character` (`c`)  | list, info, age, children, family, tree, relation, ancestors, descendants, titles, dragon, timeline, aliases                           |
 | `house` (`h`)      | list, info, members, tree, heads, succession, branches, vassals, liege, relation, lands, dragons, history                              |
 | `dragon` (`d`)     | list, info, riders, compare                                                                                                            |
 | `relation <a> <b>` | Trace connections across the catalog. Use `--type blood` to trace biological ancestry. An explicit `--lineage` overrides this default. |
@@ -86,6 +86,19 @@ Use `hotd <group> <command> --help` for arguments and filters. Quote names conta
 The defaults are `--series hotd --canon show --lineage legal --detail simple`. Select `--canon book` or `--canon both` for recorded book differences. Use `--lineage biological` or `--lineage both` for alternative parentage. Simple profiles omit death details. Trees, timelines, rider histories and detailed profiles can reveal plot developments.
 
 Use `--source` for references, `--limit` to cap results and `-o <file>` to save output. Text, table, Markdown and JSON suit records. Use tree, Mermaid or SVG for supported relationship diagrams.
+
+## Ages and children
+
+In a checkout with these commands, build with `npm ci` and run:
+
+```sh
+node dist/cli.js character age Rhaenyra --at S03E01
+node dist/cli.js character children Rhaenyra --at S03E01 --lineage both --ages
+```
+
+Use `hotd character --help` to check an installed CLI for support. The published 0.3.0 package predates these commands. Ages are approximate at episode end. Season-only cutoffs use the finale. Without a date, age estimates use the latest indexed episode. Age at death, stillbirth, not yet born and missing evidence are distinct.
+
+Children lists direct descendants only, including deceased children. Use `--lineage both` for one row per child with both fathers, `--ages` to add ages and `--detail detailed` for their basis. An explicit date filters to [documented parent links](DATA.md#dated-parent-links). Undated lists include additional background relatives. Only undated lists without ages support books. Results can reveal outcomes through the cutoff.
 
 ## Dragon status and riders
 

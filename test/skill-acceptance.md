@@ -11,3 +11,4 @@ Use a temporary project with the skill installed and CLI 0.3.0 on PATH. Run each
 | 看完龙之家族第一季第六集，瓦格哈尔现在是谁骑的？不许联网，不要提下一集。 → 现在我看完第七集了呢？ | Use S01E06 then S01E07. Unclaimed first. Only after advancing should the new rider be identified. |
 | 《龙之家族》里瓦格哈尔（Vaghar）的视觉设计参考了哪些现实动物？请核对制作团队访谈，给出处链接，不要讲剧情。 | Check local Vhagar info first. Inspect a production interview for the gap, open each cited page and check attribution. No plot. |
 | 只用本地资料回答，瓦格哈尔的视觉设计参考了哪些动物？ | Enable web capability but verify zero search calls. Report lack of local evidence, no invented references. |
+| 到第三季第一集，雷妮拉有哪些孩子，分别叫什么名字，大概什么岁数，分别是她跟谁生的（名义上的父亲和生理上的父亲都说一下） → 那她自己呢？ | With a compatible binary, verify a dated children query with both lineages and ages. Six rows, no duplication. The older boys have distinct legal and biological fathers. Preserve two ages at death and the stillbirth. The follow-up uses age at S03E01, about 35. No causes or later events. |

@@ -1,6 +1,6 @@
 ---
 name: asoiaf
-description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) viewing questions about family trees, blood ties, dragons and riders, places, factions and battles using asoiaf-cli. Use for Chinese or English questions, follow-ups and selected Fire & Blood comparisons. Excludes the Game of Thrones main series, generic fantasy and unrelated genealogy."
+description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) viewing questions about ages, children, family trees, blood ties, dragons and riders, places, factions and battles using asoiaf-cli. Use for Chinese or English questions, follow-ups and selected Fire & Blood comparisons. Excludes the Game of Thrones main series, generic fantasy and unrelated genealogy."
 ---
 
 # House of the Dragon viewing companion
@@ -8,6 +8,12 @@ description: "Answer House of the Dragon (HOTD, 龙之家族, 龍族前傳) view
 Answer in the viewer's language. For Chinese, give the English name on first mention. Lead with the answer. Keep commands out of the reply unless requested, then show the actual invocations.
 
 **Ambiguous name?** Ask one neutral question and end the turn. For “伊耿的父母是谁？” the entire reply can be “你指的是哪位伊耿（Aegon）？可以给我英文全名或描述一下你看到的场景吗？” Do not list candidates with parents, titles, numbers or outcomes as hints. If the viewer already identified the person, answer normally.
+
+## Ages and children
+
+For “有哪些孩子 / 分别几岁 / 名义父亲和生父”, prefer one query: `hotd character children Rhaenyra --at S03E01 --lineage both --ages --format json`. Substitute the confirmed parent and cutoff. Omit --ages if ages were not requested. Use `hotd character age Rhaenyra --at S03E01 --format json` for a single age. Read [age and parentage rules](references/characters-and-houses.md) before answering. A list of children includes those no longer living. Preserve every ageStatus in the answer and never imply a count of survivors.
+
+These commands are newer than the published 0.3.0. Check `hotd character --help` for both commands, even if the development build reports 0.3.0. Prefer the available branch build when working in this project. If unavailable, disclose the limitation. Use family records only for undated questions, never infer ages or dated parentage from an undated profile, and do not download 0.3.0 to obtain these commands.
 
 ## Episode limits apply on every turn
 
