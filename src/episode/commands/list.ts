@@ -3,7 +3,7 @@ import { duringSeason, seasons } from "../../core/episode.js";
 import { choice } from "../../core/options.js";
 import { listResult } from "../../core/result.js";
 import { metadata } from "../metadata.js";
-import { credit, overview } from "../guide.js";
+import { article, credit, overview } from "../guide.js";
 export default defineCommand(
   "episode list",
   "Browse episode titles, dates and running times",
@@ -14,7 +14,7 @@ export default defineCommand(
         metadata.filter((e) => duringSeason(e.episode, o.season)),
         o,
         (e) => overview(e, detailed),
-        (e) => [e.url],
+        (e) => (detailed ? [e.url, article(e.episode)] : [e.url]),
       ),
       notes: [credit],
     };

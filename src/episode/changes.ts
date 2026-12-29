@@ -45,7 +45,7 @@ function offices() {
         after: "Unknown",
         people: [],
         sides: [side],
-        pages: [r.page],
+        pages: [article(episode), r.page],
         evidence:
           "Documented appointment or departure. Unknown does not imply vacancy.",
       };
@@ -74,6 +74,25 @@ function territories() {
   for (const [entity, events] of Object.entries(holdings)) {
     events.forEach((e, i) => {
       const previous = events[i - 1];
+      // These openings have explicit evidence of a takeover, independent of
+      // first observation. Do not infer a previous faction from a house seat.
+      const capture =
+        (entity === "Tumbleton" && e.episode === "S03E03") ||
+        (entity === "Harrenhal" && e.episode === "S02E03");
+      if (!previous && capture) {
+        rows.push({
+          episode: e.episode,
+          type: "territory",
+          entity,
+          before: "Unknown",
+          after: e.side,
+          people: e.holder ? [e.holder] : [],
+          sides: [e.side],
+          pages: [article(e.episode), e.page],
+          evidence: e.evidence,
+        });
+        return;
+      }
       if (
         !previous ||
         e.side === "Unknown" ||
@@ -96,7 +115,7 @@ function territories() {
           ...(battle?.forces.flatMap((f) => f.leaders) ?? []),
         ],
         sides: [previous.side, e.side],
-        pages: [previous.page, e.page],
+        pages: [article(e.episode), previous.page, e.page],
         evidence: e.evidence,
       });
     });
@@ -125,7 +144,7 @@ function dragons(db: Catalog) {
         evidence,
         people: rider ? [rider] : [],
         sides: [],
-        pages: [entity],
+        pages: [article(episode), entity],
       });
     }
     if (r.death)
@@ -199,7 +218,7 @@ export function changes(db: Catalog) {
       after: r.side,
       sides: [r.before, r.side],
       people: [r.name],
-      pages: [r.page],
+      pages: [article(r.episode), r.page],
       evidence: r.evidence,
     });
   for (const b of battles)
@@ -212,7 +231,7 @@ export function changes(db: Catalog) {
       evidence: "Result through " + b.episodes + ".",
       people: b.forces.flatMap((f) => f.leaders),
       sides: b.forces.map((f) => f.side),
-      pages: [b.page],
+      pages: [article(battleDisclosure(b.episodes)), b.page],
     });
   return rows.sort((a, b) => a.episode.localeCompare(b.episode));
 }

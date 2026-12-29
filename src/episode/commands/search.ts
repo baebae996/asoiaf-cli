@@ -1,3 +1,4 @@
+import { milestones } from "../../timeline/events.js";
 import Fuse from "fuse.js";
 import { defineCommand } from "../../core/command.js";
 import { normalize } from "../../core/search.js";
@@ -10,6 +11,28 @@ import { mentions } from "../mentions.js";
 import { scenes, describe, evidence } from "../indexed.js";
 import { partial, empty, matchesScene } from "../filter.js";
 
+// Only attach dates to explicitly linked milestones. A disclosure in an
+// episode does not make the episode's main-story year the event's year.
+const timelineNames: Record<string, string> = {
+  "Great Council selects Viserys": "Great Council at Harrenhal",
+  "Rhaenyra named heir": "Rhaenyra named heir",
+  "Viserys announces his intention to marry Alicent":
+    "Viserys announces his marriage plans",
+  "Rhaenyra marries Laenor": "Wedding of Rhaenyra and Laenor",
+  "Joffrey Velaryon is born": "Birth of Joffrey Velaryon",
+  "The Green Council plans Aegon's accession": "Green Council",
+  "Cole replaces Otto as Hand of the King": "Aegon changes his Hand",
+  "The council chooses Aemond as Prince Regent": "Regency of Aemond",
+};
+function occurrence(row: Scene) {
+  const milestone = milestones.find(
+    (m) => m.name === timelineNames[row.event] && m.episode === row.episode,
+  );
+  return {
+    yearAC: milestone?.year ?? "Unknown",
+    precision: milestone?.precision ?? "Unknown",
+  };
+}
 type Hit = Scene & { origin?: Scene };
 export default defineCommand(
   "episode search <keyword>",
@@ -66,6 +89,7 @@ export default defineCommand(
         ...describe(db, r, o.detail === "detailed"),
         match: r.origin ? "mention" : "event",
         eventEpisode: r.origin?.episode ?? r.episode,
+        ...(o.detail === "detailed" ? occurrence(r.origin ?? r) : {}),
         ...(r.origin ? { original: r.origin.event } : {}),
       }),
       (r) => [...evidence(r), ...(r.origin ? evidence(r.origin) : [])],

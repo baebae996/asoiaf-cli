@@ -239,3 +239,45 @@ test("short summaries retain key events, and short keyword matches exclude unrel
   assert.equal(matches[0].episode, "S01E01");
   assert.ok(matches.every((r) => /fealty|allegiance|oath/i.test(r.event)));
 });
+test("event dates do not default to episode years and a reported occupation can precede its town scenes", () => {
+  const council = query("search", "great council", "--detail", "detailed")
+    .data[0];
+  assert.equal(council.episode, "S01E01");
+  assert.equal(council.yearAC, 101);
+  const reported = query(
+    "search",
+    "occupation of Tumbleton",
+    "--at",
+    "S03E03",
+    "--detail",
+    "detailed",
+  );
+  assert.deepEqual(
+    reported.data.map((r) => [r.episode, r.yearAC, r.location]),
+    [["S03E03", "Unknown", "King's Landing"]],
+  );
+  const capture = query(
+    "changes",
+    "S03E03",
+    "--type",
+    "territory",
+    "--character",
+    "Ormund",
+    "--source",
+  );
+  assert.equal(capture.data[0].before, "Unknown");
+  assert.equal(capture.data[0].entity, "Tumbleton");
+  assert.ok(!JSON.stringify(capture).includes("episode-4"));
+  assert.equal(
+    query("changes", "S02E01", "--type", "territory").data.length,
+    0,
+  );
+});
+test("indexed scenes are unique and ordered by episode", () => {
+  const keys = scenes.map((s) => s.episode + " " + s.event);
+  assert.equal(new Set(keys).size, keys.length);
+  assert.deepEqual(
+    scenes.map((s) => s.episode),
+    scenes.map((s) => s.episode).sort(),
+  );
+});

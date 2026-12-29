@@ -158,6 +158,15 @@ export const season3 = [
       "The hostage is exposed as a decoy",
     ),
   ),
+  scene(
+    "S03E03",
+    "reach",
+    "military",
+    "King's Landing",
+    ["daemon", "rhaenyra"],
+    "Word reaches the court of Ormund taking Tumbleton",
+    ["occupation of Tumbleton", "Hightower army"],
+  ),
   highlight(
     scene(
       "S03E04",
@@ -165,7 +174,7 @@ export const season3 = [
       "military",
       "Tumbleton",
       ["ormund", "daeron"],
-      "Ormund occupies the Footly seat",
+      "Ormund directs the occupation from the Footly seat",
       ["Hightower army", "occupation of Tumbleton"],
     ),
   ),
