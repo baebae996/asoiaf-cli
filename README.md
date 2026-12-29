@@ -9,7 +9,7 @@ This is an unofficial fan project. Coverage is partial. Even simple queries can 
 | Who are Rhaenyra’s children? Who rides Vhagar?                     | [Characters and houses](#characters-and-houses) · `character`, `house`, `dragon`    |
 | Where is Harrenhal? Who controls it? Who fought at the Gullet?     | [Geography and factions](#geography-and-factions) · `map`, `faction`, `military`    |
 | How much time passed? Which offices did Criston Cole hold at once? | [History and worldbuilding](#history-and-worldbuilding) · `timeline`, `institution` |
-| Can I recap an episode or compare the show and books?              | [Viewing aids](#viewing-aids) · planned features and available alternatives         |
+| What did I miss? When was that oath sworn?                         | [Viewing aids](#viewing-aids) · `episode`                                           |
 | How do I trace a connection, cite sources or export results?       | [Shared features](#shared-features) · `relation` and common options                 |
 | Can I ask in Chinese or follow up in English?                      | [Viewing assistant skill](#viewing-assistant-skill)                                 |
 
@@ -29,7 +29,7 @@ asoiaf --version
 hotd dragon compare Vhagar Caraxes
 ```
 
-These examples use asoiaf-cli 0.5.0 or newer. If `hotd --help` lacks `timeline` or `institution`, update with `npm install -g asoiaf-cli@latest`. Use English names and quote names containing spaces. Short names and approximate spellings work too.
+The episode guide currently requires the [source build](#run-from-source). Other examples use asoiaf-cli 0.5.0 or newer. If `hotd --help` lacks `timeline` or `institution`, update with `npm install -g asoiaf-cli@latest`. Use English names and quote names containing spaces. Short names and approximate spellings work too.
 
 ## Characters and houses
 
@@ -174,12 +174,27 @@ First evidence can come after an appointment. Rosters are partial. Unknown indic
 
 ## Viewing aids
 
-Dedicated episode recaps (`episode`) and adaptation comparisons (`canon`) are planned. Neither command is available yet. For now, look up a character’s recorded events through an episode or compare selected rider records with `--canon both`.
+### Episode guide (`episode`, `ep`)
+
+Use this branch’s [source build](#run-from-source). Substitute `node dist/cli.js` for `hotd` if your installed version lacks `episode`. The guide covers the first three seasons of the show. Even a short recap can reveal outcomes through the requested episode.
 
 ```sh
-hotd character timeline Rhaenyra --at S01E06
-hotd dragon riders Sheepstealer --canon both
+hotd ep list --season 2
+hotd ep info S01E06 --source
+hotd ep recap S02 --character Daemon
+hotd ep recap --from S01E10 --to S02E01 --format markdown -o recap.md
+hotd ep previous "Viserys I" --at S02E07 --type all --limit 2
+hotd ep search "oath of fealty" --match mention --at S01E10 --source
+hotd ep storylines S02 --location Harrenhal --detail detailed
+hotd ep changes S02E04 --type territory
 ```
+
+- **Recap** accepts an episode, a season, an inclusive range or `--at` for everything through a cutoff. Choose one of `--character`, `--house` or `--faction`. Allegiances use the episode in question.
+- **Previous** excludes the episode in progress. It defaults to present-day scenes. Use `--type vision`, `flashback`, `voice` or `all` to include other appearances. Check notes for gaps in the record.
+- **Search** matches selected English event labels and aliases. `--match event` finds original records and `--match mention` finds later references. Without a cutoff, search covers the entire index.
+- **Storylines** groups connected scenes within the requested scope. **Changes** lists documented transitions during the interval. Unknown means the evidence is insufficient.
+
+The guide uses short original notes and [attributed metadata](DATA.md#episode-guide). Linked sources can contain later spoilers. Dedicated book comparisons remain outside this group.
 
 ## Shared features
 
@@ -219,6 +234,7 @@ Use `hotd --help` for groups, `hotd house --help` for subcommands and `hotd hous
 | `faction`     | `f`   | allegiance, compare, dragons, info, list, members, territories                                               |
 | `military`    | `mil` | info, list, map, participants                                                                                |
 | `timeline`    | `t`   | info, jumps, list                                                                                            |
+| `episode`     | `ep`  | changes, info, list, previous, recap, search, storylines                                                     |
 | `institution` | `i`   | holders, info, list, members                                                                                 |
 
 The standalone command `relation <a> <b>` connects entries across groups.
@@ -227,7 +243,7 @@ The standalone command `relation <a> <b>` connects entries across groups.
 
 ## Viewing assistant skill
 
-Use the [asoiaf skill](skills/asoiaf/SKILL.md) to ask in English or Chinese about family connections, dragons, places, factions, battles, history and offices. Run this in your project and choose your agent when prompted.
+Use the [asoiaf skill](skills/asoiaf/SKILL.md) to ask in English or Chinese about family connections, dragons, places, factions, battles, history, offices and episode recaps. Run this in your project and choose your agent when prompted.
 
 ```sh
 npx skills add baebae996/asoiaf-cli --skill asoiaf
@@ -235,7 +251,7 @@ npx skills add baebae996/asoiaf-cli --skill asoiaf
 
 In a new chat, try “$asoiaf 奥蒙德·海塔尔和戴伦是什么亲戚？只说身世。” or “Who held Harrenhal as of S02E03, and whose seat was it traditionally?”
 
-The skill uses a compatible installed CLI or, when allowed, runs version 0.5.0 via npx. The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
+For episode questions use this branch’s [skill](skills/asoiaf/SKILL.md) and CLI together. The published 0.5.0 fallback supports the other groups. The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
 
 ## Run from source
 
