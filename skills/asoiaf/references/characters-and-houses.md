@@ -16,8 +16,9 @@ For Chinese kinship, derive the term from directed edges, not a literal translat
 | Intent | Example |
 | --- | --- |
 | Mount associated with a person | `hotd character dragon Daemon` |
-| Current rider | `hotd dragon riders Dreamfyre --current` |
-| All previous bonds through an episode | `hotd dragon riders Vhagar --history --at S01E06` |
+| Rider at episode end, including “现在” with a cutoff | `hotd dragon riders Vhagar --at S01E06 --format json` |
+| Current rider without a viewing limit | `hotd dragon riders Dreamfyre --current` |
+| Explicit historical roster only | `hotd dragon riders Vhagar --history --at S01E06` |
 | Adaptation differences | `hotd dragon riders Sheepstealer --canon both` |
 | Size comparison | `hotd dragon compare Syrax Vermithor Vhagar --sort size --at S03` |
 | Wild or injured | `hotd dragon list --wild --at S02E08` or `hotd dragon list --condition injured --at S03E07` |

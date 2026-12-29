@@ -23,7 +23,9 @@ Count the first list only. Keep all living rows, even when size or rider is unkn
 
 ## “海蛇是谁？” → “他的孩子都骑什么龙？”
 
-Resolve the Sea Snake with `hotd character info "Corlys Velaryon"`. For the follow-up query `hotd character family "Corlys Velaryon" --format json`, select only children and call `hotd character dragon "Laena Velaryon"` and the corresponding query for each other child. Keep any viewer cutoff. Undated family and mount records can reveal later developments. Verify dated claims with dragon histories and omit unverifiable later links.
+Resolve the Sea Snake with `hotd character info "Corlys Velaryon"`. With an episode limit, start from the **dated dragon roster**, e.g. `hotd dragon list --at S01E01 --riders --format json`. Only report matches where both parentage and the bond are established by then. For S01E01 offline, the roster cannot confirm his children's mounts. Say so without naming future mounts or children. Keep the same limit on “他呢？” and “现在呢？” unless explicitly changed.
+
+Only for unrestricted historical associations use `hotd character family "Corlys Velaryon" --format json`, select children, and run `hotd character dragon "Laena Velaryon"` and the equivalent for each other child. Do not present these as current bonds.
 
 ## “腾石镇在哪里，归谁管？” → “那到第三季末呢？”
 
