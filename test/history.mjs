@@ -159,3 +159,16 @@ test("all terms resolve and no snapshot includes future evidence or proposals", 
       }
     }
 });
+test("off-screen wedding is an interval, never a fabricated date", () => {
+  const wedding = data("t", "info", "Alicent wedding");
+  assert.equal(wedding.year, "Unknown");
+  assert.equal(wedding.interval, "S01E02–S01E03");
+  assert.ok(
+    !data("t", "list", "--type", "family", "--at", "S01E02").some(
+      (e) => e.interval,
+    ),
+  );
+  assert.ok(
+    !data("t", "list", "--from", "115", "--to", "115").some((e) => e.interval),
+  );
+});

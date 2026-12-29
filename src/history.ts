@@ -24,6 +24,7 @@ export function history(db: Catalog, o: Flags) {
     const [start, last] = b.episodes.split("–");
     const episode = last ? start.slice(0, 4) + last : start;
     records.push({
+      interval: undefined,
       name: b.name,
       aliases: b.aliases,
       page: b.page,
@@ -36,17 +37,33 @@ export function history(db: Catalog, o: Flags) {
     });
   }
   return records
-    .filter((e) => visible(e.episode, o) && inYears(e.year, o))
-    .sort((a, b) => a.year - b.year || a.episode.localeCompare(b.episode));
+    .filter(
+      (e) =>
+        visible(e.episode, o) &&
+        (e.year === null ? !o.from && !o.to : inYears(e.year, o)),
+    )
+    .sort(
+      (a, b) =>
+        (a.year ?? yearAt(a.episode)) - (b.year ?? yearAt(b.episode)) ||
+        a.episode.localeCompare(b.episode),
+    );
 }
 export function eventRow({
   year,
   precision,
+  interval,
   episode,
   type,
   name,
 }: ReturnType<typeof history>[number]) {
-  return { year, precision, episode, type, name };
+  return {
+    year: year ?? "Unknown",
+    precision,
+    ...(interval ? { interval } : {}),
+    episode,
+    type,
+    name,
+  };
 }
 export function eventPages(rows: ReturnType<typeof history>) {
   return [...rows.map((e) => e.page), chronology];

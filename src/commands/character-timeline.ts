@@ -24,7 +24,8 @@ register(
     }
     const end = episodeEnd(o.at);
     const rows: {
-      year: number;
+      year: number | string;
+      interval?: string;
       episode: string;
       type: string;
       event: string;
@@ -37,7 +38,8 @@ register(
     );
     for (const e of past)
       rows.push({
-        year: e.year,
+        year: e.year ?? "Unknown",
+        ...(e.interval ? { interval: e.interval } : {}),
         episode: e.episode,
         type: e.type,
         event: e.name,
@@ -83,7 +85,11 @@ register(
     }
     if (include("appearance"))
       for (const ep of p.episodes ?? []) push(ep, "appearance", "Appearance");
-    rows.sort((a, b) => a.year - b.year || a.episode.localeCompare(b.episode));
+    const order = (r: (typeof rows)[number]) =>
+      typeof r.year === "number" ? r.year : yearAt(r.episode);
+    rows.sort(
+      (a, b) => order(a) - order(b) || a.episode.localeCompare(b.episode),
+    );
     return {
       data: rows,
       pages: [p.page, ...eventPages(past), ...terms.map((r) => r.page)],

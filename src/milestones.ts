@@ -1,7 +1,7 @@
 // Episode is the first disclosure used by the guide. It may be much later
 // than the historical event. Never use the AC year as a spoiler boundary.
 function milestone(
-  year: number,
+  year: number | null,
   episode: string,
   type: "family" | "political" | "military" | "other",
   name: string,
@@ -10,8 +10,20 @@ function milestone(
   page: string,
   aliases: string[] = [],
   precision = "estimated",
+  interval?: string,
 ) {
-  return { year, episode, type, name, ids, summary, page, aliases, precision };
+  return {
+    year,
+    episode,
+    type,
+    name,
+    ids,
+    summary,
+    page,
+    aliases,
+    precision,
+    interval,
+  };
 }
 export const milestones = [
   milestone(
@@ -72,6 +84,18 @@ export const milestones = [
     "Viserys announces his intention to marry Alicent. The wedding date is unknown.",
     "The Rogue Prince",
     ["Alicent marriage announcement"],
+  ),
+  milestone(
+    null,
+    "S01E03",
+    "family",
+    "Wedding of Viserys and Alicent",
+    ["alicent", "viserys"],
+    "The wedding occurs off screen between the announcement and the next episode. Exact year unknown.",
+    "Second of His Name",
+    ["Alicent wedding"],
+    "interval",
+    "S01E02–S01E03",
   ),
   milestone(
     116,
@@ -148,8 +172,6 @@ export const milestones = [
     "Regent (episode)",
   ),
 ];
-export const events: [number, string[], string][] = milestones.map((e) => [
-  e.year,
-  e.ids,
-  e.summary,
-]);
+export const events: [number, string[], string][] = milestones
+  .filter((e) => e.year !== null)
+  .map((e) => [e.year!, e.ids, e.summary]);
