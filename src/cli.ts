@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { places } from "./places.js";
 import { Command, Option, InvalidArgumentError } from "commander";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import {
@@ -13,6 +14,11 @@ import { render, type Result } from "./render.js";
 
 export interface Flags {
   detail: "simple" | "detailed";
+  continent?: string;
+  at?: string;
+  season?: string;
+  zoom?: string;
+  nearby?: boolean;
   depth: number;
   from?: number;
   to?: number;
@@ -92,6 +98,7 @@ app
   .option("--limit <count>", "Maximum results", positive)
   .option("-o, --output <file>", "Write the result to a file");
 const groups = [
+  app.command("map").alias("m"),
   app.command("character").alias("c"),
   app.command("house").alias("h"),
   app.command("dragon").alias("d"),
@@ -131,7 +138,11 @@ export function register(
     const results: Result[] = [];
     let missing: UnavailableInCanon | undefined;
     let matched = false;
+    const showOnly = ["map", "faction", "military"].includes(prefix);
+    if (showOnly && o.canon !== "show")
+      throw Error("Only show records are available for " + prefix);
     const split =
+      !showOnly &&
       [
         "tree",
         "relation",
@@ -231,6 +242,7 @@ async function main() {
           : "show";
       const db = new Catalog(canon, "legal");
       const items = [
+        ...places,
         ...db.people,
         ...db.dragons,
         ...houses.map((h) => ({ ...h, aliases: ["House " + h.name] })),
@@ -251,7 +263,13 @@ async function main() {
       }
       const match = find(items, argv[i]);
       const kind =
-        "id" in match ? "character" : "seat" in match ? "house" : "dragon";
+        "types" in match
+          ? "map"
+          : "id" in match
+            ? "character"
+            : "seat" in match
+              ? "house"
+              : "dragon";
       argv.splice(i, 1, kind, "info", match.name);
     } else if (group && groups.includes(group)) {
       const j = positional(i + 1);
