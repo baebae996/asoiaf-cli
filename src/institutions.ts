@@ -76,7 +76,7 @@ export const directory = [
     ...seat,
     aliases: ["Regent"],
     page: "Regent",
-    authority: "The council selects Aemond in the show.",
+    authority: "The council can choose a regent during incapacity.",
     limits: "A regency does not confer succession.",
   }),
   entry(lc, "office", "Commands the king's sworn guards.", {
