@@ -31,7 +31,7 @@ asoiaf --version
 hotd dragon compare Vhagar Caraxes
 ```
 
-The episode guide currently requires the [source build](#run-from-source). Other examples use asoiaf-cli 0.5.0 or newer. If `hotd --help` lacks `timeline` or `institution`, update with `npm install -g asoiaf-cli@latest`. Use English names and quote names containing spaces. Short names and approximate spellings work too.
+The episode guide requires asoiaf-cli 0.6.0 or newer. If `hotd --help` lacks `episode`, update with `npm install -g asoiaf-cli@latest`. Use English names and quote names containing spaces. Short names and approximate spellings work too.
 
 ## Characters and houses
 
@@ -178,7 +178,7 @@ First evidence can come after an appointment. Rosters are partial. Unknown indic
 
 ### Episode guide (`episode`, `ep`)
 
-Use this branch’s [source build](#run-from-source). Substitute `node dist/cli.js` for `hotd` if your installed version lacks `episode`. The guide covers the first three seasons of the show. Even a short recap can reveal outcomes through the requested episode.
+The guide covers the first three seasons of the show. Even a short recap can reveal outcomes through the requested episode.
 
 ```sh
 hotd ep list --season 2
@@ -253,7 +253,7 @@ npx skills add baebae996/asoiaf-cli --skill asoiaf
 
 In a new chat, try “$asoiaf 奥蒙德·海塔尔和戴伦是什么亲戚？只说身世。” or “Who held Harrenhal as of S02E03, and whose seat was it traditionally?”
 
-For episode questions use this branch’s [skill](skills/asoiaf/SKILL.md) and CLI together. The published 0.5.0 fallback supports the other groups. The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
+The CLI works offline after installation. The assistant may look up missing facts online and link the sources unless you request offline answers. Episode limits apply where dated records exist. For best results, specify your viewing progress and what to leave out.
 
 ## Run from source
 
