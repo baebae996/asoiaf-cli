@@ -80,3 +80,53 @@ test("recaps bound sources and participants, accept cross-season ranges and reje
   fails("recap", "--from", "S01E03");
   fails("recap", "S02", "--house", "Hightower", "--character", "Otto");
 });
+test("search distinguishes the scene from its later mention and never links forward", () => {
+  const first = query("search", "oath of fealty", "--at", "S01E01", "--source");
+  assert.deepEqual(
+    first.data.map((r) => r.episode),
+    ["S01E01"],
+  );
+  assert.ok(!JSON.stringify(first).includes("S01E10"));
+  const later = query(
+    "search",
+    "oath",
+    "--match",
+    "mention",
+    "--location",
+    "Storm's End",
+    "--at",
+    "S01E10",
+    "--source",
+  );
+  assert.equal(later.data[0].eventEpisode, "S01E01");
+  assert.equal(later.data[0].episode, "S01E10");
+  assert.ok(later.sources.length >= 2);
+  assert.equal(
+    query(
+      "search",
+      "claim Vaghar",
+      "--character",
+      "Aemond",
+      "--season",
+      "1",
+      "--type",
+      "dragon",
+    ).data[0].episode,
+    "S01E07",
+  );
+  assert.equal(
+    query("search", "oath", "--match", "mention", "--at", "S01E09").data.length,
+    0,
+  );
+  assert.equal(
+    query(
+      "search",
+      "Hand of the King",
+      "--character",
+      "Criston",
+      "--limit",
+      "1",
+    ).data[0].episode,
+    "S02E02",
+  );
+});
