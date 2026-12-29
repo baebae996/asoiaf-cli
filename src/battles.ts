@@ -54,10 +54,9 @@ export const battles = [
     [
       force(
         "Velaryon alliance",
-        "Daemon Targaryen|Corlys Velaryon",
-        "Velaryon",
+        "Daemon Targaryen|Corlys Velaryon|Vaemond Velaryon|Laenor Velaryon|Joffrey Lonmouth",
+        "Velaryon|Bar Emmon|Celtigar|Staunton|Sunglass",
         "Caraxes|Seasmoke",
-        "Laenor Velaryon",
       ),
       force("triarchy", "Craghas Drahar"),
     ],
@@ -86,7 +85,10 @@ export const battles = [
     "land",
     "A border feud escalates amid rival royal claims.",
     "Both houses sustain heavy losses.",
-    [force("black", "", "Blackwood"), force("green", "", "Bracken")],
+    [
+      force("black", "Samwell Blackwood", "Blackwood", "", "Davos Blackwood"),
+      force("green", "Amos Bracken", "Bracken", "", "Aeron Bracken"),
+    ],
     "Battle at the Burning Mill",
   ),
   battle(
@@ -156,7 +158,7 @@ export const battles = [
       ),
       force("green", "Tyland Lannister", "Lannister"),
       force("triarchy", "Sharako Lohar"),
-      force("independent", "", "", "Sheepstealer", "Rhaena Targaryen"),
+      force("independent", "Rhaena Targaryen", "", "Sheepstealer"),
     ],
   ),
   battle(
@@ -172,9 +174,10 @@ export const battles = [
       force(
         "black",
         "Daemon Targaryen|Oscar Tully|Roderick Dustin|Alysanne Blackwood",
-        "Tully|Blackwood|Bracken",
+        "Tully|Blackwood|Bracken|Mallister|Frey|Darry|Piper|Mooton|Vance|Stark|Dustin",
+        "Caraxes",
       ),
-      force("green", "Humfrey Lefford", "Lannister"),
+      force("green", "Humfrey Lefford", "Lannister|Lefford"),
     ],
   ),
   battle(
@@ -191,11 +194,12 @@ export const battles = [
         "black",
         "Rhaenyra Targaryen|Daemon Targaryen|Luthor Largent",
         "Targaryen",
-        "Syrax|Caraxes",
+        "Syrax|Caraxes|Vermithor|Silverwing",
+        "Hugh Hammer|Ulf White",
       ),
       force(
         "green",
-        "Alicent Hightower|Helaena Targaryen|Jasper Wylde",
+        "Alicent Hightower|Helaena Targaryen|Jasper Wylde|Rickard Thorne",
         "Hightower|Targaryen",
       ),
     ],
@@ -210,7 +214,11 @@ export const battles = [
     "Establish a Hightower foothold on the approach to the capital.",
     "Ormund occupies the town and puts its people to work fortifying it.",
     [
-      force("green", "Ormund Hightower", "Hightower|Roxton"),
+      force(
+        "green",
+        "Ormund Hightower",
+        "Hightower|Roxton|Peake|Fossoway|Florent",
+      ),
       force("black", "Glendon Footly|Sharis Footly", "Footly"),
     ],
     "Fall of Tumbleton",
@@ -228,9 +236,13 @@ export const battles = [
       force(
         "black",
         "Oscar Tully|Roderick Dustin|Alysanne Blackwood",
-        "Tully|Blackwood|Bracken",
+        "Tully|Blackwood|Bracken|Darry|Frey|Mallister|Mooton|Piper|Vance|Stark|Dustin",
       ),
-      force("green", "Criston Cole|Edgar"),
+      force(
+        "green",
+        "Criston Cole|Edgar",
+        "Targaryen|Hightower|Cole|Darklyn|Rosby|Stokeworth",
+      ),
     ],
   ),
   battle(
@@ -246,10 +258,17 @@ export const battles = [
       force(
         "black",
         "Daemon Targaryen|Oscar Tully|Roderick Dustin|Alysanne Blackwood|Garibald Grey",
-        "Tully|Blackwood|Bracken",
+        "Tully|Blackwood|Bracken|Darry|Frey|Mallister|Piper|Vance|Stark|Dustin",
         "Caraxes",
+        "Hugh Hammer",
       ),
-      force("green", "Ormund Hightower|Jon Roxton", "Hightower|Roxton"),
+      force(
+        "green",
+        "Ormund Hightower|Jon Roxton",
+        "Hightower|Roxton|Peake|Fossoway|Florent",
+        "",
+        "Gwayne Hightower|Daeron Targaryen",
+      ),
       force("independent", "Ulf White", "", "Silverwing"),
     ],
     "Battle of Tumbleton",

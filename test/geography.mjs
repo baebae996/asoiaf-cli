@@ -303,3 +303,48 @@ test("a battlefield victory alone does not put an undefended castle on the holdi
       ),
     );
 });
+
+test("episode-specific battle lists include named participants without inferring a rider's mount", () => {
+  const rows = (b, type, side) =>
+    json("mil", "participants", b, "--type", type, "--faction", side)
+      .data.map((r) => r.name)
+      .sort();
+  assert.deepEqual(rows("Burning Mill", "character", "green"), [
+    "Aeron Bracken",
+    "Amos Bracken",
+  ]);
+  assert.deepEqual(rows("Burning Mill", "character", "black"), [
+    "Davos Blackwood",
+    "Samwell Blackwood",
+  ]);
+  assert.ok(
+    rows("Bloodstone", "character", "Velaryon alliance").includes(
+      "Vaemond Velaryon",
+    ),
+  );
+  assert.deepEqual(rows("Fishfeed", "dragon", "black"), ["Caraxes"]);
+  assert.deepEqual(rows("King's Landing", "dragon", "black"), [
+    "Caraxes",
+    "Silverwing",
+    "Syrax",
+    "Vermithor",
+  ]);
+  assert.ok(rows("King's Landing", "character", "black").includes("Ulf White"));
+  assert.ok(
+    rows("First Battle of Tumbleton", "character", "green").includes(
+      "Daeron Targaryen",
+    ),
+  );
+  assert.deepEqual(rows("First Battle of Tumbleton", "dragon", "green"), []);
+  assert.ok(
+    rows("First Battle of Tumbleton", "character", "black").includes(
+      "Hugh Hammer",
+    ),
+  );
+  assert.ok(rows("Butcher's Ball", "house", "green").includes("House Cole"));
+  for (const b of battles)
+    for (const f of b.forces) {
+      const names = [...f.leaders, ...f.others, ...f.dragons, ...f.houses];
+      assert.equal(names.length, new Set(names).size, b.name);
+    }
+});
