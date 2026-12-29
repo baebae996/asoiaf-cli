@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { places } from "../dist/places.js";
-import { battles } from "../dist/battles.js";
-import { holdings } from "../dist/holdings.js";
+import { places } from "../dist/map/places.js";
+import { battles } from "../dist/military/battles.js";
+import { holdings } from "../dist/map/holdings.js";
 const cli = fileURLToPath(new URL("../dist/cli.js", import.meta.url));
 function invoke(...args) {
   return spawnSync(process.execPath, [cli, ...args], {
