@@ -423,47 +423,4 @@ export const siblings = [
   ["jason", "tyland"],
   ["corlys", "vaemond"],
 ];
-export const events: [number, string[], string][] = [
-  [
-    101,
-    ["jae", "viserys", "rhaenys"],
-    "The Great Council at Harrenhal chooses Viserys as heir.",
-  ],
-  [103, ["viserys", "jae"], "Viserys succeeds Jaehaerys on the Iron Throne."],
-  [
-    112,
-    ["viserys", "rhaenyra", "daemon", "otto"],
-    "Viserys names Rhaenyra his heir ahead of Daemon.",
-  ],
-  [
-    112,
-    ["daemon", "corlys"],
-    "Daemon and Corlys prepare to challenge the Triarchy in the Stepstones.",
-  ],
-  [
-    112,
-    ["alicent", "viserys", "otto"],
-    "Alicent becomes queen through her marriage to Viserys.",
-  ],
-  [
-    116,
-    ["rhaenyra", "laenor", "corlys", "viserys"],
-    "The royal marriage joins the heirs of Dragonstone and Driftmark.",
-  ],
-  [116, ["jace", "rhaenyra"], "Jacaerys is born into House Velaryon."],
-  [
-    132,
-    [
-      "aegon",
-      "rhaenyra",
-      "alicent",
-      "otto",
-      "aemond",
-      "daemon",
-      "criston",
-      "corlys",
-      "rhaenys",
-    ],
-    "Rival claims divide the realm into Greens and Blacks.",
-  ],
-];
+export { events } from "./milestones.js";

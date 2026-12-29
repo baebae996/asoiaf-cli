@@ -13,6 +13,8 @@ import {
 import { render, type Result } from "./render.js";
 
 export interface Flags {
+  character?: string;
+  organization?: string;
   detail: "simple" | "detailed";
   continent?: string;
   at?: string;
@@ -105,6 +107,7 @@ app
   .option("--limit <count>", "Maximum results", positive)
   .option("-o, --output <file>", "Write the result to a file");
 const groups = [
+  app.command("timeline").alias("t"),
   app.command("military").alias("mil"),
   app.command("faction").alias("f"),
   app.command("map").alias("m"),
@@ -155,7 +158,9 @@ export function register(
     const results: Result[] = [];
     let missing: UnavailableInCanon | undefined;
     let matched = false;
-    const showOnly = ["map", "faction", "military"].includes(prefix);
+    const showOnly = ["map", "faction", "military", "timeline"].includes(
+      prefix,
+    );
     if (showOnly && o.canon !== "show")
       throw Error("Only show records are available for " + prefix);
     const split =
