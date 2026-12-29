@@ -69,9 +69,28 @@ The defaults are `--series hotd --canon show --lineage legal --detail simple`. S
 
 Use `--source` for references, `--limit` to cap results and `-o <file>` to save output. Text, table, Markdown and JSON suit records. Use tree, Mermaid or SVG for supported relationship diagrams.
 
+## Dragon status and riders
+
+```sh
+hotd dragon list --status alive --at S03E08 --sort size --riders
+hotd d list --wild --at S02E08
+hotd d list --condition injured --at S03E07
+hotd d info Sunfyre --at S02E08 --source
+hotd d riders Dreamfyre --current
+hotd d riders Vhagar --history --at S01E06
+hotd d compare Syrax Vermithor Vhagar --sort size --at S03
+```
+
+Use `--at` for the end of a show episode or season. Status queries without a cutoff use the latest indexed episode. Ordinary `riders` returns the last recorded bond. Use `--current` or `--at` for the current one and `--history` for earlier bonds. Without a date or state filter, `list --rider` searches all recorded bonds. A dated list searches only current ones. Add `--riders` to display them.
+
+- `--status alive|dead|unknown` uses the last documented life status. Check `lastRecord` for the most recent supporting episode. Unknown life status is excluded from living results.
+- `--condition injured|missing|unknown` describes the dragon. An unknown condition does not establish health. The relation column distinguishes a missing rider, a bonded young dragon, an unclaimed dragon and a wild dragon.
+- `--wild` includes inferred names, marked in the notes. `--sort size` groups comparable dragons, then places unknown sizes last. Ties are alphabetical. Use `--sort name` for name order.
+- Episode queries, current bonds and size ordering use the show catalog. Book and combined queries still support undated rider histories.
+
 ## Coverage and credits
 
-The show catalog has 82 characters, 22 houses and 19 dragons. The book catalog has 83 characters, 22 houses and 20 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
+The show catalog has 82 characters, 22 houses and 21 dragons. The book catalog has 83 characters, 22 houses and 22 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
 
 Character credits and episode data draw on the [Game of Thrones Wiki](https://gameofthrones.fandom.com/wiki/Game_of_Thrones_Wiki) and its contributors (CC BY-SA, see individual pages for terms). Other references include George R. R. Martin’s _Fire & Blood_ and [Pixomondo’s discussion of dragon visual effects](https://www.artofvfx.com/house-of-the-dragon-sven-martin-vfx-supervisor-pixomondo/).
 
