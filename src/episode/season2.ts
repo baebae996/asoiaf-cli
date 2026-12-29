@@ -1,4 +1,4 @@
-import { scene } from "./events.js";
+import { scene, familyChange } from "./events.js";
 export const season2 = [
   scene(
     "S02E01",
@@ -42,7 +42,7 @@ export const season2 = [
     "Daemon recruits assassins",
     ["Blood and Cheese"],
   ),
-  scene(
+  familyChange(
     "S02E01",
     "revenge",
     "family",

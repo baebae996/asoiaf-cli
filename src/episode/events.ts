@@ -41,8 +41,12 @@ export function scene(
     type,
     location,
     people,
+    familyChange: false,
     event,
     aliases,
   };
+}
+export function familyChange(...args: Parameters<typeof scene>) {
+  return { ...scene(...args), familyChange: true };
 }
 export type Scene = ReturnType<typeof scene>;

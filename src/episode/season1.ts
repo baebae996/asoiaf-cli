@@ -1,4 +1,4 @@
-import { scene } from "./events.js";
+import { scene, familyChange } from "./events.js";
 export const season1 = [
   scene(
     "S01E01",
@@ -18,7 +18,7 @@ export const season1 = [
     "Daemon commands the City Watch",
     ["gold cloaks"],
   ),
-  scene(
+  familyChange(
     "S01E01",
     "crown",
     "family",
@@ -203,7 +203,7 @@ export const season1 = [
     "Viserys dismisses Otto as Hand",
     ["Hand of the King"],
   ),
-  scene(
+  familyChange(
     "S01E05",
     "drift",
     "family",
@@ -244,7 +244,7 @@ export const season1 = [
     "Alicent wears green at the wedding feast",
     ["green dress"],
   ),
-  scene(
+  familyChange(
     "S01E05",
     "drift",
     "family",
@@ -254,7 +254,7 @@ export const season1 = [
     ["royal wedding"],
     ["crown"],
   ),
-  scene(
+  familyChange(
     "S01E06",
     "drift",
     "family",
@@ -295,7 +295,7 @@ export const season1 = [
     ["laena", "daemon"],
     "Laena dies by Vhagar's fire",
   ),
-  scene(
+  familyChange(
     "S01E06",
     "court",
     "family",
@@ -345,7 +345,7 @@ export const season1 = [
     ["laenor"],
     "Laenor stages his death and leaves",
   ),
-  scene(
+  familyChange(
     "S01E07",
     "crown",
     "family",
@@ -378,7 +378,7 @@ export const season1 = [
     "Viserys upholds Luke's claim to Driftmark",
     ["Lord of the Tides"],
   ),
-  scene(
+  familyChange(
     "S01E08",
     "drift",
     "family",
@@ -394,7 +394,7 @@ export const season1 = [
     ["alicent", "rhaenyra", "viserys"],
     "Viserys calls for reconciliation at dinner",
   ),
-  scene(
+  familyChange(
     "S01E08",
     "crown",
     "family",
@@ -460,7 +460,7 @@ export const season1 = [
     ["rhaenys", "rhaenyra"],
     "Rhaenys brings news of the coronation",
   ),
-  scene(
+  familyChange(
     "S01E10",
     "crown",
     "family",

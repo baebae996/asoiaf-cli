@@ -184,3 +184,44 @@ test("threads expand related scenes but never beyond an episode or season", () =
     "Daemon",
   );
 });
+test("changes retain both sides of a handover, exclude proposals and distinguish unknown control", () => {
+  const office = query(
+    "changes",
+    "S02",
+    "--type",
+    "office",
+    "--character",
+    "Criston",
+  ).data;
+  assert.equal(office.length, 1);
+  assert.equal(office[0].before, "Otto Hightower");
+  assert.equal(office[0].after, "Criston Cole");
+  assert.ok(
+    !query("changes", "S02E06", "--type", "office").data.some(
+      (r) => r.after === "Otto Hightower",
+    ),
+  );
+  assert.ok(
+    !query("changes", "S03E04", "--type", "territory").data.some(
+      (r) => r.entity === "Harrenhal",
+    ),
+  );
+  assert.ok(
+    !query("changes", "S03E01", "--type", "military").data.some((r) =>
+      r.entity.includes("Gullet"),
+    ),
+  );
+  assert.equal(
+    query("changes", "S01E07", "--type", "dragon").data[0].after,
+    "Aemond Targaryen",
+  );
+  assert.ok(
+    query("changes", "S02E04", "--type", "territory", "--faction", "greens")
+      .data.length >= 2,
+  );
+  assert.ok(
+    query("changes", "S03", "--type", "allegiance").data.some(
+      (r) => r.entity === "Ulf White" && r.after === "green",
+    ),
+  );
+});

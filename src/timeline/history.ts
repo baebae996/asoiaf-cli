@@ -1,4 +1,4 @@
-import { battles } from "../military/battles.js";
+import { battles, battleDisclosure } from "../military/battles.js";
 import { yearAt, chronology } from "./chronology.js";
 import { milestones } from "./events.js";
 import type { Catalog } from "../core/catalog.js";
@@ -18,8 +18,7 @@ export function history(db: Catalog, o: Flags) {
   }));
   for (const b of battles) {
     // Wait for the last covered episode before revealing a multi-episode roster.
-    const [start, last] = b.episodes.split("–");
-    const episode = last ? start.slice(0, 4) + last : start;
+    const episode = battleDisclosure(b.episodes);
     records.push({
       interval: undefined,
       name: b.name,

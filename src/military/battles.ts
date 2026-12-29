@@ -298,3 +298,9 @@ export function brief(b: (typeof battles)[number]) {
     types: b.types,
   };
 }
+
+// A multi-episode entry may include details shown only at the end of its span.
+export function battleDisclosure(episodes: string) {
+  const [start, last] = episodes.split("–");
+  return last ? start.slice(0, 4) + last : start;
+}
