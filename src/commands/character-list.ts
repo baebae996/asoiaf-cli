@@ -1,5 +1,5 @@
-import { records, groupsFor } from "../service.js";
-import { directory, hand, blackHand } from "../institutions.js";
+import { records, membershipRecords } from "../service.js";
+import { directory, sharedOffices, council } from "../institutions.js";
 import { honors } from "../honors.js";
 import { timed, episodeEnd } from "../timeline.js";
 import { affiliation } from "../allegiance.js";
@@ -17,16 +17,24 @@ register(
     const role = directory.find((e) =>
       [e.name, ...e.aliases].some((n) => normalize(n) === query),
     );
-    const officeFilter = db.canon === "show" && (query === "hand" || !!role);
-    const terms = officeFilter
-      ? records({ ...o, history: !o.at }).filter(
-          (r) =>
-            r.status !== "nominated" &&
-            (query === "hand"
-              ? [hand, blackHand].includes(r.role)
-              : r.role === role?.name || groupsFor(r).includes(role!.name)),
-        )
-      : [];
+    const roles =
+      sharedOffices(query) ??
+      (role?.kind === "office" ? [role.name] : undefined);
+    const org =
+      role?.kind === "membership"
+        ? council
+        : role?.kind === "organization"
+          ? query
+          : undefined;
+    const officeFilter = db.canon === "show" && !!(roles || org);
+    const filters = { ...o, history: !o.at };
+    const terms = !officeFilter
+      ? []
+      : org
+        ? membershipRecords(org, filters)
+        : records(filters).filter(
+            (r) => r.status !== "nominated" && roles?.includes(r.role),
+          );
     const selected = new Set(terms.map((r) => r.person));
     const family = o.house ? house(o.house).name : null;
     const list = db.people.filter(
@@ -47,7 +55,7 @@ register(
           (officeFilter
             ? selected.has(p.name)
             : (o.at ? honors(p, o) : p.titles)?.some((t) =>
-                normalize(t).includes(normalize(o.title ?? "")),
+                o.at ? normalize(t) === query : normalize(t).includes(query),
               ))) &&
         (!o.episode || p.episodes?.includes(o.episode.toUpperCase())) &&
         (!o.appeared || p.episodes?.length),

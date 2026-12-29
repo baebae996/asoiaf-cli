@@ -174,8 +174,18 @@ export function institution(name: string, kind?: Entry["kind"]) {
     name,
   );
 }
+// Generic searches span both courts. Full titles retain the named sovereign.
+export function sharedOffices(name: string) {
+  switch (normalize(name)) {
+    case "hand":
+      return [hand, blackHand];
+    case "lord commander":
+      return [lc, qlc];
+    case "whisperers":
+    case "master of whisperers":
+      return ["Master of Whisperers", "Mistress of Whisperers"];
+  }
+}
 export function offices(name: string) {
-  return normalize(name) === "hand"
-    ? [hand, blackHand]
-    : [institution(name, "office").name];
+  return sharedOffices(name) ?? [institution(name, "office").name];
 }

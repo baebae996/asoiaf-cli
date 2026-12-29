@@ -251,3 +251,66 @@ test("changing court and joining a council are distinct from appointment", () =>
     "Torrhen Manderly",
   );
 });
+test("council aliases filter the same people through both entry points", () => {
+  for (const name of [
+    "Black Council",
+    "Green Council",
+    "Small Council",
+    "Queensguard",
+    "Kingsguard",
+  ]) {
+    const at = ["--at", "S02E03"];
+    const names = (rows) => rows.map((x) => x.name).sort();
+    assert.deepEqual(
+      names(data("c", "list", "--title", name, ...at)),
+      names(data("i", "members", name, ...at)),
+    );
+  }
+  assert.notEqual(
+    invoke("c", "list", "--title", "Black Council", "--faction", "greens")
+      .status,
+    0,
+  );
+  assert.deepEqual(
+    data("c", "list", "--title", "Queen", "--at", "S02E03").map((x) => x.name),
+    ["Rhaenyra Targaryen"],
+  );
+});
+test("paired offices support generic and court-specific searches", () => {
+  for (const [office, side, at, person] of [
+    ["Hand", "green", "S02E06", "Criston Cole"],
+    ["Hand", "black", "S02E06", "Corlys Velaryon"],
+    ["Lord Commander", "black", "S02E01", "Steffon Darklyn"],
+    ["Lord Commander", "green", "S02E01", "Criston Cole"],
+    ["Master of Whisperers", "black", "S03E03", "Mysaria"],
+    ["Master of Whisperers", "green", "S02E03", "Larys Strong"],
+  ]) {
+    const flags = ["--at", at, "--faction", side];
+    assert.deepEqual(
+      data("i", "holders", office, ...flags).map((x) => x.holder),
+      [person],
+    );
+    assert.deepEqual(
+      data("c", "list", "--title", office, ...flags).map((x) => x.name),
+      [person],
+    );
+  }
+  assert.equal(
+    data(
+      "i",
+      "holders",
+      "Hand of the King",
+      "--at",
+      "S03E01",
+      "--faction",
+      "black",
+    )[0].holder,
+    "Unknown",
+  );
+  assert.match(
+    data("i", "members", "Black Council", "--at", "S03E04").find(
+      (r) => r.name === "Alyn of Hull",
+    ).roles[0],
+    /^Acting/,
+  );
+});

@@ -1,3 +1,4 @@
+import { normalize } from "./catalog.js";
 import type { Flags } from "./cli.js";
 import { episodeEnd, timed } from "./timeline.js";
 import type { Command } from "commander";
@@ -276,5 +277,29 @@ export function scopeNote(o: Flags) {
   return (
     (start === end ? "As of " + end : start + " through " + end) +
     ". Partial coverage. First evidence may differ from appointment."
+  );
+}
+
+// Resolve aliases here so member lists and character filters agree.
+export function membershipRecords(name: string, o: Flags) {
+  const org = institution(name, "organization");
+  if (org.coverage === "introduction")
+    throw Error("Introduction only. Use institution info.");
+  const alias = normalize(name);
+  const implied =
+    alias === "black council"
+      ? "Blacks"
+      : alias === "green council"
+        ? "Greens"
+        : undefined;
+  if (
+    org.name === council &&
+    ![normalize(council), ...org.aliases.map(normalize)].includes(alias)
+  )
+    throw Error("Specify Small Council, Black Council or Green Council");
+  if (implied && o.faction && sideOf(o.faction) !== implied)
+    throw Error("Conflicting council and faction");
+  return records({ ...o, faction: implied ?? o.faction }).filter((r) =>
+    groupsFor(r).includes(org.name),
   );
 }
