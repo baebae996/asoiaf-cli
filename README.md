@@ -81,11 +81,34 @@ Use `hotd <group> <command> --help` for arguments and filters. Quote names conta
 | `character` (`c`)  | list, info, age, children, family, tree, relation, ancestors, descendants, titles, dragon, timeline, aliases                           |
 | `house` (`h`)      | list, info, members, tree, heads, succession, branches, vassals, liege, relation, lands, dragons, history                              |
 | `dragon` (`d`)     | list, info, riders, compare                                                                                                            |
+| `timeline` (`t`) | list, info, jumps |
+| `institution` (`i`) | list, info, members, holders |
 | `relation <a> <b>` | Trace connections across the catalog. Use `--type blood` to trace biological ancestry. An explicit `--lineage` overrides this default. |
 
 The defaults are `--series hotd --canon show --lineage legal --detail simple`. Select `--canon book` or `--canon both` for recorded book differences. Use `--lineage biological` or `--lineage both` for alternative parentage. Simple profiles omit death details. Trees, timelines, rider histories and detailed profiles can reveal plot developments.
 
 Use `--source` for references, `--limit` to cap results and `-o <file>` to save output. Text, table, Markdown and JSON suit records. Use tree, Mermaid or SVG for supported relationship diagrams.
+
+## History and offices
+
+Use a build with the `timeline` and `institution` groups. These examples use the TV continuity.
+
+```sh
+hotd t list --from 101 --to 116 --type political
+hotd t info "Great Council" --detail detailed --source
+hotd t jumps --season 1 --character Rhaenyra
+hotd i list --organization "Small Council"
+hotd i info "Prince Regent" --detail detailed
+hotd i holders Hand --faction greens --at S03E01
+hotd i members "Small Council" --at S03E01
+hotd c titles Criston --at S03E01
+hotd c list --title Hand --at S03E01
+hotd c timeline Otto --type office --at S02E06
+```
+
+For offices, `--season 3` covers service at any point during that season. `--at S03` is the season finale snapshot. `--at S03E01` uses the end of the premiere. Without a date, role snapshots use the latest covered episode. Use `--history` for earlier terms and proposals. The cast filter `c list --title` searches across terms unless given a cutoff. A season list alone cannot establish simultaneous service.
+
+The timeline uses AC years and episode evidence. Year filters omit undated intervals. First evidence can come after an appointment. Rosters are partial. Unknown indicates missing evidence. Vacant requires a documented vacancy. See [data notes](DATA.md) for scope.
 
 ## Ages and children
 
@@ -121,7 +144,7 @@ Dated queries, current bonds and size sorting use the show catalog. Undated ride
 
 ## Coverage and credits
 
-The show catalog has 82 characters, 22 houses and 21 dragons. The book catalog has 83 characters, 22 houses and 22 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
+The show catalog has 88 characters, 22 houses and 21 dragons. The book catalog has 89 characters, 22 houses and 22 dragons. It includes selected historical relatives. Missing records do not establish that a person had no children or that a house had no heirs. Timelines, succession claims, biographies and book differences are partial. Dragon sizes are qualitative comparisons.
 
 Character credits and episode data draw on the [Game of Thrones Wiki](https://gameofthrones.fandom.com/wiki/Game_of_Thrones_Wiki) and its contributors (CC BY-SA, see individual pages for terms). Other references include George R. R. Martin’s _Fire & Blood_ and [Pixomondo’s discussion of dragon visual effects](https://www.artofvfx.com/house-of-the-dragon-sven-martin-vfx-supervisor-pixomondo/).
 
