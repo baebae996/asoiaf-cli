@@ -1,5 +1,7 @@
 # asoiaf-cli
 
+<p align="center"><strong>English</strong> | <a href="https://github.com/baebae996/asoiaf-cli/blob/main/README.zh-CN.md">简体中文</a></p>
+
 An offline, English-language companion to _House of the Dragon_ in the world of _A Song of Ice and Fire_. The `asoiaf` and `hotd` commands use the same data. A separate _Game of Thrones_ dataset is outside the current scope.
 
 This is an unofficial fan project. Coverage is partial. Even simple queries can reveal plot details.
