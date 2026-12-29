@@ -1,7 +1,7 @@
 import { listResult } from "../core/result.js";
 import { defineCommand } from "../core/command.js";
 import { range, choice } from "../core/options.js";
-import { events } from "../data.js";
+import { events } from "../milestones.js";
 import { episodeEnd } from "../core/episode.js";
 import { timed } from "../timeline.js";
 import { history, inYears } from "../history.js";

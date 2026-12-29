@@ -1,40 +1,10 @@
-import { DatabaseSync } from "node:sqlite";
-import { fileURLToPath } from "node:url";
-import Fuse from "fuse.js";
-import {
-  type Person,
-  type House,
-  type Dragon,
-  type Canon,
-  siblings,
-} from "./data.js";
-
-const db = new DatabaseSync(
-  fileURLToPath(new URL("./hotd.db", import.meta.url)),
-  { readOnly: true },
-);
-function rows<T>(kind: string): T[] {
-  return db
-    .prepare("SELECT payload FROM entities WHERE series=? AND kind=?")
-    .all("hotd", kind)
-    .map((row) => JSON.parse(String(row.payload)));
-}
-const people = rows<Person>("character");
-export const houses = rows<House>("house");
-const dragons = rows<Dragon>("dragon");
-db.close();
+import type { Person, House, Canon } from "./data.js";
+import { siblings } from "./siblings.js";
+import { houses, people, dragons } from "./database.js";
+import { normalize, search } from "./search.js";
+export { houses };
+export { normalize, matches, NoMatch, UnavailableInCanon } from "./search.js";
 export const unknown = "Unknown";
-export const normalize = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[’']/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-export function matches(a: string | undefined, b: string | undefined) {
-  return !b || normalize(a ?? "") === normalize(b);
-}
-export class NoMatch extends Error {}
-export class UnavailableInCanon extends Error {}
 // Resolve known names before fuzzy matching. A missing person in one
 // adaptation must never turn into a similarly spelled relative.
 let knownNames: Set<string> | undefined;
@@ -59,44 +29,10 @@ export function find<T extends { name: string; aliases?: string[] }>(
   items: T[],
   input: string,
 ): T {
-  const q = normalize(input);
-  if (!q) throw Error("Enter an English name");
-  const entries = items.map((item) => ({
-    item,
-    names: [item.name, ...(item.aliases ?? [])].map(normalize),
-  }));
-  let hits = entries.filter((e) => e.names.includes(q));
-  if (!hits.length)
-    hits = entries.filter((e) => e.names.some((n) => n.startsWith(q + " ")));
-  if (!hits.length && knownName(q))
-    throw new UnavailableInCanon(
-      "No matching entry in this catalog for " + input,
-    );
-  if (!hits.length) {
-    const fuzzy = new Fuse(entries, {
-      keys: ["names"],
-      threshold: 0.32,
-      ignoreLocation: true,
-      includeScore: true,
-    }).search(q);
-    hits = fuzzy
-      .filter((r) => r.score! <= (fuzzy[0].score ?? 0) + 0.04)
-      .map((r) => r.item);
-  }
-  if (!hits.length) throw new NoMatch("No match for " + input);
-  if (hits.length > 1)
-    throw Error(
-      "Choose a full name: " + hits.map((e) => e.item.name).join(", "),
-    );
-  return hits[0].item;
+  return search(items, input, knownName);
 }
 export const house = (n: string) => find(houses, n.replace(/^house +/i, ""));
 
-export const wiki = (title: string) =>
-  "https://gameofthrones.fandom.com/wiki/" +
-  encodeURIComponent(title.replaceAll(" ", "_"));
-export const bookSource =
-  "George R. R. Martin, Fire & Blood (2018), Heirs of the Dragon and The Dying of the Dragons";
 export class Catalog {
   dragons = structuredClone(dragons);
   dragon = (name: string) => find(this.dragons, name);
