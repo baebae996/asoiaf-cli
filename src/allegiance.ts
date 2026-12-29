@@ -208,6 +208,14 @@ member("House Darklyn").events.push({
   page: "Sack of Duskendale",
   evidence: "The remaining house submits to Cole after the fall of Duskendale.",
 });
+add(
+  "green",
+  "S01E10",
+  "Crownlands",
+  "Helaena Targaryen",
+  "The Black Queen",
+  "Dreamfyre is counted among the Greens' dragons.",
+);
 member("House Bracken").events.push({
   episode: "S02E05",
   side: "black",
@@ -234,6 +242,7 @@ for (const [name, end] of Object.entries({
   "Jacaerys Velaryon": "S03E01",
   "Sharako Lohar": "S03E01",
   "Otto Hightower": "S03E02",
+  "Helaena Targaryen": "S03E08",
   "Green Council": "S03E02",
   "Craghas Drahar": "S01E03",
   "Criston Cole": "S03E06",

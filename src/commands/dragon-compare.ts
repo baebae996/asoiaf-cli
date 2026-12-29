@@ -23,7 +23,7 @@ register(
       return {
         name: d.name,
         size: at ? sizeAt(d, at) : d.size,
-        trait: d.trait,
+        trait: s && !s.known ? "Unknown" : d.trait,
         ...(s
           ? { ...life(s), ...pairing(s) }
           : { rider: db.names(d.riders).at(-1) ?? "None" }),
@@ -38,7 +38,9 @@ register(
       notes: [
         ...(at ? [asOf(at)] : []),
         ...(o.sort === "size" ? [sizeNote] : []),
-        ...(db.canon === "show" && list.some((d) => records[d.name]?.inferred)
+        ...(db.canon === "show" &&
+        (!at || at >= "S01E10") &&
+        list.some((d) => records[d.name]?.inferred)
           ? [wildNote]
           : []),
       ],

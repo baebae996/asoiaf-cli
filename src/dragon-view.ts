@@ -1,5 +1,5 @@
 import type { Dragon } from "./data.js";
-import type { dragonState } from "./dragon-state.js";
+import { records, type dragonState } from "./dragon-state.js";
 import { mounts } from "./forces.js";
 import type { Flags } from "./cli.js";
 export type State = ReturnType<typeof dragonState>;
@@ -24,16 +24,18 @@ export const asOf = (at: string) =>
   ". Last recorded status, not necessarily seen in this episode. Unknown means insufficient evidence.";
 // Ordinal claims have a time and comparison group. Other descriptions are bands.
 export function sizeAt(d: Dragon, at: string) {
+  const first = records[d.name]?.sightings[0];
+  if (first && first > at) return "Unknown";
   if (d.name === "Vhagar") return at >= "S01E06" ? "Largest" : "Unknown";
   if (d.name === "Vermithor")
     return at >= "S02E07" ? "Second largest" : "Unknown";
   if (d.name === "Sheepstealer" && at >= "S02E06") return "Large";
   if (d.name === "Tyraxes" || d.name === "Stormcloud")
-    return at >= "S02E05" ? "Hatchling" : "Unknown";
+    return at >= "S02E05" ? "Small" : "Unknown";
   return d.size;
 }
 
-const bands = ["Largest", "Second largest", "Large", "Small", "Hatchling"];
+const bands = ["Largest", "Second largest", "Large", "Small"];
 export function orderDragons(
   rows: Dragon[],
   sort: string | undefined,

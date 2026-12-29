@@ -1,6 +1,6 @@
 import { register } from "../cli.js";
 import { timed } from "../timeline.js";
-import { showEnd, dragonState, wildNote } from "../dragon-state.js";
+import { showEnd, dragonState, wildNote, records } from "../dragon-state.js";
 register(
   "dragon riders <dragon>",
   "Latest known rider, current bond or chronological history",
@@ -13,9 +13,12 @@ register(
       return {
         data: { dragon: d.name, riders: o.history ? riders : riders.slice(-1) },
         pages: [d.name],
-        notes: o.history
-          ? []
-          : ["Last recorded bond only. Use --current for current status."],
+        notes:
+          db.canon === "show" && records[d.name]?.inferred
+            ? [wildNote]
+            : o.history
+              ? []
+              : ["Last recorded bond only. Use --current for current status."],
       };
     }
     const at = showEnd(db, o.at),

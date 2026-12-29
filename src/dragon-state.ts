@@ -74,7 +74,7 @@ export const records: Record<string, RecordEntry> = {
   Tyraxes: observed("S01E10 S02E03 S02E05"),
   Stormcloud: observed("S02E03 S02E05 S02E06"),
 };
-type Bond = { start: string; end?: string; flown?: string };
+type Bond = { start: string; end?: string; flown?: string | null };
 const bonds: Record<string, Bond> = {
   laena: { start: "S01E06", end: "S01E06" },
   aemond: { start: "S01E07" },
@@ -91,8 +91,8 @@ const bonds: Record<string, Bond> = {
   baela: { start: "S01E06", flown: "S02E03" },
   jace: { start: "S01E06", flown: "S01E10" },
   luke: { start: "S01E10" },
-  joff: { start: "S01E10", flown: "unconfirmed" },
-  aegon3: { start: "S02E03", flown: "unconfirmed" },
+  joff: { start: "S01E10", flown: null },
+  aegon3: { start: "S02E03", flown: null },
   rhaena: { start: "S03E01" },
 };
 export function showEnd(db: Catalog, at?: string) {
@@ -118,7 +118,7 @@ export function dragonState(db: Catalog, d: Dragon, at: string) {
   const relation = active
     ? uncertain
       ? "rider missing"
-      : bond?.flown && at < bond.flown
+      : bond?.flown === null || (bond?.flown && at < bond.flown)
         ? "bonded"
         : "rider"
     : wild
@@ -141,22 +141,24 @@ export function dragonState(db: Catalog, d: Dragon, at: string) {
           .filter((s): s is string => !!s)
           .sort()
           .at(-1) ?? "Unknown");
-  const pages = [d.name];
+  const known = lastRecord !== "Unknown" || wild;
+  const pages = known ? [d.name] : [];
   if (d.name === "Vhagar" && at >= "S03E08")
     pages.push("The Treasons at Tumbleton");
   if (d.name === "Dreamfyre" && at >= "S03E08")
     pages.push("The Treasons at Tumbleton");
   if (uncertain) pages.push("Daeron Targaryen");
   return {
+    known,
     status,
     condition: dead ? "unknown" : (change?.[1] ?? "unknown"),
     lastRecord,
-    history: db.names(history),
+    history: known ? db.names(history) : [],
     active,
     rider,
     relation,
     wild,
-    inferred: !!r.inferred,
+    inferred: !!r.inferred && wild,
     pages,
   };
 }

@@ -398,7 +398,7 @@ export const dragons = [
   dragon(
     "Stormcloud",
     ["aegon3"],
-    "Young dragon bonded to Aegon the Younger",
+    "Young dragon raised on Dragonstone",
     "Small",
     "black",
   ),

@@ -24,7 +24,7 @@ register(
       .flatMap((d) => {
         const s = dated && at ? dragonState(db, d, at) : undefined;
         if (s) {
-          if (s.lastRecord === "Unknown" && !s.wild) return [];
+          if (!s.known) return [];
           if (
             !matches(s.status, o.status) ||
             !matches(s.condition, o.condition) ||

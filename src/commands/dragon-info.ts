@@ -11,13 +11,14 @@ register(
     const at =
       o.at || (detail && db.canon === "show") ? showEnd(db, o.at) : undefined;
     const s = at ? dragonState(db, d, at) : undefined;
-    const model = detail && db.canon === "show" && d.name === "Vhagar";
+    const model =
+      s?.known && detail && db.canon === "show" && d.name === "Vhagar";
     return {
       data: {
         name: d.name,
-        aliases: d.aliases,
+        aliases: s && !s.known ? [] : d.aliases,
         size: o.at && at ? sizeAt(d, at) : d.size,
-        trait: d.trait,
+        trait: s && !s.known ? "Unknown" : d.trait,
         ...(s && at ? { at, ...life(s), ...pairing(s), wild: s.wild } : {}),
         ...(detail
           ? {
@@ -39,7 +40,9 @@ register(
       ],
       notes: [
         ...(at ? [asOf(at)] : []),
-        ...(db.canon === "show" && records[d.name]?.inferred ? [wildNote] : []),
+        ...(db.canon === "show" && (s ? s.inferred : records[d.name]?.inferred)
+          ? [wildNote]
+          : []),
       ],
     };
   },

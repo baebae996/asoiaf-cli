@@ -11,6 +11,7 @@ export function territories(side: string, o: Flags) {
 }
 const bonds: [string, string, string][] = [
   ["Vhagar", "Aemond Targaryen", "S01E09"],
+  ["Dreamfyre", "Helaena Targaryen", "S01E10"],
   ["Sunfyre", "Aegon II Targaryen", "S01E09"],
   ["Caraxes", "Daemon Targaryen", "S01E10"],
   ["Syrax", "Rhaenyra Targaryen", "S01E10"],
