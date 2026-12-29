@@ -172,3 +172,36 @@ test("off-screen wedding is an interval, never a fabricated date", () => {
     !data("t", "list", "--from", "115", "--to", "115").some((e) => e.interval),
   );
 });
+test("dated appointments and guard membership use the earliest supported episode", () => {
+  const titles = (name, at) => data("c", "titles", name, "--at", at);
+  assert.equal(titles("Criston", "S01E01").memberships, "Unknown");
+  assert.deepEqual(titles("Criston", "S01E02").memberships, ["Kingsguard"]);
+  for (const [role, old, next] of [
+    ["Grand Maester", "Mellos", "Orwyle"],
+    ["Master of Laws", "Unknown", "Jasper Wylde"],
+  ]) {
+    assert.equal(data("i", "holders", role, "--at", "S01E05")[0].holder, old);
+    const r = data("i", "holders", role, "--at", "S01E06")[0];
+    assert.equal(r.holder, next);
+    assert.equal(r.faction, "Unknown");
+  }
+  assert.equal(titles("Steffon", "S01E10").offices, "Unknown");
+  assert.deepEqual(titles("Steffon", "S02E01").memberships.sort(), [
+    "Queensguard",
+    "Small Council",
+  ]);
+  assert.equal(titles("Steffon", "S02E06").memberships, "Unknown");
+  assert.equal(titles("Jasper", "S03E02").offices, "Unknown");
+  assert.match(
+    query(
+      "c",
+      "timeline",
+      "Otto",
+      "--type",
+      "office",
+      "--at",
+      "S02E06",
+    ).sources.join(),
+    /Smallfolk_\(episode\)|Smallfolk_%28episode%29/,
+  );
+});

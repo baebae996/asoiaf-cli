@@ -85,7 +85,7 @@ export const directory = [
     limits: "The commander remains bound by the white cloak's vows.",
   }),
   entry(qlc, "office", "Commands the queen's sworn guards.", {
-    groups: [queen],
+    groups: [queen, council],
     page: king,
     aliases: ["Queensguard Lord Commander"],
   }),

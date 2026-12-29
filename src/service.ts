@@ -73,7 +73,7 @@ export const service = [
   }),
   term(otto, hand, "S02E06", "S02E06", "Greens", {
     status: "nominated",
-    page: "Smallfolk",
+    page: "Smallfolk (episode)",
     evidence: "Aemond proposes recalling Otto. No reinstatement confirmed.",
   }),
   term("Vacant", hand, "S03E06", "S03E06", "Greens", { status: "vacant" }),
@@ -98,6 +98,22 @@ export const service = [
     page: "Criston Cole",
     evidence: "Designation announced in S01E09. Exact investiture unknown.",
   }),
+  term("Steffon Darklyn", king, "S01E02", "S01E09", "Unknown", {
+    group: king,
+    page: "Steffon Darklyn",
+  }),
+  term("Steffon Darklyn", queen, "S01E10", "S01E10", "Blacks", {
+    group: queen,
+    page: "Steffon Darklyn",
+  }),
+  term("Steffon Darklyn", council, "S01E10", "S01E10", "Blacks", {
+    group: council,
+    page: "Steffon Darklyn",
+  }),
+  term(corlys, council, "S01E10", "S02E05", "Blacks", {
+    group: council,
+    page: "Corlys Velaryon",
+  }),
   term("Steffon Darklyn", qlc, "S02E01", "S02E05", "Blacks", {
     released: "S02E06",
     page: "Steffon Darklyn",
@@ -112,8 +128,9 @@ export const service = [
   term("Lyonel Strong", "Master of Laws", "S01E01", "S01E04", "Unknown", {
     page: council,
   }),
-  term("Jasper Wylde", "Master of Laws", "S02E01", "S02E08", "Greens", {
-    page: council,
+  term("Jasper Wylde", "Master of Laws", "S01E06", "S03E01", "Greens", {
+    page: "Jasper Wylde",
+    released: "S03E02",
   }),
   term(corlys, "Master of Ships", "S01E01", "S01E02", "Unknown", {
     page: council,
@@ -127,8 +144,8 @@ export const service = [
   term("Mellos", "Grand Maester", "S01E01", "S01E05", "Unknown", {
     page: council,
   }),
-  term("Orwyle", "Grand Maester", "S01E08", "S02E08", "Greens", {
-    page: council,
+  term("Orwyle", "Grand Maester", "S01E06", "S03E01", "Greens", {
+    page: "Orwyle",
   }),
   term(daemon, commander, "S01E01", "S01E01", "Unknown", {
     duringOnly: true,
@@ -138,9 +155,10 @@ export const service = [
     released: "S01E06",
     evidence: "Documented during this episode. Exact term unknown.",
   }),
-  term(cole, king, "S01E03", "S03E05", "Greens", {
+  term(cole, king, "S01E02", "S03E05", "Greens", {
     released: "S03E06",
     group: king,
+    page: "The Rogue Prince",
   }),
   term("Erryk Cargyll", queen, "S01E10", "S02E01", "Blacks", {
     group: queen,
