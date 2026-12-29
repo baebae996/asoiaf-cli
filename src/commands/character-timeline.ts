@@ -6,7 +6,7 @@ import { episodeEnd } from "../core/episode.js";
 import { timed } from "../timeline.js";
 import { history, inYears } from "../history.js";
 import { records } from "../service.js";
-import { yearAt, chronology } from "../character-age.js";
+import { yearAt, chronology } from "../chronology.js";
 export default defineCommand(
   "character timeline <name>",
   "Combine personal milestones, offices, military events and appearances",

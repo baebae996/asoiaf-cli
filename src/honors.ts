@@ -3,7 +3,7 @@ import type { Person } from "./data.js";
 import type { Flags } from "./core/options.js";
 import { directory } from "./institutions.js";
 import { windowFor, overlaps } from "./core/episode.js";
-import { service } from "./service.js";
+import { service } from "./appointments.js";
 // Only dated attestations can participate in snapshots. Unbounded legacy
 // labels are useful for a lifetime index but not for an as-of query.
 const dated = [

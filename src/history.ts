@@ -1,5 +1,5 @@
 import { battles } from "./battles.js";
-import { yearAt, chronology } from "./character-age.js";
+import { yearAt, chronology } from "./chronology.js";
 import { milestones } from "./milestones.js";
 import type { Catalog } from "./catalog.js";
 import type { Flags } from "./core/options.js";

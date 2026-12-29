@@ -1,13 +1,6 @@
 import type { Person } from "./data.js";
 
-// Approximate show chronology, not the book calendar. Use the main story
-// (not the Great Council prologue) for the end of the premiere.
-const seasonOne = [112, 112, 115, 116, 116, 126, 126, 132, 132, 132];
-export function yearAt(at: string) {
-  return at.startsWith("S01") ? seasonOne[Number(at.slice(-2)) - 1] : 132;
-}
-export const chronology = "https://houseofthedragontimeline.com/";
-
+import { yearAt } from "./chronology.js";
 // Boundary episodes matter even when two events share the same AC year.
 // A credit can be a flashback, so never infer death from the last credit.
 const deaths: Record<string, string> = {

@@ -1,10 +1,10 @@
+import type { Result } from "../render.js";
 export const wiki = (title: string) =>
   "https://gameofthrones.fandom.com/wiki/" +
   encodeURIComponent(title.replaceAll(" ", "_"));
 export const bookSource =
   "George R. R. Martin, Fire & Blood (2018), Heirs of the Dragon and The Dying of the Dragons";
 
-import type { Result } from "../render.js";
 // Select once, before projecting rows into public data, sources or map pins.
 // Plain arrays with only a shared source can use the runner's fallback.
 export function selectRows<T>(rows: T[], { limit }: { limit?: number }): T[] {

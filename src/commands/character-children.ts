@@ -3,7 +3,8 @@ import { defineCommand } from "../core/command.js";
 
 import type { Person } from "../data.js";
 import { Catalog, unknown } from "../catalog.js";
-import { ageAt, chronology } from "../character-age.js";
+import { ageAt } from "../character-age.js";
+import { chronology } from "../chronology.js";
 import { episodeEnd } from "../core/episode.js";
 import { timed } from "../timeline.js";
 
