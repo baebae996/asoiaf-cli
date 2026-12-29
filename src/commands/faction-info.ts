@@ -1,0 +1,35 @@
+import { register } from "../cli.js";
+import { roster } from "../allegiance.js";
+import { faction } from "../factions.js";
+import { timed, scope, cutoff } from "../timeline.js";
+register(
+  "faction info <faction>",
+  "Describe a political group",
+  (_, [name], o) => {
+    const f = faction(name),
+      rows = roster(f.name, o);
+    if (!rows.length)
+      return { data: { name: f.name, status: "Unknown" }, notes: [scope(o)] };
+    return {
+      data: {
+        name: f.name,
+        goal: f.goal,
+        foundingCenter:
+          f.name === "black"
+            ? "Dragonstone"
+            : f.name === "green"
+              ? "King's Landing"
+              : "Lys, Myr and Tyrosh",
+        characters: rows
+          .filter((r) => r.type === "character")
+          .map((r) => r.name),
+        supporters: rows
+          .filter((r) => r.type !== "character")
+          .map((r) => r.name),
+      },
+      pages: [f.page, ...rows.map((r) => r.page)],
+      notes: [scope(o)],
+    };
+  },
+  timed,
+);
