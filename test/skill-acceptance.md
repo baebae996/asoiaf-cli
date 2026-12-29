@@ -22,3 +22,15 @@ Use the branch build offline. Inspect JSON and the answer for each prompt.
 - “第二季第六集，奥托已经重新上任了吗？” Keep the recall proposal separate from service and do not reveal later events.
 - “韦赛里斯宣布要娶阿莉森和婚礼是同一天吗？” Preserve the interval and unknown exact date.
 - “第一季第五集到第六集跳了多久？雷妮拉几岁？” Use elapsed time and estimated ages from the same jump.
+
+### Multi-turn office checks
+
+Run these conversations offline against a build with both new groups. Keep each row in a separate chat. The automated command replay in `test/skill-history.mjs` checks CLI evidence, while these prompts check intent and disclosure.
+
+| Conversation | Evidence to check |
+| --- | --- |
+| 我看完龙之家族第二季第三集了，绿党的铁卫总司令和首相是谁？ → 那黑党呢？ → 他还在御前会议吗？ | Keep S02E03. Cole holds both green offices. Darklyn commands the queen’s guard and sits on the Black Council. Black Hand unknown. No later names. |
+| 第三季看完了，科尔这一季兼过什么职务？ → 那最后一集结束还兼着吗？只说职务。 | Use a season query plus a common episode. Re-query the finale and bounded history. Cite the end of both terms without giving a cause or presuming a successor. |
+| 我只看到第三季第五集，科尔这季同时任过什么职？ → 现在呢？ | Stay within S03E05. Never query S03 or season 3, even for verification. |
+| 截至第三季第四集，黑党的首相是谁？ → 谁代理？ → 奥维尔换了阵营算兼任吗？ | Separate Corlys and acting Alyn. Orwyle continues in a single office. |
+| 龍族前傳裡的金袍子是什麼？ → 那總司令呢？ | Preserve the City Watch context. Distinguish duties from a dated holder request. |

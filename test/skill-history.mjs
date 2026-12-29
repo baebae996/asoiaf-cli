@@ -114,3 +114,38 @@ test("代理 and 兼任 require different evidence", () => {
   assert.equal(new Set(offices.map((r) => r.office)).size, 1);
   assert.equal(offices[1].continuation, true);
 });
+test("第三季期间 → 季末还兼着吗 uses a common episode and explicit end evidence", () => {
+  const [season, episode, finale, bounded] = replay("Season versus finale");
+  assert.ok(season.args.includes("--season"));
+  assert.equal(season.args[season.args.indexOf("--season") + 1], "3");
+  assert.equal(episode.args[episode.args.indexOf("--at") + 1], "S03E01");
+  assert.equal(season.data.offices.length, 2);
+  assert.deepEqual(episode.data.offices, season.data.offices);
+  for (const row of [finale, bounded])
+    assert.equal(row.args[row.args.indexOf("--at") + 1], "S03");
+  assert.equal(finale.data.offices, "Unknown");
+  assert.deepEqual(
+    bounded.data.offices.map((r) => r.left),
+    ["S03E06", "S03E06"],
+  );
+  assert.ok(
+    query(
+      "c",
+      "titles",
+      "Criston",
+      "--history",
+      "--at",
+      "S03E05",
+    ).offices.every((r) => !("left" in r)),
+  );
+  assert.equal(
+    query("i", "holders", "Hand", "--faction", "greens", "--at", "S03E06")[0]
+      .status,
+    "vacant",
+  );
+  assert.equal(
+    query("i", "holders", "Hand", "--faction", "greens", "--at", "S03")[0]
+      .status,
+    "unknown",
+  );
+});

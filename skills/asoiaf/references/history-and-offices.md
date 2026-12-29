@@ -8,6 +8,23 @@ Use the TV continuity only. Check the top-level help for **both** timeline and i
 - For “同时兼任”, check one common episode. If the viewer specifies a season, find the relevant roles within the permitted range, then verify the overlap with a snapshot. Name the verified episode. A list of offices across a season or career cannot prove overlap.
 - Keep “首次有记录” distinct from “正式任命”. Use the returned appointment field only when confirmed. A proposed recall is not a new term. Label acting service 代理. Translate Unknown as 现有资料无法确认. Only Vacant means 明确空缺. A missing name does not establish departure.
 
+## Season versus finale
+
+“第三季期间担任过” asks for the union of documented terms. “第三季结束时”、“截至第三季末” and “最后一集结束还在任吗” ask for a snapshot. “第三季一直在任吗” asks for continuity. One episode proves overlap at that point only. If “第三季的首相” could mean either, give separately labelled period and finale results if both are permitted. Otherwise ask for the intended cutoff.
+
+Use these steps for “第三季科尔兼过哪些职务？” → “那季末还兼着吗？”. Only run the last two queries when the finale is within scope and the viewer asks about that endpoint.
+
+```sh
+hotd character titles "Criston Cole" --type office --season 3 --format json
+hotd character titles "Criston Cole" --type office --at S03E01 --format json
+hotd character titles "Criston Cole" --type office --at S03 --format json
+hotd character titles "Criston Cole" --type office --history --at S03 --format json
+```
+
+- Select the overlap episode from the requested season, even when both first references predate it. If a viewer has only finished part of the season, use completed episode snapshots up to their limit. Never combine `--season` with `--at` for offices. A past `--season` search does not permit a later season.
+- For “还在任吗”, check the snapshot first. If inconclusive, inspect the same person's history bounded by the same cutoff. An explicit `left` closes that term. Check for a later confirmed reappointment before answering. Distinguish “这段任期已结束” from “继任者未知”. If no exit or current evidence exists, leave the status unresolved. Do not infer a departure from a missing row or carry a vacancy forward.
+- Never count an earlier history row as current. Ignore proposals, keep acting roles separate, and omit causes, later events and successors unless requested. Do not use `character list --title` without a cutoff for current service.
+
 ## Follow-ups and rival courts
 
 Carry forward the episode ceiling, offline preference, subject, office and side separately. “那黑党呢？” changes the court and keeps the same question and date. “他还在议会吗？” follows the last uniquely identified person. If several people fit, ask whom the viewer means before querying. “那时候呢？” needs a clear date. A change of date requires fresh queries, even if both episodes have the same AC year.
