@@ -10,8 +10,11 @@ export function historical(c: Command) {
 export function cutoff(o: Flags) {
   if (o.history && o.detail !== "detailed")
     throw Error("--history requires --detail detailed");
-  if (!o.at) return "S03E08";
-  const m = /^S0([123])(?:E(\d\d))?$/i.exec(o.at);
+  return episodeEnd(o.at);
+}
+export function episodeEnd(at?: string) {
+  if (!at) return "S03E08";
+  const m = /^S0([123])(?:E(\d\d))?$/i.exec(at);
   const end = m?.[1] === "1" ? 10 : 8;
   if (!m || Number(m[2]) < 1 || Number(m[2]) > end)
     throw Error("Expected a covered season or episode, e.g. S02 or S02E08");

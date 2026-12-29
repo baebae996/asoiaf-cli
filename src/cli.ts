@@ -16,6 +16,10 @@ export interface Flags {
   detail: "simple" | "detailed";
   continent?: string;
   at?: string;
+  current?: boolean;
+  wild?: boolean;
+  status?: string;
+  condition?: string;
   season?: string;
   actions?: string[];
   zoom?: string;

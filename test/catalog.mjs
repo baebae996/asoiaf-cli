@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { Catalog } from "../dist/catalog.js";
 
 const shared = {
+  Cannibal: [],
+  "Grey Ghost": [],
   Vhagar: ["visenya", "baelon", "laena", "aemond"],
   Caraxes: ["aemon", "daemon"],
   Meleys: ["alyssa", "rhaenys"],
