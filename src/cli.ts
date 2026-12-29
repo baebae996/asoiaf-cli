@@ -16,6 +16,8 @@ export interface Flags {
   detail: "simple" | "detailed";
   continent?: string;
   at?: string;
+  ages?: boolean;
+  lineage?: string;
   current?: boolean;
   wild?: boolean;
   status?: string;
