@@ -35,3 +35,7 @@ The cast and episode records adapt the [Game of Thrones Wiki](https://gameofthro
 
 Selected HOTD holdings and place names are indexed by their Game of Thrones Wiki article titles (use --source). Traditional holdings do not establish present occupation.
 Approximate marker positions in src/places.ts are a separate adaptation of [theMountainGoat's speculative world map](https://www.sermountaingoat.co.uk/map/), based on Tear's work, world © George R. R. Martin. These map data and annotated maps are [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), excluded from the MIT code license. No Quartermaester scripts or map tiles are bundled.
+
+Battle records in `src/battles.ts` identify the show wiki page for each action. Episode ranges include off-screen reports and context. Consult the TV account separately from any book section. Political changes and occupations are indexed by episode and article in `src/allegiance.ts` and `src/holdings.ts`. Rider affiliations combine these records with the named dragon entries. Strategic summaries are editorial interpretations of the referenced landmarks, not quantitative ratings.
+
+The optional natural map edition has SHA-256 `e13206937b1e7a49952353f2cc44a9cdc460f5f2382e1db7c2e0e04a298dd9f4`. Positions use the matching labeled map at 2000 × 2000 preview resolution. Only individually identified markers are included.
