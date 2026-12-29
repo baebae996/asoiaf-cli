@@ -217,3 +217,32 @@ test("battle coverage, ambiguous sites, side filters and omitted outcomes", () =
     else fail(/No verified/, "mil", "map", b.name);
   }
 });
+
+test("atlas positions match labeled landmarks and do not split a shared symbol", () => {
+  const markers = places.filter((p) => p.point);
+  assert.equal(
+    new Set(markers.map((p) => p.point.join())).size,
+    markers.length,
+  );
+  for (const [name, x, y] of [
+    ["Rosby", 1000, 2269],
+    ["Riverrun", 666, 2025],
+    ["Lannisport", 369, 2237],
+    ["Evenfall Hall", 1239, 2486],
+    ["Oldtown", 388, 2829],
+    ["Tumbleton", 840, 2384],
+  ]) {
+    const [u, v] = markers.find((p) => p.name === name).point;
+    assert.ok(
+      Math.hypot((u * 4642) / 2000 - x, (v * 4642) / 2000 - y) < 3,
+      name,
+    );
+  }
+  assert.equal(json("map", "Casterly Rock").data.house, "Lannister");
+  fail(/No verified/, "m", "locate", "Casterly Rock");
+  assert.ok(
+    !json("m", "nearby", "Lannisport").data.some(
+      (p) => p.name === "Casterly Rock",
+    ),
+  );
+});
