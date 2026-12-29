@@ -1,3 +1,4 @@
+import { seasons } from "../core/episode.js";
 import { register, choice, range } from "../cli.js";
 import { history, eventRow, eventPages } from "../history.js";
 import { timed } from "../timeline.js";
@@ -19,7 +20,7 @@ register(
   (c) => {
     range(c);
     timed(c);
-    choice(c, "season", ["1", "2", "3"]);
+    choice(c, "season", seasons);
     choice(c, "type", ["political", "family", "military", "other"]);
   },
 );

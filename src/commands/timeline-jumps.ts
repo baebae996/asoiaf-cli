@@ -1,3 +1,4 @@
+import { seasons } from "../core/episode.js";
 import { register, choice } from "../cli.js";
 import { visible } from "../history.js";
 import { ageAt, chronology } from "../character-age.js";
@@ -51,7 +52,7 @@ register(
   },
   (c) => {
     timed(c);
-    choice(c, "season", ["1", "2", "3"]);
+    choice(c, "season", seasons);
     c.option("--character <name>");
   },
 );

@@ -1,7 +1,8 @@
 import { records, membershipRecords } from "../service.js";
 import { directory, sharedOffices, council } from "../institutions.js";
 import { honors, profileTitles } from "../honors.js";
-import { timed, episodeEnd } from "../timeline.js";
+import { episodeEnd, episodeKey } from "../core/episode.js";
+import { timed } from "../timeline.js";
 import { affiliation } from "../allegiance.js";
 import { register, choice } from "../cli.js";
 import { house, matches, normalize } from "../catalog.js";
@@ -62,7 +63,7 @@ register(
               )?.some((t) =>
                 o.at ? normalize(t) === query : normalize(t).includes(query),
               ))) &&
-        (!o.episode || p.episodes?.includes(o.episode.toUpperCase())) &&
+        (!o.episode || p.episodes?.includes(o.episode)) &&
         (!o.appeared || p.episodes?.length),
     );
     list.sort(
@@ -103,7 +104,7 @@ register(
       .option("--region <name>")
       .option("--rider")
       .option("--title <title>")
-      .option("--episode <SxxExx>")
+      .option("--episode <SxxExx>", "Filter by credited episode", episodeKey)
       .option("--appeared");
     choice(c, "sort", ["name", "appearance", "age"], "name");
   },

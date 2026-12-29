@@ -1,7 +1,8 @@
 import type { Person } from "./data.js";
 import type { Flags } from "./cli.js";
 import { directory } from "./institutions.js";
-import { service, windowFor } from "./service.js";
+import { windowFor, overlaps } from "./core/episode.js";
+import { service } from "./service.js";
 // Only dated attestations can participate in snapshots. Unbounded legacy
 // labels are useful for a lifetime index but not for an as-of query.
 const dated = [
@@ -22,7 +23,7 @@ const dated = [
 export function honors(p: Person, o: Flags) {
   const { start, end } = windowFor(o);
   const names = dated
-    .filter(([id, , a, b]) => id === p.id && a <= end && b >= start)
+    .filter(([id, , a, b]) => id === p.id && overlaps(a, b, { start, end }))
     .map(([, name]) => name);
   if (!o.at && !o.season && o.history)
     names.push(

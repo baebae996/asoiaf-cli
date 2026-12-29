@@ -1,3 +1,4 @@
+import { seasons, duringSeason } from "../core/episode.js";
 import { register, choice } from "../cli.js";
 import { matches } from "../catalog.js";
 import { battles, brief, sideFilter } from "../battles.js";
@@ -10,7 +11,7 @@ register(
     const rows = battles
       .filter(
         (b) =>
-          (!o.season || b.episodes.startsWith("S0" + o.season)) &&
+          duringSeason(b.episodes, o.season) &&
           matches(b.region, o.region?.replace(/^the /i, "")) &&
           (!side || b.forces.some((f) => f.side === side)) &&
           (!types || types.some((t) => b.types.includes(t))),
@@ -19,7 +20,7 @@ register(
     return { data: rows.map(brief), pages: rows.map((b) => b.page) };
   },
   (c) => {
-    choice(c, "season", ["1", "2", "3"]);
+    choice(c, "season", seasons);
     c.option("--region <name>")
       .option("--faction <side>")
       .option(

@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { Catalog } from "../dist/catalog.js";
 import { service, records } from "../dist/service.js";
-import { episodeEnd } from "../dist/timeline.js";
+import { episodeEnd } from "../dist/core/episode.js";
 const cli = fileURLToPath(new URL("../dist/cli.js", import.meta.url));
 function invoke(...args) {
   return spawnSync(

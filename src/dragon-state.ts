@@ -1,6 +1,6 @@
 import type { Catalog } from "./catalog.js";
 import type { Dragon } from "./data.js";
-import { episodeEnd } from "./timeline.js";
+import { episodeEnd } from "./core/episode.js";
 
 // Episodes are end-of-episode evidence boundaries, not inferred hatch dates.
 // Sightings are separate from bonds: a rider can disappear while a dragon survives.

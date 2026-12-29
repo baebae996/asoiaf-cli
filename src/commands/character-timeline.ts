@@ -1,6 +1,7 @@
 import { register, range, choice } from "../cli.js";
 import { events } from "../data.js";
-import { episodeEnd, timed } from "../timeline.js";
+import { episodeEnd } from "../core/episode.js";
+import { timed } from "../timeline.js";
 import { history, inYears, eventPages } from "../history.js";
 import { records } from "../service.js";
 import { yearAt } from "../character-age.js";

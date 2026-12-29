@@ -3,12 +3,9 @@ import { yearAt, chronology } from "./character-age.js";
 import { milestones } from "./milestones.js";
 import type { Catalog } from "./catalog.js";
 import type { Flags } from "./cli.js";
-import { episodeEnd } from "./timeline.js";
+import { episodeEnd, duringSeason } from "./core/episode.js";
 export function visible(episode: string, o: Flags) {
-  return (
-    episode <= episodeEnd(o.at) &&
-    (!o.season || episode.startsWith("S0" + o.season))
-  );
+  return episode <= episodeEnd(o.at) && duringSeason(episode, o.season);
 }
 export function inYears(year: number, o: Flags) {
   return year >= (o.from ?? 1) && year <= (o.to ?? Infinity);

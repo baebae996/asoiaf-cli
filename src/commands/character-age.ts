@@ -1,6 +1,7 @@
 import { register } from "../cli.js";
 import { ageAt, chronology } from "../character-age.js";
-import { episodeEnd, timed } from "../timeline.js";
+import { episodeEnd } from "../core/episode.js";
+import { timed } from "../timeline.js";
 
 register(
   "character age <name>",

@@ -1,6 +1,7 @@
 import { normalize } from "./catalog.js";
 import type { Flags } from "./cli.js";
-import { episodeEnd, timed } from "./timeline.js";
+import { windowFor, overlaps, seasons } from "./core/episode.js";
+import { timed } from "./timeline.js";
 import type { Command } from "commander";
 import {
   council,
@@ -197,17 +198,10 @@ export const service = [
 ];
 export function period(c: Command) {
   timed(c);
-  c.option("--season <number>", "Any service during season 1, 2 or 3").option(
-    "--history",
-    "Include earlier records through the cutoff",
-  );
-}
-export function windowFor(o: Flags) {
-  if (o.season && (!/^[123]$/.test(o.season) || o.at))
-    throw Error("Use --season 1, 2 or 3 separately from --at");
-  const end = episodeEnd(o.season ? "S0" + o.season : o.at);
-  const start = o.season ? "S0" + o.season + "E01" : o.history ? "S01E01" : end;
-  return { start, end };
+  c.option(
+    "--season <number>",
+    "Any service during season " + seasons.join(", "),
+  ).option("--history", "Include earlier records through the cutoff");
 }
 export function sideOf(value?: string): Side | undefined {
   if (!value) return;
@@ -221,8 +215,7 @@ export function records(o: Flags) {
   return service
     .filter(
       (r) =>
-        r.first <= end &&
-        r.through >= start &&
+        overlaps(r.first, r.through, { start, end }) &&
         (o.history || o.season || (!r.duringOnly && r.released !== end)) &&
         (o.history || r.status !== "nominated"),
     )

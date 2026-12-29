@@ -1,3 +1,4 @@
+import { episodeEnd } from "./core/episode.js";
 import type { Flags } from "./cli.js";
 import type { Command } from "commander";
 export function timed(c: Command) {
@@ -11,14 +12,6 @@ export function cutoff(o: Flags) {
   if (o.history && o.detail !== "detailed")
     throw Error("--history requires --detail detailed");
   return episodeEnd(o.at);
-}
-export function episodeEnd(at?: string) {
-  if (!at) return "S03E08";
-  const m = /^S0([123])(?:E(\d\d))?$/i.exec(at);
-  const end = m?.[1] === "1" ? 10 : 8;
-  if (!m || Number(m[2]) < 1 || Number(m[2]) > end)
-    throw Error("Expected a covered season or episode, e.g. S02 or S02E08");
-  return "S0" + m[1] + "E" + (m[2] ?? String(end).padStart(2, "0"));
 }
 export function first(o: Flags) {
   return !o.at && o.detail === "simple";

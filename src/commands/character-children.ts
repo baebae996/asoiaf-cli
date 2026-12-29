@@ -2,7 +2,8 @@ import { register } from "../cli.js";
 import type { Person } from "../data.js";
 import { Catalog, unknown } from "../catalog.js";
 import { ageAt, chronology } from "../character-age.js";
-import { episodeEnd, timed } from "../timeline.js";
+import { episodeEnd } from "../core/episode.js";
+import { timed } from "../timeline.js";
 
 // Conservative visibility checkpoints for the recorded parent links, not
 // birth dates or first credits. Undated background links require an undated query.

@@ -35,3 +35,14 @@ test("fresh build exposes all public commands through full names and aliases", (
   }
   assert.match(run("relation", "--help"), /relation .*<a> <b>/);
 });
+test("credit filters validate covered episodes independently of --at", () => {
+  for (const ep of ["S01", "S01E11", "S03E09", "S04E01"])
+    assert.notEqual(
+      spawnSync(process.execPath, [cli, "c", "list", "--episode", ep]).status,
+      0,
+    );
+  assert.deepEqual(
+    json("c", "list", "--episode", "s01e10"),
+    json("c", "list", "--episode", "S01E10"),
+  );
+});
