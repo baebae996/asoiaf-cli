@@ -2,7 +2,7 @@
 
 <p align="center"><a href="./README.md">English</a> | <strong>简体中文</strong></p>
 
-看《龙之家族》时，用 `hotd` 或 `asoiaf` 离线查人物、家族、龙和剧情。两个命令用的是同一份数据。命令行使用英文，想用中文提问可以装[豆包工作插件](#豆包工作电脑版)或 [Skill](#用中文提问)。
+看《龙之家族》时，用 `hotd` 或 `asoiaf` 离线查人物、家族、龙和剧情。两个命令用的是同一份数据。命令行使用英文，想用中文提问可以装[豆包工作插件](#豆包工作电脑版)、[WorkBuddy 技能](#workbuddy-电脑版)或[通用 Skill](#用中文提问)。
 
 这是非官方项目，目前只收录《龙之家族》，资料不全。**简短回答也可能剧透。**
 
@@ -21,6 +21,12 @@
 从 [GitHub Releases](https://github.com/baebae996/asoiaf-cli/releases) 下载 `asoiaf-doubao-<版本号>.zip`。在「插件 · 技能 → 添加 → 上传插件」里直接上传 ZIP，无需解压。新建「本地电脑」任务，直接问「《龙之家族》里，奥蒙德和戴伦是什么亲戚？只说身世」。
 
 首次使用时，插件可以通过 npx 联网获取 Node.js 和 CLI。详见[安装、更新和地图使用指南](scripts/doubao/README.md)。
+
+### WorkBuddy 电脑版
+
+从 [GitHub Releases](https://github.com/baebae996/asoiaf-cli/releases) 下载 `asoiaf-workbuddy-<版本号>.zip`。在「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」中上传 ZIP，无需解压。通过安全检测并安装后，新建任务直接问「《龙之家族》第一季第七集结束时，瓦格哈尔的骑手是谁？不要剧透后面的剧情」。
+
+首次使用可能需要通过 npx 联网获取工具。详见[WorkBuddy 安装、更新和出图指南](scripts/workbuddy/README.md)。
 
 ### 命令行
 
