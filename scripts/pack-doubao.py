@@ -8,6 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 root = Path(__file__).resolve().parents[1]
 version = json.loads((root / "package.json").read_text())["version"]
 skill = root / "skills/asoiaf"
+policy = (root / "scripts/desktop.md").read_text()
 title = "龙之家族观剧助手"
 summary = "查人物血缘、龙与骑手、城堡、阵营和官职，按观看进度回顾剧情。"
 manifest = {
@@ -22,14 +23,15 @@ manifest = {
 header, body = (skill / "SKILL.md").read_text().split("\n---\n", 1)
 metadata = f"metadata:\n  display_name: {title}\n  display_description: {summary}"
 adapter = root / "scripts/doubao"
-runtime = (adapter / "runtime.md").read_text().replace("@VERSION@", version)
+preview = (adapter / "preview.md").read_text().rstrip()
+runtime = (adapter / "runtime.md").read_text().replace("@PREVIEW@", preview).replace("@VERSION@", version)
 body = "\n".join(
     "2. Use the Doubao Work runtime rules above." if line.startswith("2. Check `node --version`") else line
     for line in body.split("\n")
 )
 files = {
     "plugin.json": json.dumps(manifest, ensure_ascii=False, indent=2),
-    "skills/asoiaf/SKILL.md": f"{header}\n{metadata}\n---\n\n{runtime}\n{body}",
+    "skills/asoiaf/SKILL.md": f"{header}\n{metadata}\n---\n\n{policy}\n{runtime}\n{body}",
 }
 for doc in sorted((skill / "references").glob("*.md")):
     # The shared Skill may still target an earlier npm release.
