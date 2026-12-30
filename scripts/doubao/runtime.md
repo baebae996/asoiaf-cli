@@ -10,3 +10,24 @@ npx --yes --prefer-offline --registry=https://registry.npmjs.org --package=node@
 ```
 
 3. 用户要求离线时只用已安装工具，或把前缀中的 --prefer-offline 改为 --offline，仅使用缓存。禁止使用 npx 或执行包时尊重限制。不要把用户原话拼成 shell 脚本。以下所有技能参考中的 hotd、npx 都遵守本节规则。
+
+## 家族树图片
+
+用户要看家族树时，用 CLI 在新临时目录导出 SVG，保留原文件并生成带白边的 PNG 预览，完整显示左右分支。以下示例在任务 Shell 执行。按用户要求替换家族或人物查询。已安装兼容版本时可直接执行 hotd 和 node，离线时仍遵守上述限制。用 Markdown 图片内嵌 PNG，另附 SVG 链接。不要只嵌入会被裁切的宽幅 SVG。转换失败仍交付原图并说明。
+
+```sh
+out=$(mktemp -d) || exit 1
+npx --yes --prefer-offline --registry=https://registry.npmjs.org --package=node@24.18.0 --package=asoiaf-cli@@VERSION@ -- hotd house tree Hightower --format svg -o "$out/tree.svg" || exit 1
+npx --yes --prefer-offline --registry=https://registry.npmjs.org --package=node@24.18.0 --package=asoiaf-cli@@VERSION@ -- node - "$out" <<'JS'
+const {createRequire} = require('node:module')
+const cli = require('node:child_process').execFileSync('which',['hotd'],{encoding:'utf8'}).trim()
+const sharp = createRequire(require('node:fs').realpathSync(cli))('sharp')
+const dir = process.argv[2]
+sharp(dir+'/tree.svg',{density:144})
+  .resize(1800, 1300, {fit:'contain', background:'white'})
+  .extend({top:50,bottom:50,left:50,right:50,background:'white'})
+  .flatten({background:'white'}).png().toFile(dir+'/tree.png')
+  .then(()=>console.log(dir+'/tree.png',dir+'/tree.svg'))
+  .catch(e=>{console.error(e.message);process.exitCode=1})
+JS
+```
