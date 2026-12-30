@@ -1,18 +1,18 @@
 """Build the private Doubao Work ZIP from the published CLI version and shared skill."""
 import json
+import re
 import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parents[1]
-plugin_version = "0.6.1"
 version = json.loads((root / "package.json").read_text())["version"]
 skill = root / "skills/asoiaf"
 title = "龙之家族观剧助手"
 summary = "查人物血缘、龙与骑手、城堡、阵营和官职，按观看进度回顾剧情。"
 manifest = {
     "name": "asoiaf",
-    "version": plugin_version,
+    "version": version,
     "description": summary,
     "extensions": {"com.doubao": {
         "displayName": {"zh": title, "en": "House of the Dragon Companion"},
@@ -32,9 +32,12 @@ files = {
     "skills/asoiaf/SKILL.md": f"{header}\n{metadata}\n---\n\n{runtime}\n{body}",
 }
 for doc in sorted((skill / "references").glob("*.md")):
-    files[doc.relative_to(root).as_posix()] = doc.read_text()
+    # The shared Skill may still target an earlier npm release.
+    files[doc.relative_to(root).as_posix()] = re.sub(
+        r"asoiaf-cli@\d+\.\d+\.\d+", f"asoiaf-cli@{version}", doc.read_text()
+    )
 
-output = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(f"asoiaf-doubao-{plugin_version}.zip")
+output = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(f"asoiaf-doubao-{version}.zip")
 with ZipFile(output, "x") as package:
     for path, content in files.items():
         entry = ZipInfo(path)
