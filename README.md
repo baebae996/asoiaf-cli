@@ -17,6 +17,14 @@ This is an unofficial fan project. Coverage is partial. Even simple queries can 
 
 ## Install
 
+### Doubao Work desktop
+
+Download `asoiaf-doubao-<version>.zip` from [GitHub Releases](https://github.com/baebae996/asoiaf-cli/releases). In **插件 · 技能 → 添加 → 上传插件**, upload the ZIP without unpacking it. Start a new **本地电脑** task and ask “How are Ormund Hightower and Daeron Targaryen related? No spoilers.”
+
+The plugin can fetch Node.js and the CLI through npx on first use. See the [Doubao Work setup guide](https://github.com/baebae996/asoiaf-cli/blob/main/scripts/doubao/README.md#english) for requirements, updates and map downloads.
+
+### Command line
+
 Requires Node.js 24.15 or newer. Try it without a global install.
 
 ```sh
