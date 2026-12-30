@@ -22,6 +22,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm pack --dry-run
+      - name: Test Doubao Work packaging
+        run: python3 test/doubao-package.py
   publish:
     if: github.event_name == 'release' && !github.event.release.prerelease
     needs: test
@@ -52,3 +54,29 @@ jobs:
         run: npm ci
       - if: steps.version.outputs.published == 'false'
         run: npm publish --access public --provenance
+
+  doubao:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build Doubao Work plugin
+        run: python3 scripts/pack-doubao.py
+      - name: Attach the ZIP to this release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          asset="asoiaf-doubao-${GITHUB_REF_NAME#v}.zip"
+          unzip -t "$asset"
+          assets=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name')
+          if grep -Fxq "$asset" <<< "$assets"; then
+            gh release download "$GITHUB_REF_NAME" --pattern "$asset" --dir "$RUNNER_TEMP"
+            cmp "$asset" "$RUNNER_TEMP/$asset"
+          else
+            gh release upload "$GITHUB_REF_NAME" "$asset"
+          fi
