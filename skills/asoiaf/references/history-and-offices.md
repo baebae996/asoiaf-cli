@@ -1,6 +1,6 @@
 # History and offices
 
-Use the TV continuity only. Check the top-level help for **both** timeline and institution before using these examples. If either group is missing, try `npx --yes asoiaf-cli@0.6.0 --help` when package execution and network use are allowed. Use the same binary for subsequent queries. If neither installed nor permitted fallback commands provide both groups, disclose the limitation and use the evidence policy. Do not infer dated offices from a static character profile.
+Use the TV continuity only. Check the top-level help for **both** timeline and institution before using these examples. If either group is missing, try `npx --yes asoiaf-cli@0.7.0 --help` when package execution and network use are allowed. Use the same binary for subsequent queries. If neither installed nor permitted fallback commands provide both groups, disclose the limitation and use the evidence policy. Do not infer dated offices from a static character profile.
 
 ## Time and scope
 
