@@ -23,6 +23,12 @@ Download `asoiaf-doubao-<version>.zip` from [GitHub Releases](https://github.com
 
 The plugin can fetch Node.js and the CLI through npx on first use. See the [Doubao Work setup guide](https://github.com/baebae996/asoiaf-cli/blob/main/scripts/doubao/README.md#english) for requirements, updates and map downloads.
 
+### WorkBuddy desktop
+
+Download `asoiaf-workbuddy-<version>.zip` from [GitHub Releases](https://github.com/baebae996/asoiaf-cli/releases). Go to **专家·技能·连接器 → 技能 → 添加技能 → 上传技能** and upload the ZIP as-is. After the security check, start a new task and ask “Who rides Vhagar at the end of House of the Dragon S01E07? No later spoilers.”
+
+WorkBuddy needs terminal access and npx to fetch missing tools. See the [WorkBuddy setup guide](https://github.com/baebae996/asoiaf-cli/blob/main/scripts/workbuddy/README.md#english) for updates, offline use and image exports.
+
 ### Command line
 
 Requires Node.js 24.15 or newer. Try it without a global install.

@@ -22,8 +22,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm pack --dry-run
-      - name: Test Doubao Work packaging
-        run: python3 test/doubao-package.py
+      - name: Test desktop packages
+        run: |
+          python3 test/doubao-package.py
+          python3 test/workbuddy-package.py
   publish:
     if: github.event_name == 'release' && !github.event.release.prerelease
     needs: test
@@ -55,8 +57,14 @@ jobs:
       - if: steps.version.outputs.published == 'false'
         run: npm publish --access public --provenance
 
-  doubao:
+  desktop:
     needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [doubao, workbuddy]
+    env:
+      PLATFORM: ${{ matrix.platform }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -64,14 +72,14 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Build Doubao Work plugin
-        run: python3 scripts/pack-doubao.py
+      - name: Build desktop ZIP
+        run: python3 "scripts/pack-$PLATFORM.py"
       - name: Attach the ZIP to this release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          asset="asoiaf-doubao-${GITHUB_REF_NAME#v}.zip"
+          asset="asoiaf-$PLATFORM-${GITHUB_REF_NAME#v}.zip"
           unzip -t "$asset"
           assets=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name')
           if grep -Fxq "$asset" <<< "$assets"; then

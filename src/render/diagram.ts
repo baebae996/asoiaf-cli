@@ -1,3 +1,4 @@
+import { familySvg } from "./family-svg.js";
 import type { Result } from "./index.js";
 const xml = (s: string) =>
   s
@@ -18,6 +19,8 @@ export function diagram(r: Result, format: string) {
       ...names.map((n) => id(n) + '["' + xml(n) + '"]'),
       ...r.edges.map((e) => id(e.from) + " -->|" + e.label + "| " + id(e.to)),
     ].join("\n");
+  if (r.edges.every((e) => !("type" in e)))
+    return familySvg(r.root, r.edges, xml);
   const positions = new Map<string, { x: number; y: number }>();
   const levels = new Map<string, number>([[r.root, 0]]);
   for (const e of r.edges) {
