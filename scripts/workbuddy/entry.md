@@ -20,4 +20,4 @@ npx --yes --prefer-offline --registry=https://registry.npmjs.org --package=node@
 
 要求离线时改用 --offline 并设置 ASOIAF_OFFLINE=1。缺少工具或缓存时说明限制。禁止执行包时不要使用 npx。只传经过确认的查询参数，不把用户原文作为 Shell 命令。查不到的数据标为未知，遵循下文的补充资料规则。
 
-用户要家族树图片或地图时先读 [出图步骤](references/images.md)。用任务可访问的输出目录保存图片，优先用 WorkBuddy 的文件展示工具交付 PNG 和原图，若不可用则提供可打开的文件链接。
+用户要家族树、人物关系图或地图图片时先读 [出图步骤](references/images.md)。用任务可访问的输出目录保存图片，优先用 WorkBuddy 的文件展示工具交付 PNG 和原图，若不可用则提供可打开的文件链接。

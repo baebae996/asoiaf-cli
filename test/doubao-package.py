@@ -13,6 +13,8 @@ with tempfile.TemporaryDirectory() as tmp:
     project = Path(tmp)
     for folder in ["skills/asoiaf", "scripts/doubao"]:
         shutil.copytree(root / folder, project / folder)
+    policy = root / "scripts/desktop.md"
+    shutil.copyfile(policy, project / "scripts/desktop.md")
     builder = project / "scripts/pack-doubao.py"
     shutil.copyfile(root / "scripts/pack-doubao.py", builder)
     version = "9.87.654"
@@ -27,6 +29,8 @@ with tempfile.TemporaryDirectory() as tmp:
         assert docs and set(archive.namelist()) == {"plugin.json", skill, *docs}
         body = archive.read(skill).decode()
         assert body.startswith("---\nname: asoiaf\n") and "display_name:" in body
+        assert body.count(policy.read_text()) == 1
+        assert body.index(policy.read_text()) < body.index("# House of the Dragon viewing companion")
         assert f"--package=asoiaf-cli@{version} -- hotd" in body
         assert "tree.png" in body and "map_natural.jpg" in body
         for path in [skill, *docs]:

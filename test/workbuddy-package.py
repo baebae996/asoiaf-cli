@@ -13,6 +13,8 @@ with tempfile.TemporaryDirectory() as tmp:
     project = Path(tmp)
     for folder in ["skills/asoiaf", "scripts/doubao", "scripts/workbuddy"]:
         shutil.copytree(root / folder, project / folder)
+    policy = root / "scripts/desktop.md"
+    shutil.copyfile(policy, project / "scripts/desktop.md")
     builder = project / "scripts/pack-workbuddy.py"
     shutil.copyfile(root / "scripts/pack-workbuddy.py", builder)
     version = "9.87.654"
@@ -28,6 +30,8 @@ with tempfile.TemporaryDirectory() as tmp:
         assert "龙之家族" in header and "House of the Dragon" in header
         for ref in re.findall(r'\((references/[^)]+)\)', instructions):
             assert "asoiaf/" + ref in archive.namelist()
+        assert body.count(policy.read_text()) == 1
+        assert body.index(policy.read_text()) < body.index("# House of the Dragon viewing companion")
         assert f"--package=asoiaf-cli@{version} -- hotd" in instructions
         for name in archive.namelist():
             text = archive.read(name).decode()
