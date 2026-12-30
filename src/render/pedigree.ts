@@ -11,6 +11,10 @@ export interface Family {
 export function pedigree(root: string, edges: Edge[]) {
   const house = root.startsWith("House ");
   const people = new Set(house ? [] : [root]);
+  // --riders decorates node names but not the co-parent in a child label.
+  const labels = new Map(
+    edges.flatMap((e) => [e.from, e.to]).map((n) => [n.split(" [")[0], n]),
+  );
   const parents = new Map<string, Set<string>>();
   const families = new Map<string, Family>();
   const siblings: Edge[] = [];
@@ -41,7 +45,7 @@ export function pedigree(root: string, edges: Edge[]) {
       parent(e.to, e.from);
       if (e.label.startsWith("child with ")) {
         const other = e.label.slice("child with ".length);
-        parent(e.to, other);
+        parent(e.to, labels.get(other) ?? other);
       }
     }
   }
