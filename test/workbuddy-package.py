@@ -33,3 +33,5 @@ with tempfile.TemporaryDirectory() as tmp:
             text = archive.read(name).decode()
             assert "@VERSION@" not in text and "豆包" not in text
             assert all(pin == version for pin in re.findall(r"asoiaf-cli@([\w.-]+)", text)), name
+        preview = archive.read("asoiaf/references/images.md").decode()
+        assert "fit:'inside'" in preview and ".extend(" not in preview

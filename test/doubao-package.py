@@ -33,3 +33,5 @@ with tempfile.TemporaryDirectory() as tmp:
             text = archive.read(path).decode()
             assert "@VERSION@" not in text
             assert all(pin == version for pin in re.findall(r"asoiaf-cli@([\w.-]+)", text)), path
+        preview = body
+        assert "fit:'inside'" in preview and ".extend(" not in preview
