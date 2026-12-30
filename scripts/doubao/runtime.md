@@ -31,3 +31,23 @@ sharp(dir+'/tree.svg',{density:144})
   .catch(e=>{console.error(e.message);process.exitCode=1})
 JS
 ```
+
+## 地图首次使用
+
+仅在用户要看地图图片时执行。普通地点查询不需要底图。优先使用 ASOIAF_MAP 或已校验缓存。允许联网且未配置时，告知用户首次使用将从原作者网站获取并缓存底图，按下列步骤直接完成，无需用户提供路径。离线时在执行前设置 ASOIAF_OFFLINE=1 并将 npx 改用 --offline。不要下载其他版本，不覆盖用户配置的文件。若无法下载或校验失败，说明原因并返回地点文字查询。保留署名及 CC BY-NC-SA 3.0，链接原图，注明位置为近似值。用 Markdown 图片展示 PNG。
+
+```sh
+out=$(mktemp -d) || exit 1
+base=${ASOIAF_MAP:-"${XDG_CACHE_HOME:-$HOME/.cache}/asoiaf-doubao/map_natural.jpg"}
+verify_map() {
+  node -e 'const data=require("fs").readFileSync(process.argv[1]); process.exit(require("crypto").createHash("sha256").update(data).digest("hex")==="e13206937b1e7a49952353f2cc44a9cdc460f5f2382e1db7c2e0e04a298dd9f4"?0:1)' "$1"
+}
+if [ ! -f "$base" ]; then
+  if [ -n "${ASOIAF_MAP:-}" ] || [ "${ASOIAF_OFFLINE:-0}" = 1 ]; then echo "Map unavailable" >&2; exit 1; fi
+  curl -fsSL --proto '=https' --max-time 45 --max-filesize 6000000 https://www.sermountaingoat.co.uk/map/versions/map_natural.jpg -o "$out/base.jpg" || exit 1
+  verify_map "$out/base.jpg" || { echo "Map checksum mismatch" >&2; exit 1; }
+  mkdir -p "$(dirname "$base")" && cp -n "$out/base.jpg" "$base" || base="$out/base.jpg"
+fi
+verify_map "$base" || { echo "Map checksum mismatch" >&2; exit 1; }
+ASOIAF_MAP="$base" npx --yes --prefer-offline --registry=https://registry.npmjs.org --package=node@24.18.0 --package=asoiaf-cli@@VERSION@ -- hotd map locate Tumbleton --zoom local --nearby --format png -o "$out/map.png" && echo "$out/map.png"
+```
