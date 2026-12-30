@@ -37,5 +37,26 @@ with tempfile.TemporaryDirectory() as tmp:
             text = archive.read(path).decode()
             assert "@VERSION@" not in text
             assert all(pin == version for pin in re.findall(r"asoiaf-cli@([\w.-]+)", text)), path
-        preview = body
-        assert "fit:'inside'" in preview and ".extend(" not in preview
+        assert "@PREVIEW@" not in body
+        recipe = body.split("<<'JS'\n", 1)[1].split("\nJS\n", 1)[0]
+        # Run the shipped conversion with the project's sharp, without npx.
+        convert = "const sharp = require('sharp')\nconst dir = process.argv[2]" + recipe.split("const dir = process.argv[2]", 1)[1]
+        for width, height in [(1600, 900), (800, 600), (600, 800), (2000, 1000)]:
+            svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><rect width="100%" height="100%" fill="black"/></svg>'
+            (project / "tree.svg").write_text(svg)
+            subprocess.run(["node", "-", tmp], input=convert, text=True, cwd=root, check=True)
+            assert (project / "tree.svg").read_text() == svg
+            subprocess.run(["node", "-e", """
+                const assert = require('node:assert/strict')
+                const [file,w,h] = process.argv.slice(1)
+                require('sharp')(file).greyscale().raw().toBuffer({resolveWithObject:true})
+                  .then(({data,info:{width,height}}) => {
+                    assert.equal(width, Math.min(3200,2*w))
+                    const content = Math.round(width*h/w)
+                    assert.equal(height, Math.max(content,Math.ceil(width*3/4)))
+                    const top = Math.floor((height-content)/2)
+                    const expected = Buffer.alloc(width*height,255)
+                    expected.fill(0,top*width,(top+content)*width)
+                    assert(data.equals(expected))
+                  })
+            """, str(project / "tree.png"), str(width), str(height)], cwd=root, check=True)

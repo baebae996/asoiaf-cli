@@ -23,7 +23,8 @@ manifest = {
 header, body = (skill / "SKILL.md").read_text().split("\n---\n", 1)
 metadata = f"metadata:\n  display_name: {title}\n  display_description: {summary}"
 adapter = root / "scripts/doubao"
-runtime = (adapter / "runtime.md").read_text().replace("@VERSION@", version)
+preview = (adapter / "preview.md").read_text().rstrip()
+runtime = (adapter / "runtime.md").read_text().replace("@PREVIEW@", preview).replace("@VERSION@", version)
 body = "\n".join(
     "2. Use the Doubao Work runtime rules above." if line.startswith("2. Check `node --version`") else line
     for line in body.split("\n")

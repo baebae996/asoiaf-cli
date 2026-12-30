@@ -11,9 +11,9 @@ skill = root / "skills/asoiaf"
 policy = (root / "scripts/desktop.md").read_text()
 output = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(f"asoiaf-workbuddy-{version}.zip")
 _, body = (skill / "SKILL.md").read_text().split("\n---\n", 1)
-# Both desktop apps can use the same shell recipes. Keep image instructions
-# out of the initial context for text-only questions.
+# Share map setup, but keep the original aspect ratio on WorkBuddy.
 images = "## 家族树图片" + (root / "scripts/doubao/runtime.md").read_text().split("## 家族树图片", 1)[1]
+images = images.replace("@PREVIEW@", (root / "scripts/workbuddy/preview.md").read_text().rstrip())
 header = (root / "scripts/workbuddy/entry.md").read_text()
 body, count = re.subn(r"^2\. Check `node --version`.*$", "2. Follow the WorkBuddy runtime instructions above.", body, flags=re.M)
 if count != 1:
